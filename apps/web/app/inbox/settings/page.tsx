@@ -1,3 +1,5 @@
+import PageWrapper from "@/components/wrappers/page-wrapper";
+
 export default function SettingsPage() {
-  return <h1>Settings</h1>;
+  return <PageWrapper title="Settings" />;
 }

@@ -1,3 +1,5 @@
+import PageWrapper from "@/components/wrappers/page-wrapper";
+
 export default function TasksPage() {
-  return <h1>Tasks</h1>;
+  return <PageWrapper title="Tasks" />;
 }

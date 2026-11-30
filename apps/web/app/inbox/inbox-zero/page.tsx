@@ -1,3 +1,5 @@
+import PageWrapper from "@/components/wrappers/page-wrapper";
+
 export default function InboxZeroPage() {
-  return <h1>Inbox zero</h1>;
+  return <PageWrapper title="Inbox zero" />;
 }

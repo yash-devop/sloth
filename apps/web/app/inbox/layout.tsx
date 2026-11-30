@@ -11,10 +11,7 @@ export default function InboxLayout({
     <SidebarProvider>
       <AppSidebar />
       <div className="w-full">
-        <div className="h-12 border-b w-full flex items-center px-4">
-          <AppSidebarTrigger when="collapsed" />
-        </div>
-        <main className="p-4">{children}</main>
+        <main>{children}</main>
       </div>
     </SidebarProvider>
   );
