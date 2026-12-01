@@ -11,6 +11,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarSeparator,
+  useSidebar,
 } from "@repo/ui/sidebar";
 import { cn } from "@repo/ui/cn";
 import { Button } from "@repo/ui/button";
@@ -27,6 +28,8 @@ const isActivePath = (pathname: string, href: string) =>
 
 export const AppSidebar = () => {
   const pathname = usePathname();
+
+  const { setOpen, setOpenMobile } = useSidebar();
 
   return (
     <Sidebar variant="sidebar" className="duration-[0.175s] ease-out">
@@ -56,6 +59,7 @@ export const AppSidebar = () => {
                               ? "text-sidebar-accent-foreground"
                               : "text-muted-foreground",
                           )}
+                          onClick={() => setOpenMobile(false)}
                         >
                           <item.icon />
                           <span>{item.title}</span>
