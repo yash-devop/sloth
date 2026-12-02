@@ -10,6 +10,7 @@
     "./motionVariants": "./src/lib/motion.ts",
     "./avatar": "./src/components/avatar/index.ts",
     "./button": "./src/components/button/index.ts",
+    "./carousel": "./src/components/carousel/index.ts",
     "./dropdown-menu": "./src/components/dropdown-menu/index.ts",
     "./input": "./src/components/input/index.ts",
     "./input-group": "./src/components/input-group/index.ts",
@@ -44,6 +45,7 @@
     "@tabler/icons-react": "^3.52.0",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
+    "embla-carousel-react": "^8.6.0",
     "motion": "^14.14.0",
     "react": "19.2.8",
     "react-dom": "19.2.8"
