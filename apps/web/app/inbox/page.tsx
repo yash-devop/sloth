@@ -1,10 +1,16 @@
 "use client";
-import { LastSyncSection, TotalEmails } from "@/components/inbox";
+import { inboxFilterTabs } from "@/common/inbox-tabs";
+import {
+  InboxMobileTab,
+  InboxTabTrigger,
+  LastSyncSection,
+  TotalEmails,
+} from "@/components/inbox";
 import { EqualPadding } from "@/components/wrappers/equal-padding";
 import PageWrapper from "@/components/wrappers/page-wrapper";
-import { Input, Tabs, TabsList, TabsTrigger } from "@repo/ui";
+import { Input, Tabs, TabsList } from "@repo/ui";
 import { Button } from "@repo/ui/button";
-import { cn } from "@repo/ui/cn";
+import { Carousel, CarouselContent, CarouselItem } from "@repo/ui/carousel";
 import {
   InputGroup,
   InputGroupAddon,
@@ -12,51 +18,6 @@ import {
 } from "@repo/ui/input-group";
 import { IconFilterFilled, IconReload, IconSearch } from "@tabler/icons-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-
-type TabsContentType = {
-  name: string;
-  value: string;
-  count: string;
-  color: string;
-};
-const TABS_CONTENT: TabsContentType[] = [
-  {
-    name: "All",
-    value: "all",
-    count: "4203",
-    color: "var(--color-primary)",
-  },
-  {
-    name: "Unread",
-    value: "unread",
-    count: "42",
-    color: "#FFD400",
-  },
-  {
-    name: "Important",
-    value: "important",
-    count: "221",
-    color: "#17DCC2",
-  },
-  {
-    name: "Needs reply",
-    count: "55",
-    value: "needs_reply",
-    color: "#177DDC",
-  },
-  {
-    name: "Deadline",
-    value: "deadline",
-    count: "10",
-    color: "#E33500",
-  },
-];
-
-const activeTabClass = cn(
-  "h-7 py-1 pl-2 pr-1 rounded-md",
-  "group-data-[variant=line]/tabs-list:data-active:border-border group-data-[variant=line]/tabs-list:data-active:bg-input/30",
-  "dark:group-data-[variant=line]/tabs-list:data-active:border-border dark:group-data-[variant=line]/tabs-list:data-active:bg-input/30",
-);
 
 export default function InboxPage() {
   const searchParams = useSearchParams();
@@ -116,42 +77,37 @@ export default function InboxPage() {
               type="text"
               className={"size-4 p-2 shrink-0 rounded-sm mt-1"}
             />
+            <Carousel
+              opts={{ align: "start", containScroll: "trimSnaps" }}
+              className="md:hidden min-w-0 flex-1"
+            >
+              <CarouselContent className="-ml-2">
+                {inboxFilterTabs.map((tab) => (
+                  <CarouselItem key={tab.value} className="basis-auto pl-2">
+                    <InboxMobileTab
+                      tab={tab}
+                      active={activeFilter === tab.value}
+                      onValueChange={handleFilters}
+                    />
+                  </CarouselItem>
+                ))}
+              </CarouselContent>
+            </Carousel>
             <Tabs
               value={activeFilter}
               onValueChange={handleFilters}
               className={
-                "min-w-0 flex-1 overflow-x-auto overflow-y-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                "hidden md:flex min-w-0 flex-1 overflow-x-auto overflow-y-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
               }
             >
               <TabsList variant="line" className={"gap-4"}>
-                {TABS_CONTENT.length > 0
-                  ? TABS_CONTENT.map((tabItemUnit) => {
-                      return (
-                        <TabsTrigger
-                          key={tabItemUnit.value}
-                          value={tabItemUnit.value}
-                          className={cn(
-                            "group-data-horizontal/tabs:after:bottom-[-15px] text-xs flex items-center cursor-pointer py-1 pl-2 pr-1 h-[29px]!",
-                            activeFilter === tabItemUnit.value &&
-                              activeTabClass,
-                          )}
-                        >
-                          <div
-                            className="size-1 rounded-full bg-primary shrink-0"
-                            style={{
-                              backgroundColor: tabItemUnit.color,
-                            }}
-                          ></div>
-                          <span className="font-medium">
-                            {tabItemUnit.name}
-                          </span>
-                          <div className="bg-secondary h-full rounded-sm border px-1 py-1 text-[11px] flex items-center justify-center shrink-0">
-                            {tabItemUnit.count}
-                          </div>
-                        </TabsTrigger>
-                      );
-                    })
-                  : null}
+                {inboxFilterTabs.map((tab) => (
+                  <InboxTabTrigger
+                    key={tab.value}
+                    tab={tab}
+                    active={activeFilter === tab.value}
+                  />
+                ))}
               </TabsList>
             </Tabs>
             <TotalEmails className="hidden lg:flex ml-auto shrink-0" />
