@@ -110,7 +110,7 @@ export default function InboxPage() {
       className=""
     >
       <div className="w-full border-b">
-        <EqualPadding className="w-full flex items-center gap-4 md:pl-4!">
+        <EqualPadding className="w-full flex items-center gap-4 pl-4">
           <Input
             type="text"
             className={"size-4 p-2 shrink-0 rounded-sm mt-1"}
@@ -118,7 +118,7 @@ export default function InboxPage() {
           <Tabs
             value={activeFilter}
             onValueChange={handleFilters}
-            className={"min-w-0 flex-1 overflow-x-auto overflow-y-hidden"}
+            className={"min-w-0 flex-1 overflow-x-auto overflow-y-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"}
           >
             <TabsList variant="line" className={"gap-4"}>
               {TABS_CONTENT.length > 0

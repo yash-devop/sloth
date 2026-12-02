@@ -9,12 +9,16 @@ export const TotalEmails = ({ className }: { className?: string }) => {
   return (
     <div
       className={cn(
-        "text-[11px] text-secondary-foreground dark:text-neutral-400 flex items-center gap-1",
+        "text-[11px] text-secondary-foreground dark:text-neutral-400 flex items-end gap-1",
         className,
       )}
     >
-      <span className="font-inter-mono">{formatter.format(totalEmails)}</span>
-      <span className="font-inter">emails</span>
+      <span className="font-inter-mono text-sm text-foreground">
+        {formatter.format(totalEmails)}
+      </span>
+      <span className="font-inter text-xs text-secondary-foreground/80">
+        emails
+      </span>
     </div>
   );
 };
@@ -30,8 +34,13 @@ export const LastSyncSection = ({ className }: { className?: string }) => {
     >
       {time && (
         <div className="flex items-center gap-1">
-          <IconClockHour4 size={12} className="shrink-0 mt-px" />
-          <p>Last sync at {time}</p>
+          <IconClockHour4 size={12} className="shrink-0" />
+          <p className="flex items-center gap-1.5">
+            <span className="font-inter-mono">Last sync at</span>
+            <span className=" font-inter-mono text-foreground font-medium">
+              {time}
+            </span>
+          </p>
         </div>
       )}
       <TotalEmails className="lg:hidden" />
