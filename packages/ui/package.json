@@ -17,6 +17,7 @@
     "./sheet": "./src/components/sheet/index.ts",
     "./sidebar": "./src/components/sidebar/index.ts",
     "./skeleton": "./src/components/skeleton/index.ts",
+    "./tabs": "./src/components/tabs/index.ts",
     "./textarea": "./src/components/textarea/index.ts",
     "./tooltip": "./src/components/tooltip/index.ts"
   },
