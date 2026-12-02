@@ -196,6 +196,23 @@ Done when: all four endpoints are reachable and reject unauthenticated calls.
 
 ---
 
+## Inbox filter tabs (web)
+
+URL contract: **one `?filter=` enum** (`all | unread | important | needs_reply | deadline`, default `all`), plus independent `?q=` and `?gmailAccountId=` params. Tabs are mutually exclusive, so a single view param avoids invalid combos like `?unread=true&deadline=true`. Translate `filter` → API params in one mapper.
+
+| Tab | API params | Backend |
+| --- | --- | --- |
+| all | none | ✅ exists |
+| unread | `isUnread=true` (`labels` has `UNREAD`) | ❌ to add |
+| important | `priority=HIGH,URGENT` (multi) or `important=true` | ⚠️ single-only today |
+| needs_reply | `requiresReply=true` | ✅ exists |
+| deadline | `hasDeadlines=true` (`deadlines` not empty) | ❌ to add |
+
+- [ ] Extend `emailListQuerySchema` + `emailService.list` with `isUnread`, multi-`priority`/`important`, `hasDeadlines`.
+- [ ] Extend `GET /inbox/summary` with `all` and `unread` counts (badges are hardcoded today).
+- [ ] Add web query layer + keys: `["emails", { filter, q, gmailAccountId }]`, `["inbox", "summary", gmailAccountId]`.
+- [ ] Read `filter` from the URL in a hook; map to API params; drop the `console.log` in `handleFilters`.
+
 ## Carry-over (not tonight)
 
 - [ ] Encrypt OAuth tokens at rest
