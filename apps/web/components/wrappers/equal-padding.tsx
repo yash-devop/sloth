@@ -17,8 +17,8 @@ export const EqualPadding = ({
     <div
       className={cn(
         `p-3 py-2.5 md:px-6 md:py-3 w-full h-full`,
-        className,
         state === "collapsed" && "md:pl-2",
+        className,
       )}
     >
       {children}
