@@ -1,5 +1,5 @@
 "use client";
-import { LastSyncSection } from "@/components/last-sync";
+import { LastSyncSection } from "@/components/inbox";
 import { EqualPadding } from "@/components/wrappers/equal-padding";
 import PageWrapper from "@/components/wrappers/page-wrapper";
 import { Input, Tabs, TabsList, TabsTrigger } from "@repo/ui";
