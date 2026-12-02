@@ -95,7 +95,7 @@ export default function InboxPage() {
                   className="cursor-pointer shrink-0 text-secondary-foreground"
                 >
                   <IconFilterFilled />
-                  Filter
+                  <span className="hidden md:block">Filter</span>
                 </Button>
                 <Button variant={"default"} className="cursor-pointer shrink-0">
                   <IconReload />
@@ -108,50 +108,61 @@ export default function InboxPage() {
         </header>
       }
       className=""
+      sticky
+      toolbar={
+        <div className="w-full border-b">
+          <EqualPadding className="w-full flex items-center gap-4 md:px-6!">
+            <Input
+              type="text"
+              className={"size-4 p-2 shrink-0 rounded-sm mt-1"}
+            />
+            <Tabs
+              value={activeFilter}
+              onValueChange={handleFilters}
+              className={
+                "min-w-0 flex-1 overflow-x-auto overflow-y-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              }
+            >
+              <TabsList variant="line" className={"gap-4"}>
+                {TABS_CONTENT.length > 0
+                  ? TABS_CONTENT.map((tabItemUnit) => {
+                      return (
+                        <TabsTrigger
+                          key={tabItemUnit.value}
+                          value={tabItemUnit.value}
+                          className={cn(
+                            "group-data-horizontal/tabs:after:bottom-[-15px] text-xs flex items-center cursor-pointer py-1 pl-2 pr-1 h-[29px]!",
+                            activeFilter === tabItemUnit.value &&
+                              activeTabClass,
+                          )}
+                        >
+                          <div
+                            className="size-1 rounded-full bg-primary shrink-0"
+                            style={{
+                              backgroundColor: tabItemUnit.color,
+                            }}
+                          ></div>
+                          <span className="font-medium">
+                            {tabItemUnit.name}
+                          </span>
+                          <div className="bg-secondary h-full rounded-sm border px-1 py-1 text-[11px] flex items-center justify-center shrink-0">
+                            {tabItemUnit.count}
+                          </div>
+                        </TabsTrigger>
+                      );
+                    })
+                  : null}
+              </TabsList>
+            </Tabs>
+            <TotalEmails className="hidden lg:flex ml-auto shrink-0" />
+          </EqualPadding>
+        </div>
+      }
     >
-      <div className="w-full border-b">
-        <EqualPadding className="w-full flex items-center gap-4 pl-4">
-          <Input
-            type="text"
-            className={"size-4 p-2 shrink-0 rounded-sm mt-1"}
-          />
-          <Tabs
-            value={activeFilter}
-            onValueChange={handleFilters}
-            className={"min-w-0 flex-1 overflow-x-auto overflow-y-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"}
-          >
-            <TabsList variant="line" className={"gap-4"}>
-              {TABS_CONTENT.length > 0
-                ? TABS_CONTENT.map((tabItemUnit) => {
-                    return (
-                      <TabsTrigger
-                        key={tabItemUnit.value}
-                        value={tabItemUnit.value}
-                        className={cn(
-                          "group-data-horizontal/tabs:after:bottom-[-15px] text-xs flex items-center cursor-pointer py-1 pl-2 pr-1 h-[29px]!",
-                          activeFilter === tabItemUnit.value && activeTabClass,
-                        )}
-                      >
-                        <div
-                          className="size-1 rounded-full bg-primary shrink-0"
+      {/* CHILDREN */}
 
-                          style={{
-                            backgroundColor: tabItemUnit.color,
-                          }}
-                        ></div>
-                        <span className="font-medium">{tabItemUnit.name}</span>
-                        <div className="bg-secondary h-full rounded-sm border px-1 py-1 text-[11px] flex items-center justify-center shrink-0">
-                          {tabItemUnit.count}
-                        </div>
-                      </TabsTrigger>
-                    );
-                  })
-                : null}
-            </TabsList>
-          </Tabs>
-          <TotalEmails className="hidden lg:flex ml-auto shrink-0" />
-        </EqualPadding>
-      </div>
+      {/* Add Empty states */}
+      {/* add email loading states - fetching */}
     </PageWrapper>
   );
 }
