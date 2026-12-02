@@ -1,16 +1,40 @@
 import { Button } from "@repo/ui";
 import { cn } from "@repo/ui/cn";
-import { IconReload } from "@tabler/icons-react";
+import { IconClockHour4, IconReload } from "@tabler/icons-react";
 
-export const LastSyncSection = ({ className }: { className?: string }) => {
+const formatter = Intl.NumberFormat("en-IN");
+
+export const TotalEmails = ({ className }: { className?: string }) => {
+  const totalEmails = 4922;
   return (
     <div
       className={cn(
-        "flex items-center justify-center gap-1 text-[11px] text-secondary-foreground dark:text-neutral-500",
+        "text-[11px] text-secondary-foreground dark:text-neutral-400 flex items-center gap-1",
         className,
       )}
     >
-      <p>Last sync at 9:49pm</p>
+      <span className="font-inter-mono">{formatter.format(totalEmails)}</span>
+      <span className="font-inter">emails</span>
+    </div>
+  );
+};
+
+export const LastSyncSection = ({ className }: { className?: string }) => {
+  const time = "9:32pm";
+  return (
+    <div
+      className={cn(
+        "flex items-center justify-center gap-1 text-[11px] text-secondary-foreground dark:text-neutral-400",
+        className,
+      )}
+    >
+      {time && (
+        <div className="flex items-center gap-1">
+          <IconClockHour4 size={12} className="shrink-0 mt-px" />
+          <p>Last sync at {time}</p>
+        </div>
+      )}
+      <TotalEmails className="lg:hidden" />
     </div>
   );
 };

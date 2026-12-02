@@ -1,5 +1,5 @@
 "use client";
-import { LastSyncSection } from "@/components/inbox";
+import { LastSyncSection, TotalEmails } from "@/components/inbox";
 import { EqualPadding } from "@/components/wrappers/equal-padding";
 import PageWrapper from "@/components/wrappers/page-wrapper";
 import { Input, Tabs, TabsList, TabsTrigger } from "@repo/ui";
@@ -103,7 +103,7 @@ export default function InboxPage() {
                 </Button>
               </div>
             </div>
-            <LastSyncSection className="lg:ml-auto" />
+            <LastSyncSection className="w-full lg:w-auto justify-between lg:justify-center px-1 pt-1" />
           </nav>
         </header>
       }
@@ -118,7 +118,7 @@ export default function InboxPage() {
           <Tabs
             value={activeFilter}
             onValueChange={handleFilters}
-            className={"overflow-x-auto overflow-y-hidden"}
+            className={"min-w-0 flex-1 overflow-x-auto overflow-y-hidden"}
           >
             <TabsList variant="line" className={"gap-4"}>
               {TABS_CONTENT.length > 0
@@ -149,6 +149,7 @@ export default function InboxPage() {
                 : null}
             </TabsList>
           </Tabs>
+          <TotalEmails className="hidden lg:flex ml-auto shrink-0" />
         </EqualPadding>
       </div>
     </PageWrapper>
