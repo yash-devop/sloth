@@ -74,6 +74,7 @@ export default function InboxPage() {
 
   return (
     <PageWrapper
+      sticky
       title="Inbox"
       actions={
         <header className="flex w-full h-full">
@@ -108,7 +109,6 @@ export default function InboxPage() {
         </header>
       }
       className=""
-      sticky
       toolbar={
         <div className="w-full border-b">
           <EqualPadding className="w-full flex items-center gap-4 md:px-6!">
