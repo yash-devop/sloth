@@ -3,7 +3,7 @@ import { cva, VariantProps } from "@repo/ui/cva";
 import type { ComponentType } from "react";
 
 const labelVariants = cva(
-  "flex items-center w-fit justify-center rounded-md h-6 has-[svg]:gap-1  cursor-default select-none",
+  "flex items-center w-fit justify-center rounded-md h-5.5 has-[svg]:gap-1  cursor-default select-none",
   {
     variants: {
       variant: {
@@ -11,15 +11,17 @@ const labelVariants = cva(
         low: "bg-muted dark:bg-transparent text-muted-foreground border",
         medium:
           "bg-sky-600/15 dark:bg-sky-600/10 text-sky-600 border border-blue-900/15",
-        high: "bg-amber-600/20 dark:bg-amber-600/10 text-amber-600 border border-amber-900/15",
-        urgent: "bg-red-600/15 text-red-600 border border-red-600/15",
-        error: "bg-red-800/15 text-red-600 border border-red-900/15",
-        warn: "bg-amber-600/20 dark:bg-amber-600/10 text-amber-600 border border-amber-900/15",
+        high: "bg-amber-600/20 dark:bg-amber-600/5 text-amber-600 border border-amber-900/15",
+        urgent:
+          "bg-red-600/15 dark:bg-red-600/5 text-red-600 border border-red-600/15",
+        error:
+          "bg-red-600/15 dark:bg-red-800/5 text-red-600 border border-red-900/15",
+        warn: "bg-amber-600/20 dark:bg-amber-600/5 text-amber-600 border border-amber-900/15",
         success: "bg-green-800/15 text-green-600 border border-green-900/15",
-        info: "bg-purple-800/15 text-purple-600 border border-purple-900/15",
+        info: "bg-purple-800/15 dark:bg-purple-800/10 text-purple-700/90 border border-purple-900/15",
       },
       size: {
-        sm: "px-2 text-[11px]",
+        sm: "px-1.5 text-[11px]",
       },
     },
     defaultVariants: {
@@ -42,6 +44,6 @@ export const InboxLabels = ({
 } & VariantProps<typeof labelVariants>) => (
   <div className={cn(labelVariants({ size, variant, className }))}>
     {Icon && <Icon className="size-3.5" />}
-    <h2>{name}</h2>
+    <h2 className="mt-px">{name}</h2>
   </div>
 );
