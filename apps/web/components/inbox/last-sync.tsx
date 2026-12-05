@@ -9,7 +9,7 @@ export const TotalEmails = ({ className }: { className?: string }) => {
   return (
     <div
       className={cn(
-        "text-[11px] text-secondary-foreground dark:text-neutral-400 flex items-end gap-1",
+        "text-xxs text-secondary-foreground dark:text-neutral-400 flex items-end gap-1",
         className,
       )}
     >
@@ -28,7 +28,7 @@ export const LastSyncSection = ({ className }: { className?: string }) => {
   return (
     <div
       className={cn(
-        "flex items-center justify-center gap-1 text-[11px] text-secondary-foreground dark:text-neutral-400",
+        "flex items-center justify-center gap-1 text-xxs text-secondary-foreground dark:text-neutral-400",
         className,
       )}
     >

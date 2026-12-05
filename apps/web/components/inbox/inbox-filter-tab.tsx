@@ -29,7 +29,7 @@ const InboxTabContent = ({ tab }: { tab: InboxFilterTab }) => (
       style={{ backgroundColor: tab.color }}
     />
     <span className="font-medium">{tab.name}</span>
-    <div className="bg-secondary h-full rounded-sm border px-1 py-1 text-[11px] flex items-center justify-center shrink-0">
+    <div className="bg-secondary h-full rounded-sm border px-1 py-1 text-xxs flex items-center justify-center shrink-0">
       {tab.count}
     </div>
   </>
