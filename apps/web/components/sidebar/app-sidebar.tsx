@@ -39,7 +39,7 @@ export const AppSidebar = () => {
           <Fragment key={group.label}>
             {index > 0 && <SidebarSeparator className="mx-0 w-full" />}
             <SidebarGroup className="gap-1">
-              <SidebarGroupLabel className="text-muted-foreground font-light text-xxs">
+              <SidebarGroupLabel className="text-muted-foreground font-light text-[11px]">
                 {group.label}
               </SidebarGroupLabel>
               <SidebarGroupContent>

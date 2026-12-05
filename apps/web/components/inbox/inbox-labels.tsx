@@ -19,7 +19,7 @@ const labelVariants = cva(
         info: "bg-purple-800/15 text-purple-600 border border-purple-900/15",
       },
       size: {
-        sm: "px-2 text-xxs",
+        sm: "px-2 text-[11px]",
       },
     },
     defaultVariants: {
