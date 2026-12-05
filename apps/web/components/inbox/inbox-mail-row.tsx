@@ -81,54 +81,66 @@ export const InboxMailRow = ({ mail }: { mail: InboxMail }) => {
         />
       </div>
 
-      <div className="flex min-w-0 flex-1 items-center">
-        <div className="max-w-[210px] w-full">
-          <span
-            className={cn(
-              "flex items-center gap-1.5 text-[13px] truncate min-w-0",
-              mail.unread
-                ? "font-semibold"
-                : "font-medium text-secondary-foreground",
-            )}
-          >
-            {mail.sender}
-          </span>
-        </div>
-        <div className="flex w-full min-w-0 items-center relative">
-          {mail.unread && (
+      <div className="flex min-w-0 flex-1 flex-col gap-1 md:flex-row md:items-center md:gap-3">
+        <div className="flex items-center justify-between gap-2 md:contents">
+          <div className="flex min-w-0 flex-1 items-center md:w-full md:max-w-[210px] md:flex-none">
             <span
-              aria-hidden
-              className="size-1.25 shrink-0 rounded-full bg-primary absolute"
-            />
-          )}
-          <span
-            className={cn(
-              "truncate text-xs ml-4",
-              mail.unread
-                ? "text-foreground font-semibold"
-                : "text-foreground/90",
-            )}
-          >
-            {mail.subject}
-            <span className={"text-muted-foreground/90 font-normal"}>
-              {" - "}
-              {mail.shortMessagePreview}
+              className={cn(
+                "flex items-center gap-1.5 text-[13px] truncate min-w-0",
+                mail.unread
+                  ? "font-semibold"
+                  : "font-medium text-secondary-foreground",
+              )}
+            >
+              {mail.unread && (
+                <span
+                  aria-hidden
+                  className="size-1.25 shrink-0 rounded-full bg-primary md:hidden"
+                />
+              )}
+              {mail.sender}
             </span>
+          </div>
+          <div className="flex shrink-0 items-center gap-1.5 md:order-3">
+            <InboxLabels
+              name={priority.label}
+              variant={priority.variant}
+              icon={priority.icon}
+            />
+            {action && (
+              <InboxLabels name={action.label} variant={action.variant} />
+            )}
+          </div>
+        </div>
+
+        <div className="flex items-center justify-between gap-2 md:contents">
+          <div className="flex min-w-0 flex-1 items-center relative md:order-2">
+            {mail.unread && (
+              <span
+                aria-hidden
+                className="size-1.25 shrink-0 rounded-full bg-primary absolute hidden md:block"
+              />
+            )}
+            <span
+              className={cn(
+                "truncate text-xs md:ml-4",
+                mail.unread
+                  ? "text-foreground font-semibold"
+                  : "text-foreground/90",
+              )}
+            >
+              {mail.subject}
+              <span className={"text-muted-foreground/90 font-normal"}>
+                {" - "}
+                {mail.shortMessagePreview}
+              </span>
+            </span>
+          </div>
+          <span className="flex shrink-0 items-center justify-end text-[10px] text-muted-foreground md:order-4 md:w-full md:max-w-[70px]">
+            {mail.time}
           </span>
         </div>
       </div>
-
-      <div className="flex shrink-0 items-center gap-1.5">
-        <InboxLabels
-          name={priority.label}
-          variant={priority.variant}
-          icon={priority.icon}
-        />
-        {action && <InboxLabels name={action.label} variant={action.variant} />}
-      </div>
-      <span className="flex w-full max-w-[70px] shrink-0 items-center justify-end text-[10px] text-muted-foreground">
-        {mail.time}
-      </span>
     </EqualPadding>
   );
 };
