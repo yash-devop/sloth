@@ -5,7 +5,7 @@ import { TabsTrigger } from "@repo/ui/tabs";
 import React from "react";
 
 const triggerClass = cn(
-  "group-data-horizontal/tabs:after:bottom-[-15px] text-xs flex items-center cursor-pointer py-1 pl-2 pr-1 h-[29px]!",
+  "group-data-horizontal/tabs:after:bottom-[-14px] text-xs flex items-center cursor-pointer py-1 pl-2 pr-1 h-[29px]!",
 );
 
 const activeTriggerClass = cn(
@@ -15,11 +15,12 @@ const activeTriggerClass = cn(
 );
 
 const mobileTabClass = cn(
-  "inline-flex items-center justify-center gap-1.5 rounded-md border border-transparent text-xs font-medium whitespace-nowrap text-foreground/60 transition-colors hover:text-foreground dark:text-muted-foreground dark:hover:text-foreground cursor-pointer py-1 pl-2 pr-1 h-[29px]",
+  "relative inline-flex items-center justify-center gap-1.5 rounded-md border border-transparent text-xs font-medium whitespace-nowrap text-foreground/60 transition-colors hover:text-foreground dark:text-muted-foreground dark:hover:text-foreground cursor-pointer py-1 pl-2 pr-1 h-[29px]",
+  "after:absolute after:inset-x-0 after:bottom-[-10px] after:h-0.5 after:bg-foreground after:opacity-0 after:transition-opacity",
 );
 
 const mobileActiveTabClass = cn(
-  "border-border bg-input/30 text-foreground dark:border-border dark:bg-input/30 dark:text-foreground",
+  "border-border bg-input/30 text-foreground dark:border-border dark:bg-input/30 dark:text-foreground after:opacity-100",
 );
 
 const InboxTabContent = ({ tab }: { tab: InboxFilterTab }) => (

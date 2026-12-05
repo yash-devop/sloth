@@ -80,11 +80,14 @@ export default function InboxPage() {
             />
             <Carousel
               opts={{ align: "start", containScroll: "trimSnaps" }}
-              className="md:hidden min-w-0 flex-1"
+              className="md:hidden min-w-0 flex-1 -mb-2.5"
             >
               <CarouselContent className="-ml-2">
                 {inboxFilterTabs.map((tab) => (
-                  <CarouselItem key={tab.value} className="basis-auto pl-2">
+                  <CarouselItem
+                    key={tab.value}
+                    className="basis-auto pl-2 pb-2.5"
+                  >
                     <InboxMobileTab
                       tab={tab}
                       active={activeFilter === tab.value}
@@ -98,7 +101,7 @@ export default function InboxPage() {
               value={activeFilter}
               onValueChange={handleFilters}
               className={
-                "hidden md:flex min-w-0 flex-1 overflow-x-auto overflow-y-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                "hidden md:flex min-w-0 flex-1 overflow-x-auto overflow-y-hidden pb-3 -mb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
               }
             >
               <TabsList variant="line" className={"gap-4"}>
