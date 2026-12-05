@@ -3,6 +3,7 @@
 import type { EmailPriority } from "@repo/schemas";
 import { Checkbox } from "@repo/ui/checkbox";
 import { cn } from "@repo/ui/cn";
+import { IconUrgent } from "@tabler/icons-react";
 import type { ComponentType } from "react";
 import { useState } from "react";
 import type { EmailActionBadge, InboxMail } from "@/common/inbox-mails";
@@ -25,7 +26,7 @@ const PRIORITY_BADGE_META: Record<
   LOW: { label: "Low", variant: "low", icon: PriorityLowIcon },
   MEDIUM: { label: "Medium", variant: "medium", icon: PriorityMediumIcon },
   HIGH: { label: "High", variant: "high", icon: PriorityHighIcon },
-  URGENT: { label: "Urgent", variant: "urgent", icon: PriorityHighIcon },
+  URGENT: { label: "Urgent", variant: "urgent", icon: IconUrgent },
 };
 
 const ACTION_BADGE_META: Record<
