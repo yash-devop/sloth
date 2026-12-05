@@ -1,0 +1,133 @@
+"use client";
+
+import type { EmailPriority } from "@repo/schemas";
+import { Checkbox } from "@repo/ui/checkbox";
+import { cn } from "@repo/ui/cn";
+import type { ComponentType } from "react";
+import { useState } from "react";
+import type { EmailActionBadge, InboxMail } from "@/common/inbox-mails";
+import {
+  PriorityHighIcon,
+  PriorityLowIcon,
+  PriorityMediumIcon,
+} from "@/components/icons";
+import { EqualPadding } from "../wrappers/equal-padding";
+import { InboxLabels } from "./inbox-labels";
+
+const PRIORITY_BADGE_META: Record<
+  EmailPriority,
+  {
+    label: string;
+    variant: "low" | "medium" | "high" | "urgent";
+    icon: ComponentType<{ className?: string }>;
+  }
+> = {
+  LOW: { label: "Low", variant: "low", icon: PriorityLowIcon },
+  MEDIUM: { label: "Medium", variant: "medium", icon: PriorityMediumIcon },
+  HIGH: { label: "High", variant: "high", icon: PriorityHighIcon },
+  URGENT: { label: "Urgent", variant: "urgent", icon: PriorityHighIcon },
+};
+
+const ACTION_BADGE_META: Record<
+  EmailActionBadge,
+  { label: string; variant: "info" | "warn" | "error" }
+> = {
+  NEEDS_REPLY: { label: "Needs reply", variant: "info" },
+  DUE_TODAY: { label: "Due today", variant: "warn" },
+  DUE_TOMORROW: { label: "Due tomorrow", variant: "warn" },
+  OVERDUE: { label: "Overdue", variant: "error" },
+};
+
+export const InboxMailRow = ({ mail }: { mail: InboxMail }) => {
+  const [selected, setSelected] = useState(false);
+  const [opened, setOpened] = useState(false);
+
+  const action = mail.action ? ACTION_BADGE_META[mail.action] : null;
+  const priority = PRIORITY_BADGE_META[mail.priority];
+
+  const openMail = () => setOpened(true);
+
+  return (
+    <EqualPadding
+      role="button"
+      tabIndex={0}
+      aria-expanded={opened}
+      aria-label={`${mail.sender}: ${mail.subject}`}
+      onClick={openMail}
+      onKeyDown={(event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          openMail();
+        }
+      }}
+      className={cn(
+        "group/row flex w-full cursor-pointer items-center gap-3 outline-none transition-colors",
+        "hover:bg-muted/50 focus-visible:bg-muted/50 focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:ring-inset",
+        selected && "dark:bg-primary/10 hover:dark:bg-primary/10",
+        opened && !selected && "bg-muted/40",
+      )}
+    >
+      <div
+        className="flex shrink-0 items-center"
+        onClick={(event) => event.stopPropagation()}
+        onKeyDown={(event) => event.stopPropagation()}
+      >
+        <Checkbox
+          aria-label={`Select email from ${mail.sender}`}
+          checked={selected}
+          onCheckedChange={setSelected}
+          className="shrink-0 cursor-pointer"
+        />
+      </div>
+
+      <div className="flex min-w-0 flex-1 items-center">
+        <div className="max-w-[210px] w-full">
+          <span
+            className={cn(
+              "flex items-center gap-1.5 text-[13px] truncate min-w-0",
+              mail.unread
+                ? "font-semibold"
+                : "font-medium text-secondary-foreground",
+            )}
+          >
+            {mail.sender}
+          </span>
+        </div>
+        <div className="flex w-full min-w-0 items-center relative">
+          {mail.unread && (
+            <span
+              aria-hidden
+              className="size-1.25 shrink-0 rounded-full bg-primary absolute"
+            />
+          )}
+          <span
+            className={cn(
+              "truncate text-xs ml-4",
+              mail.unread
+                ? "text-foreground font-semibold"
+                : "text-foreground/90",
+            )}
+          >
+            {mail.subject}
+            <span className={"text-muted-foreground/90 font-normal"}>
+              {" - "}
+              {mail.shortMessagePreview}
+            </span>
+          </span>
+        </div>
+      </div>
+
+      <div className="flex shrink-0 items-center gap-1.5">
+        <InboxLabels
+          name={priority.label}
+          variant={priority.variant}
+          icon={priority.icon}
+        />
+        {action && <InboxLabels name={action.label} variant={action.variant} />}
+      </div>
+      <span className="flex w-full max-w-[70px] shrink-0 items-center justify-end text-[10px] text-muted-foreground">
+        {mail.time}
+      </span>
+    </EqualPadding>
+  );
+};

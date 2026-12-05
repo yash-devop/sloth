@@ -7,10 +7,8 @@ import React from "react";
 export const EqualPadding = ({
   children,
   className,
-}: {
-  children: React.ReactNode;
-  className?: string;
-}) => {
+  ...props
+}: React.ComponentProps<"div">) => {
   const { state } = useSidebar();
 
   return (
@@ -20,6 +18,7 @@ export const EqualPadding = ({
         state === "collapsed" && "md:pl-2",
         className,
       )}
+      {...props}
     >
       {children}
     </div>

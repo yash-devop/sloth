@@ -6,9 +6,10 @@ import {
   LastSyncSection,
   TotalEmails,
 } from "@/components/inbox";
+import { InboxMailList } from "@/components/inbox/inbox-mail-list";
 import { EqualPadding } from "@/components/wrappers/equal-padding";
 import PageWrapper from "@/components/wrappers/page-wrapper";
-import { Input, Tabs, TabsList } from "@repo/ui";
+import { Checkbox, Input, Tabs, TabsList } from "@repo/ui";
 import { Button } from "@repo/ui/button";
 import { Carousel, CarouselContent, CarouselItem } from "@repo/ui/carousel";
 import {
@@ -73,8 +74,8 @@ export default function InboxPage() {
       toolbar={
         <div className="w-full border-b">
           <EqualPadding className="w-full flex items-center gap-4 md:px-6!">
-            <Input
-              type="text"
+            <Checkbox
+              // aria-label={`Select email from ${mail.sender}`}
               className={"size-4 p-2 shrink-0 rounded-sm mt-1"}
             />
             <Carousel
@@ -115,7 +116,7 @@ export default function InboxPage() {
         </div>
       }
     >
-      {/* CHILDREN */}
+      <InboxMailList />
 
       {/* Add Empty states */}
       {/* add email loading states - fetching */}
