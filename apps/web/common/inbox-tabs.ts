@@ -15,24 +15,24 @@ export const inboxFilterTabs: InboxFilterTab[] = [
     name: "Unread",
     value: "unread",
     count: "42",
-    color: "#FFD400",
+    color: "var(--unread)",
   },
   {
     name: "Important",
     value: "important",
     count: "221",
-    color: "#17DCC2",
+    color: "var(--important)",
   },
   {
     name: "Needs reply",
     count: "55",
     value: "needs_reply",
-    color: "#177DDC",
+    color: "var(--needsReply)",
   },
   {
     name: "Deadline",
     value: "deadline",
     count: "10",
-    color: "#E33500",
+    color: "var(--deadline)",
   },
 ];
