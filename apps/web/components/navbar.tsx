@@ -7,6 +7,7 @@ import { cn } from "@repo/ui/cn";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { LastSyncSection } from "./inbox";
 import { SlothIcon } from "./icons";
 import { NavbarAccountMenu } from "./navbar-account-menu";
 import { EqualPadding } from "./wrappers/equal-padding";
@@ -53,10 +54,13 @@ export const Navbar = () => {
           </nav>
         </div>
 
-        <NavbarAccountMenu
-          selectedAccount={selectedAccount}
-          onSelectAccount={setSelectedAccount}
-        />
+        <div className="flex items-center gap-3">
+          <LastSyncSection />
+          <NavbarAccountMenu
+            selectedAccount={selectedAccount}
+            onSelectAccount={setSelectedAccount}
+          />
+        </div>
       </EqualPadding>
     </header>
   );

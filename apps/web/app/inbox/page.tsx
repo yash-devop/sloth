@@ -4,7 +4,6 @@ import { inboxMails } from "@/common/inbox-mails";
 import {
   InboxMobileTab,
   InboxTabTrigger,
-  LastSyncSection,
   TotalEmails,
 } from "@/components/inbox";
 import { InboxMailList } from "@/components/inbox/inbox-mail-list";
@@ -71,7 +70,6 @@ export default function InboxPage() {
                 </Button>
               </div>
             </div>
-            <LastSyncSection className="w-full lg:w-auto justify-between lg:justify-center px-1 pt-1" />
           </nav>
         </header>
       }
