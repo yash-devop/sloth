@@ -6,20 +6,17 @@ import {
   SidebarFooter,
   SidebarGroup,
   SidebarGroupContent,
-  SidebarGroupLabel,
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
-  SidebarSeparator,
   useSidebar,
 } from "@repo/ui/sidebar";
 import { cn } from "@repo/ui/cn";
 import { Button } from "@repo/ui/button";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Fragment } from "react";
 import { IconChevronLeft } from "@tabler/icons-react";
-import { sidebarNavGroups } from "@/common/sidebar-nav";
+import { navbarItems } from "@/common/navbar-items";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { AppSidebarHeader } from "./app-sidebar-header";
 
@@ -35,43 +32,40 @@ export const AppSidebar = () => {
     <Sidebar variant="sidebar" className="duration-[0.175s] ease-out">
       <AppSidebarHeader />
       <SidebarContent className="mt-1.5 px-0 mx-0 gap-1">
-        {sidebarNavGroups.map((group, index) => (
-          <Fragment key={group.label}>
-            {index > 0 && <SidebarSeparator className="mx-0 w-full" />}
-            <SidebarGroup className="gap-1">
-              <SidebarGroupLabel className="text-muted-foreground font-light text-[11px]">
-                {group.label}
-              </SidebarGroupLabel>
-              <SidebarGroupContent>
-                <SidebarMenu className="gap-0.5">
-                  {group.items.map((item) => {
-                    const isActive = isActivePath(pathname, item.href);
+        <SidebarGroup className="gap-1">
+          <SidebarGroupContent>
+            <SidebarMenu className="gap-0.5">
+              {navbarItems.map((item) => {
+                const isActive = isActivePath(pathname, item.href);
 
-                    return (
-                      <SidebarMenuItem key={item.title}>
-                        <SidebarMenuButton
-                          isActive={isActive}
-                          tooltip={item.title}
-                          render={<Link href={item.href} />}
-                          className={cn(
-                            "text-[13px] select-none",
-                            isActive
-                              ? "text-sidebar-accent-foreground"
-                              : "text-muted-foreground",
-                          )}
-                          onClick={() => setOpenMobile(false)}
-                        >
-                          <item.icon />
-                          <span>{item.title}</span>
-                        </SidebarMenuButton>
-                      </SidebarMenuItem>
-                    );
-                  })}
-                </SidebarMenu>
-              </SidebarGroupContent>
-            </SidebarGroup>
-          </Fragment>
-        ))}
+                return (
+                  <SidebarMenuItem key={item.title}>
+                    <SidebarMenuButton
+                      isActive={isActive}
+                      tooltip={item.title}
+                      render={<Link href={item.href} />}
+                      className={cn(
+                        "text-[13px] select-none",
+                        isActive
+                          ? "text-sidebar-accent-foreground"
+                          : "text-muted-foreground",
+                      )}
+                      onClick={() => setOpenMobile(false)}
+                    >
+                      <item.icon />
+                      <span>{item.title}</span>
+                      {item.count !== undefined && (
+                        <span className="ms-auto text-[11px] tabular-nums text-muted-foreground">
+                          {item.count}
+                        </span>
+                      )}
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                );
+              })}
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
       </SidebarContent>
       <SidebarFooter className="border-t flex flex-row items-center justify-between">
         <Button
