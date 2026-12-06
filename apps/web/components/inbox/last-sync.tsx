@@ -23,6 +23,19 @@ export const TotalEmails = ({ className }: { className?: string }) => {
   );
 };
 
+export const SyncIconButton = ({ className }: { className?: string }) => {
+  return (
+    <Button
+      variant="ghost"
+      size="icon-sm"
+      aria-label="Sync mails"
+      className={cn("cursor-pointer text-muted-foreground", className)}
+    >
+      <IconReload className="size-3.5" />
+    </Button>
+  );
+};
+
 export const LastSyncSection = ({ className }: { className?: string }) => {
   const time = "9:32pm";
   return (
@@ -40,14 +53,7 @@ export const LastSyncSection = ({ className }: { className?: string }) => {
           </p>
         </div>
       )}
-      <Button
-        variant="ghost"
-        size="icon-sm"
-        aria-label="Sync mails"
-        className="cursor-pointer text-muted-foreground"
-      >
-        <IconReload className="size-3.5" />
-      </Button>
+      <SyncIconButton />
     </div>
   );
 };
