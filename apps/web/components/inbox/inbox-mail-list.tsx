@@ -35,7 +35,7 @@ export const InboxMailList = () => {
               value={group.value}
               className={"w-full group divide-y border-b"}
             >
-              <AccordionTrigger className="**:data-[slot=accordion-trigger-icon]:hidden rounded-none h-12 flex items-center hover:no-underline cursor-pointers">
+              <AccordionTrigger className="**:data-[slot=accordion-trigger-icon]:hidden rounded-none h-12 flex items-center hover:no-underline cursor-pointer bg-sidebar-accent/s bg-primary/10">
                 <EqualPadding className="flex items-center w-full h-full">
                   <span className="flex items-center gap-2 text-secondary-foreground font-normal text-xs">
                     <IconCaretDownFilled
