@@ -32,7 +32,7 @@ export const NavbarAccountMenu = ({
     <DropdownMenu>
       <DropdownMenuTrigger
         aria-label="Open account menu"
-        className="flex items-center gap-2 rounded-full border  p-1 focus-visible:ring-3 focus-visible:ring-ring/50"
+        className="flex items-center gap-2 rounded-full border  p-1 focus-visible:ring-3 focus-visible:ring-ring/50 bg-white"
       >
         <Avatar className={"size-5 ring ring-border"}>
           <AvatarImage src="https://github.com/shadcn.png" />
