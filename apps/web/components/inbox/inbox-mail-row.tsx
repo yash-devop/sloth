@@ -39,8 +39,15 @@ const ACTION_BADGE_META: Record<
   OVERDUE: { label: "Overdue", variant: "error" },
 };
 
-export const InboxMailRow = ({ mail }: { mail: InboxMail }) => {
-  const [selected, setSelected] = useState(false);
+export const InboxMailRow = ({
+  mail,
+  selected,
+  onSelectedChange,
+}: {
+  mail: InboxMail;
+  selected: boolean;
+  onSelectedChange: () => void;
+}) => {
   const [opened, setOpened] = useState(false);
 
   const action = mail.action ? ACTION_BADGE_META[mail.action] : null;
@@ -77,7 +84,7 @@ export const InboxMailRow = ({ mail }: { mail: InboxMail }) => {
         <Checkbox
           aria-label={`Select email from ${mail.sender}`}
           checked={selected}
-          onCheckedChange={setSelected}
+          onCheckedChange={onSelectedChange}
           className="shrink-0 cursor-pointer"
         />
       </div>

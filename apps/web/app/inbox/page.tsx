@@ -1,5 +1,6 @@
 "use client";
 import { inboxFilterTabs } from "@/common/inbox-tabs";
+import { inboxMails } from "@/common/inbox-mails";
 import {
   InboxMobileTab,
   InboxTabTrigger,
@@ -17,6 +18,7 @@ import {
   InputGroupAddon,
   InputGroupInput,
 } from "@repo/ui/input-group";
+import { useInboxSelection } from "@/components/inbox/use-inbox-selection";
 import { IconFilterFilled, IconReload, IconSearch } from "@tabler/icons-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
@@ -24,6 +26,9 @@ export default function InboxPage() {
   const searchParams = useSearchParams();
   const pathname = usePathname();
   const { replace } = useRouter();
+
+  const { selectedIds, allSelected, someSelected, toggleAll, toggle } =
+    useInboxSelection(inboxMails);
 
   const activeFilter = searchParams.get("filter") ?? "all";
 
@@ -75,7 +80,11 @@ export default function InboxPage() {
         <div className="w-full border-b">
           <EqualPadding className="w-full flex items-center gap-4">
             <Checkbox
-              // aria-label={`Select email from ${mail.sender}`}
+              aria-label="Select all emails"
+              checked={allSelected}
+              indeterminate={someSelected}
+              disabled={inboxMails.length === 0}
+              onCheckedChange={toggleAll}
               className={"size-4 p-2 shrink-0 rounded-sm mt-1"}
             />
             <Carousel
@@ -119,7 +128,7 @@ export default function InboxPage() {
         </div>
       }
     >
-      <InboxMailList />
+      <InboxMailList selectedIds={selectedIds} onToggleMail={toggle} />
 
       {/* Add Empty states */}
       {/* add email loading states - fetching */}

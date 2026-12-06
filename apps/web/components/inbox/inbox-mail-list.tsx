@@ -16,7 +16,13 @@ const inboxMailGroups: { value: InboxMailGroup; label: string }[] = [
   { value: "older", label: "Older" },
 ];
 
-export const InboxMailList = () => {
+export const InboxMailList = ({
+  selectedIds,
+  onToggleMail,
+}: {
+  selectedIds: string[];
+  onToggleMail: (id: string) => void;
+}) => {
   return (
     <div className="w-full flex flex-col h-full">
       <Accordion
@@ -49,7 +55,12 @@ export const InboxMailList = () => {
               <AccordionContent className={"w-full pb-0"}>
                 <div className="divide-y">
                   {mails.map((mail) => (
-                    <InboxMailRow key={mail.id} mail={mail} />
+                    <InboxMailRow
+                      key={mail.id}
+                      mail={mail}
+                      selected={selectedIds.includes(mail.id)}
+                      onSelectedChange={() => onToggleMail(mail.id)}
+                    />
                   ))}
                 </div>
               </AccordionContent>
