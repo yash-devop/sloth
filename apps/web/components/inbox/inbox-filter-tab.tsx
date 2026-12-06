@@ -9,13 +9,13 @@ const triggerClass = cn(
 );
 
 const activeTriggerClass = cn(
-  "h-7 py-1 pl-2 pr-1 rounded-md",
+  "h-7 py-1 pl-2 pr-1 rounded-full",
   "group-data-[variant=line]/tabs-list:data-active:border-border group-data-[variant=line]/tabs-list:data-active:bg-input/30",
   "dark:group-data-[variant=line]/tabs-list:data-active:border-border dark:group-data-[variant=line]/tabs-list:data-active:bg-input/30",
 );
 
 const mobileTabClass = cn(
-  "relative inline-flex items-center justify-center gap-1.5 rounded-md border border-transparent text-xs font-medium whitespace-nowrap text-foreground/60 transition-colors hover:text-foreground dark:text-muted-foreground dark:hover:text-foreground cursor-pointer py-1 pl-2 pr-1 h-[29px]",
+  "relative inline-flex items-center justify-center gap-1.5 rounded-full border border-transparent text-xs font-medium whitespace-nowrap text-foreground/60 transition-colors hover:text-foreground dark:text-muted-foreground dark:hover:text-foreground cursor-pointer py-1 pl-2 pr-1 h-[29px]",
   "after:absolute after:inset-x-0 after:bottom-[-10px] after:h-0.5 after:bg-foreground after:opacity-0 after:transition-opacity",
 );
 
@@ -30,7 +30,7 @@ const InboxTabContent = ({ tab }: { tab: InboxFilterTab }) => (
       style={{ backgroundColor: tab.color }}
     />
     <span className="font-medium">{tab.name}</span>
-    <div className="bg-secondary h-full rounded-sm border px-1 py-1 text-[11px] flex items-center justify-center shrink-0">
+    <div className="bg-secondary h-full rounded-full border px-1 py-1 text-[11px] flex items-center justify-center shrink-0">
       {tab.count}
     </div>
   </>

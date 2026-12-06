@@ -3,7 +3,7 @@ import { cva, VariantProps } from "@repo/ui/cva";
 import type { ComponentType } from "react";
 
 const labelVariants = cva(
-  "flex items-center w-fit justify-center rounded-md h-5.5 has-[svg]:gap-1  cursor-default select-none",
+  "flex items-center w-fit justify-center rounded-full h-5.5 has-[svg]:gap-1  cursor-default select-none",
   {
     variants: {
       variant: {
