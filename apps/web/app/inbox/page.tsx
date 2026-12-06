@@ -73,7 +73,7 @@ export default function InboxPage() {
       className=""
       toolbar={
         <div className="w-full border-b">
-          <EqualPadding className="w-full flex items-center gap-4 md:px-6!">
+          <EqualPadding className="w-full flex items-center gap-4">
             <Checkbox
               // aria-label={`Select email from ${mail.sender}`}
               className={"size-4 p-2 shrink-0 rounded-sm mt-1"}

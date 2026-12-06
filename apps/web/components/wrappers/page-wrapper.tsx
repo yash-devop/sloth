@@ -1,6 +1,5 @@
 "use client";
 import { AppSidebarTrigger } from "@/components/sidebar";
-import { useSidebar } from "@repo/ui";
 import { cn } from "@repo/ui/cn";
 import React from "react";
 import { EqualPadding } from "./equal-padding";
@@ -22,7 +21,6 @@ export default function PageWrapper({
   toolbar?: React.ReactNode;
   sticky?: boolean;
 }) {
-  const { state } = useSidebar();
   return (
     <div className={cn(`w-full flex flex-col items-start  `, className)}>
       <div
