@@ -1,6 +1,8 @@
 "use client";
 
+import { navbarAccounts } from "@/common/navbar-accounts";
 import { Avatar, AvatarFallback, AvatarImage } from "@repo/ui/avatar";
+import { cn } from "@repo/ui/cn";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -15,61 +17,94 @@ import {
   IconCheck,
   IconChevronDown,
   IconSettings,
+  IconStack2,
 } from "@tabler/icons-react";
-import { navbarAccounts } from "@/common/navbar-accounts";
 import Link from "next/link";
+import { useState } from "react";
+
+const allAccounts = null;
 
 export const NavbarAccountMenu = ({
-  selectedAccount,
-  onSelectAccount,
+  compact = false,
+  showAll = false,
+  defaultAccount = null,
+  className,
 }: {
-  selectedAccount: string | null;
-  onSelectAccount: (account: string) => void;
+  compact?: boolean;
+  showAll?: boolean;
+  defaultAccount?: string | null;
+  className?: string;
 }) => {
-  const activeAccount = selectedAccount ?? navbarAccounts[0] ?? null;
+  const [selectedAccount, setSelectedAccount] = useState<string | null>(
+    defaultAccount,
+  );
+  const activeAccount =
+    selectedAccount ?? (showAll ? allAccounts : (navbarAccounts[0] ?? null));
+  const options = showAll ? [allAccounts, ...navbarAccounts] : navbarAccounts;
 
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
         aria-label="Open account menu"
-        className="flex items-center gap-2 rounded-full border  p-1 focus-visible:ring-3 focus-visible:ring-ring/50 bg-white"
+        className={cn(
+          "flex items-center gap-2 rounded-full border border-input bg-white dark:bg-foreground/5 focus-visible:ring-3 focus-visible:ring-ring/50",
+          compact ? "h-8 px-2.5 text-[13px] text-muted-foreground" : "p-1",
+          className,
+        )}
       >
         <Avatar className={"size-5 ring ring-border"}>
           <AvatarImage src="https://github.com/shadcn.png" />
           <AvatarFallback className={"text-[10px]"}>CN</AvatarFallback>
         </Avatar>
-        {activeAccount && (
-          <span className="max-w-40 truncate pe-1 text-[13px] text-muted-foreground">
-            {activeAccount}
-          </span>
+        {compact ? (
+          <>
+            <span className="max-w-40 truncate">
+              {selectedAccount ?? "All"}
+            </span>
+            <IconChevronDown size={14} />
+          </>
+        ) : (
+          <>
+            {activeAccount && (
+              <span className="max-w-40 truncate pe-1 text-[13px] text-muted-foreground">
+                {activeAccount}
+              </span>
+            )}
+            <IconChevronDown size={16} className="text-secondary-foreground" />
+          </>
         )}
-        <IconChevronDown size={16} className="text-secondary-foreground" />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-60">
-        <div className="flex items-center gap-2 px-1.5 py-1.5">
-          <Avatar className={"size-5 ring ring-border"}>
-            <AvatarImage src="https://github.com/shadcn.png" />
-            <AvatarFallback className={"text-[10px]"}>CN</AvatarFallback>
-          </Avatar>
-          <div className="min-w-0">
-            <p className="truncate text-xs font-medium">CN</p>
-            <p className="truncate text-[11px] text-muted-foreground">
-              cn@gmail.com
-            </p>
-          </div>
-        </div>
+        {!compact && (
+          <>
+            <div className="flex items-center gap-2 px-1.5 py-1.5">
+              <Avatar className={"size-5 ring ring-border"}>
+                <AvatarImage src="https://github.com/shadcn.png" />
+                <AvatarFallback className={"text-[10px]"}>CN</AvatarFallback>
+              </Avatar>
+              <div className="min-w-0">
+                <p className="truncate text-xs font-medium">CN</p>
+                <p className="truncate text-[11px] text-muted-foreground">
+                  cn@gmail.com
+                </p>
+              </div>
+            </div>
 
-        <DropdownMenuSeparator />
+            <DropdownMenuSeparator />
+          </>
+        )}
 
         <DropdownMenuGroup>
-          <DropdownMenuLabel>Gmail accounts</DropdownMenuLabel>
-          {navbarAccounts.map((account) => (
+          <DropdownMenuLabel>
+            {showAll ? "Accounts" : "Gmail accounts"}
+          </DropdownMenuLabel>
+          {options.map((account) => (
             <DropdownMenuItem
-              key={account}
-              onClick={() => onSelectAccount(account)}
+              key={account ?? "all"}
+              onClick={() => setSelectedAccount(account)}
             >
-              <IconBrandGmail />
-              <span className="truncate">{account}</span>
+              {account === allAccounts ? <IconStack2 /> : <IconBrandGmail />}
+              <span className="truncate">{account ?? "All accounts"}</span>
               {activeAccount === account && <IconCheck className="ml-auto" />}
             </DropdownMenuItem>
           ))}

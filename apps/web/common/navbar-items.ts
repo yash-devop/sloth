@@ -18,6 +18,7 @@ export const navbarItems: NavbarItem[] = [
     title: "Triage",
     href: "/inbox",
     icon: IconSparkles,
+    count: inboxMails.filter((mail) => mail.unread).length,
   },
   {
     title: "Tasks",

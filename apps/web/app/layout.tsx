@@ -1,3 +1,4 @@
+import { MobileTabBar } from "@/components/mobile-tab-bar";
 import { Navbar } from "@/components/navbar";
 import { ThemeProvider } from "@/components/theme-provider";
 import type { Metadata } from "next";
@@ -41,6 +42,7 @@ export default function RootLayout({
             <div className="min-h-0 flex-1 overflow-hidden rounded-xl border border-input bg-background">
               {children}
             </div>
+            <MobileTabBar />
           </main>
         </ThemeProvider>
       </body>
