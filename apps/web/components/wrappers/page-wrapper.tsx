@@ -1,5 +1,4 @@
 "use client";
-import { AppSidebarTrigger } from "@/components/sidebar";
 import { cn } from "@repo/ui/cn";
 import React from "react";
 import { EqualPadding } from "./equal-padding";
@@ -29,7 +28,6 @@ export default function PageWrapper({
         <EqualPadding className="">
           <div className="flex w-full flex-col gap-3 lg:flex-row lg:items-center">
             <div className="flex items-center gap-2 h-full shrink-0">
-              <AppSidebarTrigger when="collapsed" />
               <h1 className="font-medium text-foreground text-sm md:text-base leading-8">
                 {title}
               </h1>

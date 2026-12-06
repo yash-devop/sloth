@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Geist_Mono } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
 import "./globals.css";
+import { Navbar } from "@/components/navbar";
 
 const interSans = Inter({
   variable: "--font-inter",
@@ -26,14 +27,21 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${interSans.variable} ${interMono.variable}`}>
+      <body
+        className={`${interSans.variable} ${interMono.variable} h-dvh overflow-hidden bg-muted p-1`}
+      >
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
           enableSystem
           disableTransitionOnChange
         >
-          {children}
+          <main className="flex h-full min-h-0 flex-col overflow-hidden">
+            <Navbar />
+            <div className="min-h-0 flex-1 overflow-hidden rounded-xl border bg-background">
+              {children}
+            </div>
+          </main>
         </ThemeProvider>
       </body>
     </html>
