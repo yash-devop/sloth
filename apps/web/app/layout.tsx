@@ -38,7 +38,7 @@ export default function RootLayout({
         >
           <main className="flex h-full min-h-0 flex-col overflow-hidden">
             <Navbar />
-            <div className="min-h-0 flex-1 overflow-hidden rounded-xl border bg-background">
+            <div className="min-h-0 flex-1 overflow-hidden rounded-xl border border-input bg-background">
               {children}
             </div>
           </main>
