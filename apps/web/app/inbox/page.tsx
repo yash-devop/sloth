@@ -2,6 +2,7 @@
 import { defaultInboxFilter, inboxFilterTabs } from "@/common/inbox-tabs";
 import { inboxMails } from "@/common/inbox-mails";
 import {
+  InboxBriefingStrip,
   InboxMobileTab,
   InboxTabTrigger,
   TotalEmails,
@@ -9,8 +10,7 @@ import {
 import { InboxMailList } from "@/components/inbox/inbox-mail-list";
 import { EqualPadding } from "@/components/wrappers/equal-padding";
 import PageWrapper from "@/components/wrappers/page-wrapper";
-import { Checkbox, Input, Tabs, TabsList } from "@repo/ui";
-import { Button } from "@repo/ui/button";
+import { Checkbox, Tabs, TabsList } from "@repo/ui";
 import { Carousel, CarouselContent, CarouselItem } from "@repo/ui/carousel";
 import {
   InputGroup,
@@ -18,10 +18,11 @@ import {
   InputGroupInput,
 } from "@repo/ui/input-group";
 import { useInboxSelection } from "@/components/inbox/use-inbox-selection";
-import { IconFilterFilled, IconReload, IconSearch } from "@tabler/icons-react";
+import { IconSearch } from "@tabler/icons-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { Suspense } from "react";
 
-export default function InboxPage() {
+function InboxPageContent() {
   const searchParams = useSearchParams();
   const pathname = usePathname();
   const { replace } = useRouter();
@@ -30,6 +31,14 @@ export default function InboxPage() {
     useInboxSelection(inboxMails);
 
   const activeFilter = searchParams.get("filter") ?? defaultInboxFilter;
+
+  const needsReplyCount = inboxMails.filter(
+    (mail) => mail.action === "NEEDS_REPLY",
+  ).length;
+
+  const readyToLabelCount = inboxMails.filter(
+    (mail) => !mail.action && mail.priority === "LOW",
+  ).length;
 
   const handleFilters = (filter: string) => {
     const params = new URLSearchParams(searchParams);
@@ -41,7 +50,6 @@ export default function InboxPage() {
   return (
     <PageWrapper
       sticky
-      title="Inbox"
       actions={
         <header className="flex w-full h-full">
           <nav className="flex flex-col lg:flex-row lg:justify-between lg:items-center items-start w-full h-full gap-2 lg:gap-x-2">
@@ -57,23 +65,12 @@ export default function InboxPage() {
                     className="w-full"
                   />
                 </InputGroup>
-                <Button
-                  variant={"outline"}
-                  className="cursor-pointer shrink-0 text-secondary-foreground"
-                >
-                  <IconFilterFilled />
-                  <span className="hidden md:block">Filter</span>
-                </Button>
-                <Button variant={"default"} className="cursor-pointer shrink-0">
-                  <IconReload />
-                  Sync mails
-                </Button>
               </div>
             </div>
           </nav>
         </header>
       }
-      className=""
+      // className="mx-auto w-full max-w-5xl px-4"
       toolbar={
         <div className="w-full border-b">
           <EqualPadding className="w-full flex items-center gap-4">
@@ -126,10 +123,23 @@ export default function InboxPage() {
         </div>
       }
     >
+      <h1 className="sr-only">Triage</h1>
+      <InboxBriefingStrip
+        needsReply={needsReplyCount}
+        readyToLabel={readyToLabelCount}
+      />
       <InboxMailList selectedIds={selectedIds} onToggleMail={toggle} />
 
       {/* Add Empty states */}
       {/* add email loading states - fetching */}
     </PageWrapper>
+  );
+}
+
+export default function InboxPage() {
+  return (
+    <Suspense fallback={null}>
+      <InboxPageContent />
+    </Suspense>
   );
 }

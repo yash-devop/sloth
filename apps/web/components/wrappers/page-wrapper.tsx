@@ -12,7 +12,7 @@ export default function PageWrapper({
   toolbar,
   sticky = false,
 }: {
-  title: string;
+  title?: string;
   actions?: React.ReactNode;
   className?: string;
   children?: React.ReactNode;
@@ -27,12 +27,16 @@ export default function PageWrapper({
       >
         <EqualPadding className="">
           <div className="flex w-full flex-col gap-3 lg:flex-row lg:items-center">
-            <div className="flex items-center gap-2 h-full shrink-0">
-              <h1 className="font-medium text-foreground text-sm md:text-base leading-8">
-                {title}
-              </h1>
-              {extras && extras}
-            </div>
+            {title || extras ? (
+              <div className="flex items-center gap-2 h-full shrink-0">
+                {title ? (
+                  <h1 className="font-medium text-foreground text-sm md:text-base leading-8">
+                    {title}
+                  </h1>
+                ) : null}
+                {extras}
+              </div>
+            ) : null}
             {actions ? <div className="min-w-0 flex-1">{actions}</div> : null}
           </div>
         </EqualPadding>
