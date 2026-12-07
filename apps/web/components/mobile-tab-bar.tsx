@@ -1,6 +1,6 @@
 "use client";
 
-import { navbarItems } from "@/common/navbar-items";
+import { NAVBAR_ITEMS_DATA } from "@/common/navbar-items";
 import { Button } from "@repo/ui";
 import { cn } from "@repo/ui/cn";
 import Link from "next/link";
@@ -17,7 +17,7 @@ export const MobileTabBar = () => {
       aria-label="Primary"
       className="mt-1 flex h-[60px] shrink-0 items-center gap-1 rounded-xl border border-input bg-background px-2 md:hidden"
     >
-      {navbarItems.map((item) => {
+      {NAVBAR_ITEMS_DATA.map((item) => {
         const isActive = isActivePath(pathname, item.href);
 
         return (

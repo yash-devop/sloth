@@ -16,7 +16,7 @@ import { Button } from "@repo/ui/button";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { IconChevronLeft } from "@tabler/icons-react";
-import { navbarItems } from "@/common/navbar-items";
+import { NAVBAR_ITEMS_DATA } from "@/common/navbar-items";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { AppSidebarHeader } from "./app-sidebar-header";
 
@@ -35,7 +35,7 @@ export const AppSidebar = () => {
         <SidebarGroup className="gap-1">
           <SidebarGroupContent>
             <SidebarMenu className="gap-0.5">
-              {navbarItems.map((item) => {
+              {NAVBAR_ITEMS_DATA.map((item) => {
                 const isActive = isActivePath(pathname, item.href);
 
                 return (

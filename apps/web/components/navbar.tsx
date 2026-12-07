@@ -1,7 +1,7 @@
 "use client";
 
-import { navbarAccounts } from "@/common/navbar-accounts";
-import { navbarItems } from "@/common/navbar-items";
+import { NAVBAR_ACCOUNTS_DATA } from "@/common/navbar-accounts";
+import { NAVBAR_ITEMS_DATA } from "@/common/navbar-items";
 import { Button } from "@repo/ui";
 import { Avatar, AvatarFallback, AvatarImage } from "@repo/ui/avatar";
 import { cn } from "@repo/ui/cn";
@@ -51,7 +51,7 @@ export const Navbar = () => {
             </Link>
 
             <nav className="flex items-center gap-1">
-              {navbarItems.map((item) => {
+              {NAVBAR_ITEMS_DATA.map((item) => {
                 const isActive = isActivePath(pathname, item.href);
 
                 return (
@@ -78,7 +78,9 @@ export const Navbar = () => {
 
           <div className="flex items-center gap-3">
             <LastSyncSection />
-            <NavbarAccountMenu defaultAccount={navbarAccounts[0] ?? null} />
+            <NavbarAccountMenu
+              defaultAccount={NAVBAR_ACCOUNTS_DATA[0] ?? null}
+            />
           </div>
         </EqualPadding>
       </header>

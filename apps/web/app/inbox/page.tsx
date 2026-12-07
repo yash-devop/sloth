@@ -5,8 +5,8 @@ import {
   parseInboxFilter,
   toInboxSections,
 } from "@/common/inbox-filter";
-import { inboxFilterTabs } from "@/common/inbox-tabs";
-import { inboxMails } from "@/common/inbox-mails";
+import { INBOX_FILTER_TABS_DATA } from "@/common/inbox-tabs";
+import { INBOX_MAILS_DATA } from "@/common/inbox-mails";
 import {
   InboxBriefingStrip,
   InboxMobileTab,
@@ -34,19 +34,19 @@ function InboxPageContent() {
   const { replace } = useRouter();
 
   const { selectedIds, allSelected, someSelected, toggleAll, toggle } =
-    useInboxSelection(inboxMails);
+    useInboxSelection(INBOX_MAILS_DATA);
 
   const activeFilter = parseInboxFilter(searchParams.get("filter"));
 
-  const filterCounts = countInboxFilters(inboxMails);
-  const filterTabs = inboxFilterTabs.map((tab) => ({
+  const filterCounts = countInboxFilters(INBOX_MAILS_DATA);
+  const filterTabs = INBOX_FILTER_TABS_DATA.map((tab) => ({
     ...tab,
     count: filterCounts[tab.value],
   }));
-  const sections = toInboxSections(inboxMails, activeFilter);
+  const sections = toInboxSections(INBOX_MAILS_DATA, activeFilter);
 
-  const needsReplyCount = inboxMails.filter(mailNeedsReply).length;
-  const readyToLabelCount = inboxMails.filter(
+  const needsReplyCount = INBOX_MAILS_DATA.filter(mailNeedsReply).length;
+  const readyToLabelCount = INBOX_MAILS_DATA.filter(
     (mail) => !mail.action && mail.priority === "LOW",
   ).length;
 
@@ -88,7 +88,7 @@ function InboxPageContent() {
               aria-label="Select all emails"
               checked={allSelected}
               indeterminate={someSelected}
-              disabled={inboxMails.length === 0}
+              disabled={INBOX_MAILS_DATA.length === 0}
               onCheckedChange={toggleAll}
               className={"size-4 p-2 shrink-0 rounded-sm mt-1"}
             />

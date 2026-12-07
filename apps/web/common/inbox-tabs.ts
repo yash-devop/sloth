@@ -19,7 +19,7 @@ export type InboxFilterTab = {
 export type InboxFilterTabWithCount = InboxFilterTab & { count: number };
 
 // Ordered by urgency: highest-signal work first so the default tab is the most actionable one.
-export const inboxFilterTabs: InboxFilterTab[] = [
+export const INBOX_FILTER_TABS_DATA: InboxFilterTab[] = [
   {
     name: "Needs reply",
     value: "needs_reply",

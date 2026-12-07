@@ -20,7 +20,7 @@ export type InboxMail = {
   action?: EmailActionBadge;
 };
 
-export const inboxMails: InboxMail[] = [
+export const INBOX_MAILS_DATA: InboxMail[] = [
   {
     id: "1",
     sender: "Stripe",

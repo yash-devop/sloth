@@ -1,1 +1,1 @@
-export const navbarAccounts = ["cn@gmail.com", "work@gmail.com"];
+export const NAVBAR_ACCOUNTS_DATA = ["cn@gmail.com", "work@gmail.com"];

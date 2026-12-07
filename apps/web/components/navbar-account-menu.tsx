@@ -1,6 +1,6 @@
 "use client";
 
-import { navbarAccounts } from "@/common/navbar-accounts";
+import { NAVBAR_ACCOUNTS_DATA } from "@/common/navbar-accounts";
 import { Avatar, AvatarFallback, AvatarImage } from "@repo/ui/avatar";
 import { cn } from "@repo/ui/cn";
 import {
@@ -39,8 +39,11 @@ export const NavbarAccountMenu = ({
     defaultAccount,
   );
   const activeAccount =
-    selectedAccount ?? (showAll ? allAccounts : (navbarAccounts[0] ?? null));
-  const options = showAll ? [allAccounts, ...navbarAccounts] : navbarAccounts;
+    selectedAccount ??
+    (showAll ? allAccounts : (NAVBAR_ACCOUNTS_DATA[0] ?? null));
+  const options = showAll
+    ? [allAccounts, ...NAVBAR_ACCOUNTS_DATA]
+    : NAVBAR_ACCOUNTS_DATA;
 
   return (
     <DropdownMenu>
