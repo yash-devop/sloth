@@ -103,7 +103,7 @@ pnpm exec turbo run <task> --filter=web
 - **Never commit automatically.** Do not run `git add`, `git commit`, `git push`, or any other history-changing command unless the user explicitly asks in the current request. Finishing a task is never implicit permission to commit.
 - **"git commit all" / "commit all" means: split the staged changes into logical, grouped commits — never one dump commit.** Each commit must be one coherent unit (a feature, a fix, a config change, docs, a refactor), and each group is staged and committed separately.
 - Inspect `git status` and `git diff` before staging; stage only files belonging to that group.
-- Conventional Commits: `type(scope): summary` — types `feat|fix|chore|docs|refactor|test|build|ci|perf`; scopes `web|ui|config|repo`.
+- Conventional Commits: `type(scope): summary` — types `feat|fix|chore|docs|refactor|test|build|ci|perf`; scopes `web|server|db|env|schemas|ui|config|repo`, one per package or app (`web` = `apps/web`, `ui` = `packages/ui`, `repo` = root-level/tooling changes spanning nothing specific).
 - Never commit secrets or `.env*`. Do not push unless explicitly asked.
 - Only commit when the user explicitly asks.
 
