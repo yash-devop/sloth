@@ -47,6 +47,7 @@ pnpm dev            # all apps
 pnpm build          # all workspaces, respects ^build
 pnpm lint           # eslint, --max-warnings 0
 pnpm check-types    # tsc / next typegen
+pnpm test           # test suite — not wired up yet, see Quality gates
 pnpm format         # prettier
 pnpm exec turbo run <task> --filter=web
 ```
@@ -108,8 +109,17 @@ pnpm exec turbo run <task> --filter=web
 
 ## Quality gates
 
-- Before finishing: `pnpm lint` and `pnpm check-types` must pass with zero warnings.
-- Run `pnpm build` when touching app code, package exports, or build config.
+Run these after every change, in this order, and fix failures before reporting the task done:
+
+1. `pnpm lint` — ESLint with `--max-warnings 0`; zero warnings allowed.
+2. `pnpm check-types` — `tsc --noEmit` / `next typegen`.
+3. `pnpm test` — the test suite (see setup note below).
+4. `pnpm build` — required whenever you touch app code, package exports, build config, or route files.
+
+- While iterating, scope to the workspaces you touched (`pnpm exec turbo run lint check-types --filter=web`); before finishing, run the full set from the repo root.
+- **No test runner is wired up yet.** There is no `test` script and no `test` task in `turbo.json`. When adding one (e.g. Vitest), add the script to the owning workspace(s) and declare a `test` task in `turbo.json` with the right `dependsOn`/`inputs` in the same change — then `pnpm test` becomes a required gate like the others.
+- Never report a green result when a gate errored. If a check fails for reasons outside your change, say so explicitly with the exact command and error instead of calling it done.
+- Verify with the real command, not by assumption: a change that type-checks can still fail `pnpm build` (e.g. Next.js prerender and Suspense boundaries).
 - Keep TypeScript strict; avoid `any` unless unavoidable and justified.
 
 ## Code style
@@ -119,4 +129,4 @@ pnpm exec turbo run <task> --filter=web
 - Prettier owns formatting; don't hand-format.
 - Write self-documenting code — add comments only where logic is genuinely non-obvious.
 - Reset per-route/component state with `key` remounts instead of `setState` inside `useEffect` (lint enforces `react-hooks/set-state-in-effect`).
-- Keep changes type-clean: run the targeted `check-types` and `lint` before finishing.
+- Keep changes type-clean: run the targeted `check-types` and `lint` while iterating, then the full Quality gates before finishing.
