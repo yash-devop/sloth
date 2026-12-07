@@ -59,6 +59,7 @@ export const Navbar = () => {
                     key={item.title}
                     variant="secondary"
                     size="sm"
+                    nativeButton={false}
                     render={<Link href={item.href} />}
                     className={cn(
                       "text-[13px] select-none h-8",

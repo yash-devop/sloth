@@ -21,13 +21,13 @@ export const MobileTabBar = () => {
         const isActive = isActivePath(pathname, item.href);
 
         return (
-          <div className="flex-1 ">
+          <div key={item.title} className="flex-1">
             <Button
               variant={"secondary"}
               size={"lg"}
+              nativeButton={false}
               render={
                 <Link
-                  key={item.title}
                   href={item.href}
                   aria-current={isActive ? "page" : undefined}
                   className={cn(
