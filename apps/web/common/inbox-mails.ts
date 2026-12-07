@@ -1,7 +1,5 @@
 import type { EmailCategory, EmailPriority } from "@repo/schemas";
 
-export type InboxMailGroup = "today" | "yesterday" | "last-7-days" | "older";
-
 export type EmailActionBadge =
   "NEEDS_REPLY" | "DUE_TODAY" | "DUE_TOMORROW" | "OVERDUE";
 
@@ -14,7 +12,8 @@ export type InboxMail = {
   preview: string;
   shortMessagePreview: string;
   time: string;
-  group: InboxMailGroup;
+  /** Sortable timestamp behind `time`; used for oldest-first ordering. */
+  receivedAt: string;
   unread: boolean;
   category: EmailCategory;
   priority: EmailPriority;
@@ -31,7 +30,7 @@ export const inboxMails: InboxMail[] = [
     preview: "A payout of $1,284.00 is on its way to your bank account.",
     shortMessagePreview: "Payout of $1,284.00 is on the way.",
     time: "9:41 AM",
-    group: "today",
+    receivedAt: "2026-12-07T09:41:00Z",
     unread: true,
     category: "FINANCE",
     priority: "MEDIUM",
@@ -45,7 +44,7 @@ export const inboxMails: InboxMail[] = [
     preview: "sara opened a pull request: feat: add triage queue filters.",
     shortMessagePreview: "sara opened PR #42: triage queue filters.",
     time: "8:15 AM",
-    group: "today",
+    receivedAt: "2026-12-07T08:15:00Z",
     unread: true,
     category: "WORK",
     priority: "HIGH",
@@ -60,7 +59,7 @@ export const inboxMails: InboxMail[] = [
     preview: "Reminder: the proposal is due today at 5:00 PM.",
     shortMessagePreview: "Proposal due today at 5:00 PM.",
     time: "7:52 AM",
-    group: "today",
+    receivedAt: "2026-12-07T07:52:00Z",
     unread: true,
     category: "WORK",
     priority: "HIGH",
@@ -75,7 +74,7 @@ export const inboxMails: InboxMail[] = [
     preview: "12 updates across your workspace this week.",
     shortMessagePreview: "12 updates across your workspace.",
     time: "Yesterday",
-    group: "yesterday",
+    receivedAt: "2026-12-06T18:20:00Z",
     unread: false,
     category: "PROMOTIONS",
     priority: "LOW",
@@ -89,7 +88,7 @@ export const inboxMails: InboxMail[] = [
     preview: "Sara left 6 comments on the inbox redesign file.",
     shortMessagePreview: "Sara left 6 comments on the redesign.",
     time: "Yesterday",
-    group: "yesterday",
+    receivedAt: "2026-12-06T11:05:00Z",
     unread: false,
     category: "WORK",
     priority: "MEDIUM",
@@ -103,7 +102,7 @@ export const inboxMails: InboxMail[] = [
     preview: "A new sign-in was blocked on an unrecognized device.",
     shortMessagePreview: "New sign-in blocked on an unknown device.",
     time: "Yesterday",
-    group: "yesterday",
+    receivedAt: "2026-12-06T09:12:00Z",
     unread: true,
     category: "PERSONAL",
     priority: "URGENT",
@@ -117,7 +116,7 @@ export const inboxMails: InboxMail[] = [
     preview: "You appeared in 18 searches this week.",
     shortMessagePreview: "You appeared in 18 searches this week.",
     time: "Mon",
-    group: "last-7-days",
+    receivedAt: "2026-12-03T16:40:00Z",
     unread: false,
     category: "PROMOTIONS",
     priority: "LOW",
@@ -131,7 +130,7 @@ export const inboxMails: InboxMail[] = [
     preview: "Your package is on the way. Track it now.",
     shortMessagePreview: "Your package is on the way.",
     time: "Mon",
-    group: "last-7-days",
+    receivedAt: "2026-12-02T10:15:00Z",
     unread: false,
     category: "PROMOTIONS",
     priority: "LOW",
@@ -145,7 +144,7 @@ export const inboxMails: InboxMail[] = [
     preview: "Please confirm your availability for Thursday's interview.",
     shortMessagePreview: "Confirm availability for Thursday's interview.",
     time: "Feb 12",
-    group: "older",
+    receivedAt: "2026-02-12T14:30:00Z",
     unread: false,
     category: "WORK",
     priority: "HIGH",
@@ -160,7 +159,7 @@ export const inboxMails: InboxMail[] = [
     preview: "We couldn't charge your card. Update your payment method.",
     shortMessagePreview: "We couldn't charge your card.",
     time: "6:30 AM",
-    group: "today",
+    receivedAt: "2026-12-07T06:30:00Z",
     unread: true,
     category: "FINANCE",
     priority: "URGENT",

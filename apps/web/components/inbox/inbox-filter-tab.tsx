@@ -1,5 +1,5 @@
 "use client";
-import { InboxFilterTab } from "@/common/inbox-tabs";
+import { InboxFilterTabWithCount } from "@/common/inbox-tabs";
 import { cn } from "@repo/ui/cn";
 import { TabsTrigger } from "@repo/ui/tabs";
 import React from "react";
@@ -23,7 +23,7 @@ const mobileActiveTabClass = cn(
   "border-border bg-input/30 text-foreground dark:border-border dark:bg-input/30 dark:text-foreground after:opacity-100",
 );
 
-const InboxTabContent = ({ tab }: { tab: InboxFilterTab }) => (
+const InboxTabContent = ({ tab }: { tab: InboxFilterTabWithCount }) => (
   <>
     <div
       className="size-1 rounded-full bg-primary shrink-0"
@@ -42,7 +42,7 @@ export const InboxTabTrigger = ({
   className,
   ...props
 }: Omit<React.ComponentProps<typeof TabsTrigger>, "value" | "children"> & {
-  tab: InboxFilterTab;
+  tab: InboxFilterTabWithCount;
   active: boolean;
 }) => (
   <TabsTrigger
@@ -61,7 +61,7 @@ export const InboxMobileTab = ({
   className,
   ...props
 }: Omit<React.ComponentProps<"button">, "children" | "onClick" | "type"> & {
-  tab: InboxFilterTab;
+  tab: InboxFilterTabWithCount;
   active: boolean;
   onValueChange: (value: string) => void;
 }) => (

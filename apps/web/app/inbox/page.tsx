@@ -1,5 +1,11 @@
 "use client";
-import { defaultInboxFilter, inboxFilterTabs } from "@/common/inbox-tabs";
+import {
+  countInboxFilters,
+  mailNeedsReply,
+  parseInboxFilter,
+  toInboxSections,
+} from "@/common/inbox-filter";
+import { inboxFilterTabs } from "@/common/inbox-tabs";
 import { inboxMails } from "@/common/inbox-mails";
 import {
   InboxBriefingStrip,
@@ -30,12 +36,16 @@ function InboxPageContent() {
   const { selectedIds, allSelected, someSelected, toggleAll, toggle } =
     useInboxSelection(inboxMails);
 
-  const activeFilter = searchParams.get("filter") ?? defaultInboxFilter;
+  const activeFilter = parseInboxFilter(searchParams.get("filter"));
 
-  const needsReplyCount = inboxMails.filter(
-    (mail) => mail.action === "NEEDS_REPLY",
-  ).length;
+  const filterCounts = countInboxFilters(inboxMails);
+  const filterTabs = inboxFilterTabs.map((tab) => ({
+    ...tab,
+    count: filterCounts[tab.value],
+  }));
+  const sections = toInboxSections(inboxMails, activeFilter);
 
+  const needsReplyCount = inboxMails.filter(mailNeedsReply).length;
   const readyToLabelCount = inboxMails.filter(
     (mail) => !mail.action && mail.priority === "LOW",
   ).length;
@@ -87,7 +97,7 @@ function InboxPageContent() {
               className="md:hidden min-w-0 flex-1 -mb-2.5"
             >
               <CarouselContent className="-ml-2">
-                {inboxFilterTabs.map((tab) => (
+                {filterTabs.map((tab) => (
                   <CarouselItem
                     key={tab.value}
                     className="basis-auto pl-2 pb-2.5"
@@ -109,7 +119,7 @@ function InboxPageContent() {
               }
             >
               <TabsList variant="line" className={"gap-4"}>
-                {inboxFilterTabs.map((tab) => (
+                {filterTabs.map((tab) => (
                   <InboxTabTrigger
                     key={tab.value}
                     tab={tab}
@@ -128,7 +138,11 @@ function InboxPageContent() {
         needsReply={needsReplyCount}
         readyToLabel={readyToLabelCount}
       />
-      <InboxMailList selectedIds={selectedIds} onToggleMail={toggle} />
+      <InboxMailList
+        sections={sections}
+        selectedIds={selectedIds}
+        onToggleMail={toggle}
+      />
 
       {/* Add Empty states */}
       {/* add email loading states - fetching */}
