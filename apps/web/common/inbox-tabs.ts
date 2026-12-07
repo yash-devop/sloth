@@ -1,32 +1,18 @@
+export const defaultInboxFilter = "needs_reply";
+
 export type InboxFilterTab = {
   name: string;
   value: string;
   count: string;
   color: string;
 };
+
+// Ordered by urgency: highest-signal work first so the default tab is the most actionable one.
 export const inboxFilterTabs: InboxFilterTab[] = [
   {
-    name: "All",
-    value: "all",
-    count: "4203",
-    color: "var(--color-primary)",
-  },
-  {
-    name: "Unread",
-    value: "unread",
-    count: "42",
-    color: "var(--unread)",
-  },
-  {
-    name: "Important",
-    value: "important",
-    count: "221",
-    color: "var(--important)",
-  },
-  {
     name: "Needs reply",
-    count: "55",
     value: "needs_reply",
+    count: "55",
     color: "var(--needsReply)",
   },
   {
@@ -35,4 +21,23 @@ export const inboxFilterTabs: InboxFilterTab[] = [
     count: "10",
     color: "var(--deadline)",
   },
+  {
+    name: "Important",
+    value: "important",
+    count: "221",
+    color: "var(--important)",
+  },
+  {
+    name: "Unread",
+    value: "unread",
+    count: "42",
+    color: "var(--unread)",
+  },
+  {
+    name: "All",
+    value: "all",
+    count: "4203",
+    color: "var(--color-primary)",
+  },
 ];
+

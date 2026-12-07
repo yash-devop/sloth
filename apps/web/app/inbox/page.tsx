@@ -1,5 +1,5 @@
 "use client";
-import { inboxFilterTabs } from "@/common/inbox-tabs";
+import { defaultInboxFilter, inboxFilterTabs } from "@/common/inbox-tabs";
 import { inboxMails } from "@/common/inbox-mails";
 import {
   InboxMobileTab,
@@ -29,7 +29,7 @@ export default function InboxPage() {
   const { selectedIds, allSelected, someSelected, toggleAll, toggle } =
     useInboxSelection(inboxMails);
 
-  const activeFilter = searchParams.get("filter") ?? "all";
+  const activeFilter = searchParams.get("filter") ?? defaultInboxFilter;
 
   const handleFilters = (filter: string) => {
     const params = new URLSearchParams(searchParams);
