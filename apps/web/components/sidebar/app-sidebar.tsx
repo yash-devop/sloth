@@ -16,7 +16,7 @@ import { Button } from "@repo/ui/button";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { IconChevronLeft } from "@tabler/icons-react";
-import { NAVBAR_ITEMS_DATA } from "@/common/navbar-items";
+import { NAVBAR_ITEMS_DATA } from "@/features/navigation/navbar-items";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { AppSidebarHeader } from "./app-sidebar-header";
 

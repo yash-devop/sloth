@@ -1,3 +1,8 @@
+import type {
+  InboxFilterTabType,
+  InboxFilterValueType,
+} from "./inbox-filter.type";
+
 export const INBOX_FILTER_VALUES = [
   "needs_reply",
   "deadline",
@@ -6,20 +11,10 @@ export const INBOX_FILTER_VALUES = [
   "all",
 ] as const;
 
-export type InboxFilterValue = (typeof INBOX_FILTER_VALUES)[number];
-
-export const defaultInboxFilter: InboxFilterValue = "needs_reply";
-
-export type InboxFilterTab = {
-  name: string;
-  value: InboxFilterValue;
-  color: string;
-};
-
-export type InboxFilterTabWithCount = InboxFilterTab & { count: number };
+export const defaultInboxFilter: InboxFilterValueType = "needs_reply";
 
 // Ordered by urgency: highest-signal work first so the default tab is the most actionable one.
-export const INBOX_FILTER_TABS_DATA: InboxFilterTab[] = [
+export const INBOX_FILTER_TABS_DATA: InboxFilterTabType[] = [
   {
     name: "Needs reply",
     value: "needs_reply",

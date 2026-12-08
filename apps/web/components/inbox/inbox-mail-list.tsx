@@ -1,4 +1,4 @@
-import type { InboxMailSection } from "@/common/inbox-filter";
+import type { InboxMailSectionType } from "@/features/inbox/inbox.type";
 import { EqualPadding } from "../wrappers/equal-padding";
 import { InboxMailRow } from "./inbox-mail-row";
 
@@ -7,7 +7,7 @@ export const InboxMailList = ({
   selectedIds,
   onToggleMail,
 }: {
-  sections: InboxMailSection[];
+  sections: InboxMailSectionType[];
   selectedIds: string[];
   onToggleMail: (id: string) => void;
 }) => {

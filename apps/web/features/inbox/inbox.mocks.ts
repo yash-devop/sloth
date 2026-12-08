@@ -1,26 +1,6 @@
-import type { EmailCategory, EmailPriority } from "@repo/schemas";
+import type { InboxMailType } from "./inbox.type";
 
-export type EmailActionBadge =
-  "NEEDS_REPLY" | "DUE_TODAY" | "DUE_TOMORROW" | "OVERDUE";
-
-export type InboxMail = {
-  id: string;
-  sender: string;
-  senderEmail: string;
-  initials: string;
-  subject: string;
-  preview: string;
-  shortMessagePreview: string;
-  time: string;
-  /** Sortable timestamp behind `time`; used for oldest-first ordering. */
-  receivedAt: string;
-  unread: boolean;
-  category: EmailCategory;
-  priority: EmailPriority;
-  action?: EmailActionBadge;
-};
-
-export const INBOX_MAILS_DATA: InboxMail[] = [
+export const INBOX_MAILS_DATA: InboxMailType[] = [
   {
     id: "1",
     sender: "Stripe",

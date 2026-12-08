@@ -1,12 +1,15 @@
 "use client";
 
-import type { EmailPriority } from "@repo/schemas";
+import type { EmailPriorityType } from "@repo/schemas";
 import { Checkbox } from "@repo/ui/checkbox";
 import { cn } from "@repo/ui/cn";
 import { IconUrgent } from "@tabler/icons-react";
 import type { ComponentType } from "react";
 import { useState } from "react";
-import type { EmailActionBadge, InboxMail } from "@/common/inbox-mails";
+import type {
+  EmailActionBadgeType,
+  InboxMailType,
+} from "@/features/inbox/inbox.type";
 import {
   PriorityHighIcon,
   PriorityLowIcon,
@@ -16,7 +19,7 @@ import { EqualPadding } from "../wrappers/equal-padding";
 import { InboxLabels } from "./inbox-labels";
 
 const PRIORITY_BADGE_META: Record<
-  EmailPriority,
+  EmailPriorityType,
   {
     label: string;
     variant: "low" | "medium" | "high" | "urgent";
@@ -30,7 +33,7 @@ const PRIORITY_BADGE_META: Record<
 };
 
 const ACTION_BADGE_META: Record<
-  EmailActionBadge,
+  EmailActionBadgeType,
   { label: string; variant: "info" | "warn" | "error" }
 > = {
   NEEDS_REPLY: { label: "Needs reply", variant: "info" },
@@ -44,7 +47,7 @@ export const InboxMailRow = ({
   selected,
   onSelectedChange,
 }: {
-  mail: InboxMail;
+  mail: InboxMailType;
   selected: boolean;
   onSelectedChange: () => void;
 }) => {

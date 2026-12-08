@@ -1,19 +1,19 @@
 import { useCallback, useMemo, useState } from "react";
 
-type SelectableMail = { id: string };
+type SelectableMailType = { id: string };
 
-export const useInboxSelection = (mails: SelectableMail[]) => {
+export const useInboxSelection = (mails: SelectableMailType[]) => {
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
 
   const mailIds = useMemo(() => mails.map((mail) => mail.id), [mails]);
 
-  const allSelected =
+  const isAllSelected =
     mailIds.length > 0 && selectedIds.length === mailIds.length;
-  const someSelected = selectedIds.length > 0 && !allSelected;
+  const hasPartialSelection = selectedIds.length > 0 && !isAllSelected;
 
   const toggleAll = useCallback(() => {
-    setSelectedIds(allSelected ? [] : mailIds);
-  }, [allSelected, mailIds]);
+    setSelectedIds(isAllSelected ? [] : mailIds);
+  }, [isAllSelected, mailIds]);
 
   const toggle = useCallback((id: string) => {
     setSelectedIds((current) =>
@@ -23,5 +23,5 @@ export const useInboxSelection = (mails: SelectableMail[]) => {
     );
   }, []);
 
-  return { selectedIds, allSelected, someSelected, toggleAll, toggle };
+  return { selectedIds, isAllSelected, hasPartialSelection, toggleAll, toggle };
 };

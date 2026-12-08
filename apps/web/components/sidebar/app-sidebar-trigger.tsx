@@ -1,24 +1,24 @@
 "use client";
 import { SidebarTrigger, useSidebar } from "@repo/ui";
 import { cn } from "@repo/ui/cn";
-type AppSidebarTriggerProps = {
+type AppSidebarTriggerPropsType = {
   when?: "expanded" | "collapsed";
 };
 
 export const AppSidebarTrigger = ({
   when = "expanded",
-}: AppSidebarTriggerProps) => {
+}: AppSidebarTriggerPropsType) => {
   const { open, openMobile } = useSidebar();
 
-  const hideOnMobile = when === "expanded" ? !openMobile : openMobile;
-  const hideOnDesktop = when === "expanded" ? !open : open;
+  const isHiddenOnMobile = when === "expanded" ? !openMobile : openMobile;
+  const isHiddenOnDesktop = when === "expanded" ? !open : open;
 
   return (
     <div
       className={cn(
         "w-fit",
-        hideOnMobile && "max-md:hidden",
-        hideOnDesktop && "md:hidden",
+        isHiddenOnMobile && "max-md:hidden",
+        isHiddenOnDesktop && "md:hidden",
       )}
     >
       <SidebarTrigger />

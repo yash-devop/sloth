@@ -1,7 +1,7 @@
 "use client";
 
-import { NAVBAR_ACCOUNTS_DATA } from "@/common/navbar-accounts";
-import { NAVBAR_ITEMS_DATA } from "@/common/navbar-items";
+import { NAVBAR_ACCOUNTS_DATA } from "@/features/navigation/navbar.mocks";
+import { NAVBAR_ITEMS_DATA } from "@/features/navigation/navbar-items";
 import { Button } from "@repo/ui";
 import { Avatar, AvatarFallback, AvatarImage } from "@repo/ui/avatar";
 import { cn } from "@repo/ui/cn";

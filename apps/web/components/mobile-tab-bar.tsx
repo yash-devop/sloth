@@ -1,6 +1,6 @@
 "use client";
 
-import { NAVBAR_ITEMS_DATA } from "@/common/navbar-items";
+import { NAVBAR_ITEMS_DATA } from "@/features/navigation/navbar-items";
 import { Button } from "@repo/ui";
 import { cn } from "@repo/ui/cn";
 import Link from "next/link";

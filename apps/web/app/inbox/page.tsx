@@ -1,12 +1,12 @@
 "use client";
 import {
   countInboxFilters,
-  mailNeedsReply,
+  isReplyNeeded,
   parseInboxFilter,
   toInboxSections,
-} from "@/common/inbox-filter";
-import { INBOX_FILTER_TABS_DATA } from "@/common/inbox-tabs";
-import { INBOX_MAILS_DATA } from "@/common/inbox-mails";
+} from "@/features/inbox/inbox-filter";
+import { INBOX_FILTER_TABS_DATA } from "@/features/inbox/inbox-filter-tabs";
+import { INBOX_MAILS_DATA } from "@/features/inbox/inbox.mocks";
 import {
   InboxBriefingStrip,
   InboxMobileTab,
@@ -33,7 +33,7 @@ function InboxPageContent() {
   const pathname = usePathname();
   const { replace } = useRouter();
 
-  const { selectedIds, allSelected, someSelected, toggleAll, toggle } =
+  const { selectedIds, isAllSelected, hasPartialSelection, toggleAll, toggle } =
     useInboxSelection(INBOX_MAILS_DATA);
 
   const activeFilter = parseInboxFilter(searchParams.get("filter"));
@@ -45,7 +45,7 @@ function InboxPageContent() {
   }));
   const sections = toInboxSections(INBOX_MAILS_DATA, activeFilter);
 
-  const needsReplyCount = INBOX_MAILS_DATA.filter(mailNeedsReply).length;
+  const needsReplyCount = INBOX_MAILS_DATA.filter(isReplyNeeded).length;
   const readyToLabelCount = INBOX_MAILS_DATA.filter(
     (mail) => !mail.action && mail.priority === "LOW",
   ).length;
@@ -86,8 +86,8 @@ function InboxPageContent() {
           <EqualPadding className="w-full flex items-center gap-4">
             <Checkbox
               aria-label="Select all emails"
-              checked={allSelected}
-              indeterminate={someSelected}
+              checked={isAllSelected}
+              indeterminate={hasPartialSelection}
               disabled={INBOX_MAILS_DATA.length === 0}
               onCheckedChange={toggleAll}
               className={"size-4 p-2 shrink-0 rounded-sm mt-1"}
