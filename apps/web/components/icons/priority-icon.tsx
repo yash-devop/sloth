@@ -1,6 +1,6 @@
 import type { SVGProps } from "react";
 
-export type TPriorityLevel = "high" | "medium" | "low";
+export type TPriorityLevelType = "high" | "medium" | "low";
 
 const BARS = [
   { x: 1.85, y: 9.7, width: 2.1, height: 3.4 },
@@ -8,7 +8,7 @@ const BARS = [
   { x: 12.05, y: 2.9, width: 2.1, height: 10.2 },
 ] as const;
 
-const ACTIVE_BARS: Record<TPriorityLevel, number> = {
+const ACTIVE_BARS: Record<TPriorityLevelType, number> = {
   high: 3,
   medium: 2,
   low: 1,
@@ -17,7 +17,7 @@ const ACTIVE_BARS: Record<TPriorityLevel, number> = {
 export const PriorityIcon = ({
   level = "high",
   ...props
-}: { level?: TPriorityLevel } & SVGProps<SVGSVGElement>) => {
+}: { level?: TPriorityLevelType } & SVGProps<SVGSVGElement>) => {
   const activeBars = ACTIVE_BARS[level];
 
   return (
