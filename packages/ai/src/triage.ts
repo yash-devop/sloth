@@ -6,12 +6,16 @@ import {
   type EmailClassificationResponseType,
   type EmailInputType,
 } from "@repo/schemas";
-import type { TriageConfig, TriageErrorCode } from "./triage.type";
+import type { TriageConfigType, TriageErrorCodeType } from "./triage.type";
 
 export class AiError extends Error {
-  readonly code: TriageErrorCode;
+  readonly code: TriageErrorCodeType;
 
-  constructor(message: string, code: TriageErrorCode, options?: ErrorOptions) {
+  constructor(
+    message: string,
+    code: TriageErrorCodeType,
+    options?: ErrorOptions,
+  ) {
     super(message, options);
     this.name = "AiError";
     this.code = code;
@@ -229,7 +233,7 @@ export const generatePrompt = (userInput: EmailInputType): string => `
 
 export const classifyEmail = async (
   userInput: EmailInputType,
-  config: TriageConfig,
+  config: TriageConfigType,
 ): Promise<EmailClassificationResponseType> => {
   const prompt = generatePrompt(userInput);
 

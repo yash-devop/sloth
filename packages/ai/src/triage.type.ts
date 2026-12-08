@@ -1,10 +1,7 @@
-export type TriageConfig = {
+export type TriageConfigType = {
   apiKey: string;
   model: string;
 };
 
-export type TriageErrorCode =
-  | "REQUEST_FAILED"
-  | "EMPTY_RESPONSE"
-  | "INVALID_JSON"
-  | "INVALID_RESPONSE";
+export type TriageErrorCodeType =
+  "REQUEST_FAILED" | "EMPTY_RESPONSE" | "INVALID_JSON" | "INVALID_RESPONSE";
