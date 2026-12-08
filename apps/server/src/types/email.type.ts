@@ -1,6 +1,6 @@
 import type { Prisma } from "@repo/db";
 
-export type TEmailMessage = {
+export type TEmailMessageType = {
   id: string;
   threadId: string;
   from: string;
@@ -13,7 +13,7 @@ export type TEmailMessage = {
   labels: string[];
 };
 
-export type TEmailListAnalysis = {
+export type TEmailListAnalysisType = {
   category: string;
   priority: string;
   requiresReply: boolean;
@@ -21,7 +21,7 @@ export type TEmailListAnalysis = {
   deadlines: string[];
 };
 
-export type TEmailSummary = {
+export type TEmailSummaryType = {
   id: string;
   threadId: string | null;
   sender: string;
@@ -30,10 +30,10 @@ export type TEmailSummary = {
   labels: string[];
   status: Prisma.Email["status"];
   receivedAt: Date;
-  emailAnalysis: TEmailListAnalysis | null;
+  emailAnalysis: TEmailListAnalysisType | null;
 };
 
-export type TEmailAnalysis = {
+export type TEmailAnalysisType = {
   category: string;
   priority: string;
   requiresReply: boolean;
@@ -45,16 +45,16 @@ export type TEmailAnalysis = {
   replyDraft: string | null;
 };
 
-export type TInboxSummary = {
+export type TInboxSummaryType = {
   new: number;
   important: number;
   needsReply: number;
   withDeadlines: number;
 };
 
-export type TEmailDetail = Omit<TEmailSummary, "emailAnalysis"> & {
+export type TEmailDetailType = Omit<TEmailSummaryType, "emailAnalysis"> & {
   recipients: string[];
   body: string;
   html: string | null;
-  emailAnalysis: TEmailAnalysis | null;
+  emailAnalysis: TEmailAnalysisType | null;
 };

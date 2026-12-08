@@ -3,7 +3,7 @@ import { AppError } from "../../middlewares/error.middleware";
 import { isInvalidGrant, markAccountDisconnected } from "./errors";
 import { gmailConnect } from "./gmail-connect";
 import { parseGmailMessage } from "./parse-gmail-message";
-import type { SyncGmailOptions, SyncGmailResult } from "./sync.type";
+import type { SyncGmailOptionsType, SyncGmailResultType } from "./sync.type";
 
 const MAX_RESULTS = 100;
 
@@ -13,8 +13,8 @@ export const syncGmailMessages = async (
     gmailAccountId,
     query = "in:inbox",
     maxResults = MAX_RESULTS,
-  }: SyncGmailOptions = {},
-): Promise<SyncGmailResult> => {
+  }: SyncGmailOptionsType = {},
+): Promise<SyncGmailResultType> => {
   const { gmailClient, account } = await gmailConnect(userId, gmailAccountId);
 
   const messageIds: string[] = [];

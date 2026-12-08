@@ -10,9 +10,9 @@ import {
   verificationEmail,
   withFrontendCallback,
 } from "../nodemailer/template";
-import type { GmailSyncAccount } from "./index.type";
+import type { GmailSyncAccountType } from "./index.type";
 
-async function syncGmailAccount(account: GmailSyncAccount) {
+async function syncGmailAccount(account: GmailSyncAccountType) {
   if (account.providerId !== "google") return;
 
   try {

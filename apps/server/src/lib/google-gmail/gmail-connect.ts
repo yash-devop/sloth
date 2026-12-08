@@ -2,12 +2,12 @@ import { prisma } from "@repo/db";
 import { serverEnv } from "@repo/env/server-env";
 import { google } from "googleapis";
 import { AppError } from "../../middlewares/error.middleware";
-import type { GmailConnection } from "./gmail-connect.type";
+import type { GmailConnectionType } from "./gmail-connect.type";
 
 export const gmailConnect = async (
   userId: string,
   gmailAccountId?: string,
-): Promise<GmailConnection> => {
+): Promise<GmailConnectionType> => {
   try {
     const client = new google.auth.OAuth2({
       clientId: serverEnv.GOOGLE_CLIENT_ID,

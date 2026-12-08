@@ -1,6 +1,6 @@
 import { EmailSyncType } from "@repo/schemas";
 import { syncGmailMessages } from "../../lib/google-gmail/sync";
-import type { SyncGmailResult } from "../../lib/google-gmail/sync.type";
+import type { SyncGmailResultType } from "../../lib/google-gmail/sync.type";
 import { emailAnalysisService } from "./email-analysis.service";
 
 const INITIAL_QUERY = "in:inbox newer_than:90d";
@@ -33,7 +33,7 @@ export const emailSyncService = {
   syncNow: async (
     userId: string,
     input: EmailSyncType,
-  ): Promise<SyncGmailResult> => {
+  ): Promise<SyncGmailResultType> => {
     const result = await syncGmailMessages(userId, input);
 
     void emailAnalysisService
