@@ -1,5 +1,6 @@
 "use client";
 
+import { isActivePath } from "@/features/navigation/is-active-path";
 import { NAVBAR_ACCOUNTS_DATA } from "@/features/navigation/navbar.mocks";
 import { NAVBAR_ITEMS_DATA } from "@/features/navigation/navbar-items";
 import { Button } from "@repo/ui";
@@ -11,9 +12,6 @@ import { LastSyncSection, SyncIconButton } from "./inbox";
 import { SlothIcon } from "./icons";
 import { NavbarAccountMenu } from "./navbar-account-menu";
 import { EqualPadding } from "./wrappers/equal-padding";
-
-const isActivePath = (pathname: string, href: string) =>
-  href === "/inbox" ? pathname === href : pathname.startsWith(href);
 
 export const Navbar = () => {
   const pathname = usePathname();

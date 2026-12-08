@@ -1,13 +1,11 @@
 "use client";
 
+import { isActivePath } from "@/features/navigation/is-active-path";
 import { NAVBAR_ITEMS_DATA } from "@/features/navigation/navbar-items";
 import { Button } from "@repo/ui";
 import { cn } from "@repo/ui/cn";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-
-const isActivePath = (pathname: string, href: string) =>
-  href === "/inbox" ? pathname === href : pathname.startsWith(href);
 
 export const MobileTabBar = () => {
   const pathname = usePathname();
