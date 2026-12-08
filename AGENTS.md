@@ -66,6 +66,27 @@ pnpm exec turbo run <task> --filter=web
 - Hooks: `useEmailTriage` in `use-email-triage.ts`.
 - Packages: `@repo/<kebab-name>`. Apps: kebab-case folder names.
 
+### Types: always suffix with `Type`
+
+- Every type alias and interface we declare ends in `Type`: `InboxMailType`, `InboxFilterValueType`, `TApiEnvelopeType`, `PropsType`.
+- Never double the suffix — `EmailInputType` stays `EmailInputType`, not `EmailInputTypeType`.
+- The suffix applies to generics, unions, and inferred schema types alike (`type EmailPriorityType = z.infer<typeof emailPrioritySchema>`).
+- Exceptions: global/framework augmentations that must keep their target name (`interface Request` inside `declare global`), third-party names we only import, and Prisma-generated types under `packages/db/generated/`.
+
+### Constant data: SCREAMING_SNAKE_CASE with `_DATA`
+
+- Literal seed/mock/static data collections are `SCREAMING_SNAKE_CASE` with a `_DATA` suffix: `INBOX_MAILS_DATA`, `INBOX_FILTER_TABS_DATA`, `NAVBAR_ITEMS_DATA`, `NAVBAR_ACCOUNTS_DATA`.
+- The suffix marks "literal data", so derived values (`defaultInboxFilter`), lookup/metadata maps (`*_META`), and schema constants (`EMAIL_PRIORITIES`) keep their own conventions.
+- Never mix: if a collection is computed rather than literal, it does not take `_DATA`.
+
+### Booleans: prefix with `is` or `has`
+
+- Every function, predicate, or flag that returns or holds a boolean starts with `is` or `has`: `isReplyNeeded`, `hasDeadline`, `isDecisionNeeded`, `isInvalidGrant`, `isActivePath`, `isAllSelected`, `hasPartialSelection`.
+- A bare noun or verb is not a boolean name: `mailNeedsReply` → `isReplyNeeded`, `hideOnMobile` → `isHiddenOnMobile`, `allSelected` → `isAllSelected`.
+- Negations live in the expression, not the name: `!isReplyNeeded(mail)`, never `isNotReplyNeeded` or `noReplyNeeded`.
+- Handlers and toggles stay verb-first because they return nothing meaningful: `toggleAll`, `toggle`, `handleFilters`, `onCheckedChange`.
+- Keep the rule in the identifier, not the parameter: `isReplyNeeded(mail)`, not `mailIsReplyNeeded`.
+
 ## Path aliases (required, always start with `@`)
 
 - Never import across directories with relative paths (`../`, `../../`). Only `./sibling` inside the same folder is allowed.
@@ -74,6 +95,8 @@ pnpm exec turbo run <task> --filter=web
   - `@/components/email-list`
   - `@/hooks/use-triage-queue`
   - `@/lib/api-client`
+  - `@/features/inbox/inbox-filter`
+- Domain code lives in `features/<domain>/`, never in a catch-all `common/` folder. Each feature owns its `*.type.ts` files, pure logic (`inbox-filter.ts`), static config (`inbox-filter-tabs.ts`), and temporary fixtures (`*.mocks.ts`); `components/` stays presentational and imports from `@/features/<domain>/...`. Cross-feature imports are allowed through `@/`, but a feature must not import another feature's fixtures — move shared data to the owning feature or the query layer.
 - `@repo/ui` exports `"."`, each component by name (e.g. `./button`), and `./globals.css`; import components as `@repo/ui/button`.
 - Do not export the `lib` or `hooks` folders from `package.json`; they are internal. Co-locate hooks with the component that uses them and import via `./sibling`.
 - Any new alias must start with `@`, be declared in the relevant `tsconfig.json` `paths` (plus Next config if needed) before first use, and stay consistent across apps.
