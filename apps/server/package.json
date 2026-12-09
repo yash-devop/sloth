@@ -11,6 +11,7 @@
     "dev": "cross-env NODE_ENV=development tsup --watch --onSuccess \"node dist/index.js\"",
     "start": "cross-env NODE_ENV=production node dist/index.js",
     "build": "tsup",
+    "lint": "eslint . --max-warnings 0",
     "check-types": "tsc --noEmit"
   },
   "keywords": [],
@@ -32,6 +33,7 @@
     "zod": "^4.4.3"
   },
   "devDependencies": {
+    "@repo/eslint-config": "workspace:*",
     "@repo/typescript-config": "workspace:*",
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",
