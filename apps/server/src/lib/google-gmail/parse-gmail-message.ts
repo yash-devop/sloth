@@ -1,5 +1,5 @@
 import { gmail_v1 } from "googleapis";
-import { TEmailMessageType } from "../../types/email.type";
+import { EmailMessageType } from "../../types/email.type";
 
 const decodeQuotedPrintableBytes = (value: string): Buffer =>
   Buffer.from(
@@ -103,7 +103,7 @@ const parseReceivedAt = (message: gmail_v1.Schema$Message): Date => {
 
 export const parseGmailMessage = (
   message: gmail_v1.Schema$Message,
-): TEmailMessageType => {
+): EmailMessageType => {
   const headers = message.payload?.headers;
   const collected: { plain: string[]; html: string[] } = {
     plain: [],
