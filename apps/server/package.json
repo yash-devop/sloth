@@ -20,6 +20,7 @@
     "@repo/ai": "workspace:^",
     "@repo/db": "workspace:^",
     "@repo/env": "workspace:^",
+    "@repo/queue": "workspace:^",
     "@repo/schemas": "workspace:^",
     "better-auth": "^1.7.18",
     "bullmq": "^6.7.6",

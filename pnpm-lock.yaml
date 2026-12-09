@@ -32,6 +32,9 @@ importers:
       '@repo/env':
         specifier: workspace:^
         version: link:../../packages/env
+      '@repo/queue':
+        specifier: workspace:^
+        version: link:../../packages/queue
       '@repo/schemas':
         specifier: workspace:^
         version: link:../../packages/schemas
@@ -148,6 +151,9 @@ importers:
       '@repo/env':
         specifier: workspace:^
         version: link:../../packages/env
+      '@repo/queue':
+        specifier: workspace:^
+        version: link:../../packages/queue
       bullmq:
         specifier: ^6.7.6
         version: 6.7.6(ioredis@6.0.0)(pg@8.23.1)
@@ -296,6 +302,25 @@ importers:
       globals:
         specifier: 17.12.0
         version: 17.12.0
+
+  packages/queue:
+    dependencies:
+      zod:
+        specifier: ^4.1.13
+        version: 4.6.7
+    devDependencies:
+      '@repo/eslint-config':
+        specifier: workspace:*
+        version: link:../eslint-config
+      '@repo/typescript-config':
+        specifier: workspace:*
+        version: link:../typescript-config
+      eslint:
+        specifier: 10.9.1
+        version: 10.9.1(jiti@2.7.0)
+      typescript:
+        specifier: 7.0.2
+        version: 7.0.2
 
   packages/schemas:
     dependencies:

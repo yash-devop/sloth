@@ -1,8 +1,7 @@
 import { AiError } from "@repo/ai";
 import { prisma } from "@repo/db";
 import { workerEnv } from "@repo/env/worker-env";
-import { EMAIL_ANALYSIS_QUEUE } from "./lib/queue";
-import { type EmailAnalysisJobType } from "./lib/queue.type";
+import { EMAIL_ANALYSIS_QUEUE, type EmailAnalysisJobType } from "@repo/queue";
 import { type Job, Worker } from "bullmq";
 import { redisClient } from "./lib/redis";
 import { processEmailAnalysis } from "./processors/email-analysis";
@@ -21,7 +20,8 @@ const resetStuckEmails = async (): Promise<void> => {
 const describeError = (error: unknown): string => {
   if (!(error instanceof Error)) return String(error);
 
-  const cause = error.cause instanceof Error ? ` | cause: ${error.cause.message}` : "";
+  const cause =
+    error.cause instanceof Error ? ` | cause: ${error.cause.message}` : "";
 
   return `${error.name}: ${error.message}${cause}`;
 };
