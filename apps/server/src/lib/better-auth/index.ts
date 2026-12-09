@@ -81,8 +81,8 @@ export const auth = betterAuth({
         "openid",
         "email",
         "profile",
-        "https://www.googleapis.com/auth/gmail.readonly", // visit: https://developers.google.com/workspace/gmail/api/auth/scopes
-        "https://www.googleapis.com/auth/gmail.modify",
+        // "https://www.googleapis.com/auth/gmail.readonly",    // commented bcoz gmail.modify already has this.
+        "https://www.googleapis.com/auth/gmail.modify", // visit: https://developers.google.com/workspace/gmail/api/auth/scopes
       ],
     },
   },
