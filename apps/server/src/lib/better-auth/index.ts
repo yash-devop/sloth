@@ -72,6 +72,9 @@ export const auth = betterAuth({
   secret: serverEnv.BETTER_AUTH_SECRET,
   baseURL: serverEnv.BETTER_AUTH_URL,
   socialProviders: {
+    /**  
+     If your Google Cloud project's OAuth consent screen has an "External" user type and its publishing status is set to "Testing", the refresh token expires after 7 days (unless you only request basic profile scopes like userinfo.email, userinfo.profile, or openid).
+    **/
     google: {
       clientId: serverEnv.GOOGLE_CLIENT_ID,
       clientSecret: serverEnv.GOOGLE_CLIENT_SECRET,
@@ -86,33 +89,14 @@ export const auth = betterAuth({
       ],
     },
   },
-  account: {
-    accountLinking: {
-      enabled: true,
-      trustedProviders: ["google"],
-      requireLocalEmailVerified: true,
-      allowDifferentEmails: true,
-    },
-  },
+  // account: {
+  //   accountLinking: {
+  //     enabled: true,
+  //     trustedProviders: ["google"],
+  //     allowDifferentEmails: true,
+  //   },
+  // },
   trustedOrigins: allowedOrigins,
-  emailAndPassword: {
-    enabled: true,
-    requireEmailVerification: true,
-  },
-  emailVerification: {
-    // Sends on sign-up and on every resend, since better-auth routes both
-    // through this one callback.
-    sendOnSignUp: true,
-    sendVerificationEmail: async ({ user, url }) => {
-      const { subject, text, html } = verificationEmail(
-        withFrontendCallback(url),
-      );
-      await sendEmail({ to: user.email, subject, text, html });
-    },
-    // Land the user in the app once the link is clicked.
-    autoSignInAfterVerification: true,
-    expiresIn: EMAIL_EXPIRES_IN,
-  },
   advanced: {
     defaultCookieAttributes: {
       sameSite: serverEnv.BETTER_AUTH_URL.startsWith("https://")
@@ -124,11 +108,13 @@ export const auth = betterAuth({
     account: {
       create: {
         after: async (account) => {
-          await syncGmailAccount(account);
+          console.log("[Account Create] ", account);
+          // await syncGmailAccount(account);
         },
       },
       update: {
         after: async (account) => {
+          console.log("[Account Update] ", account);
           await syncGmailAccount(account);
         },
       },
