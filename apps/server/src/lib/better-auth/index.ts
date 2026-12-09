@@ -74,7 +74,7 @@ export const auth = betterAuth({
   socialProviders: {
     google: {
       clientId: serverEnv.GOOGLE_CLIENT_ID,
-      clientSecret: serverEnv.GOOGLE_API_KEY,
+      clientSecret: serverEnv.GOOGLE_CLIENT_SECRET,
       accessType: "offline", // it means that google please send refresh token also.
       prompt: "consent",
       scope: [

@@ -11,7 +11,7 @@ export const gmailConnect = async (
   try {
     const client = new google.auth.OAuth2({
       clientId: serverEnv.GOOGLE_CLIENT_ID,
-      clientSecret: serverEnv.GOOGLE_API_KEY,
+      clientSecret: serverEnv.GOOGLE_CLIENT_SECRET,
     });
 
     const userGmailAccount = await prisma.gmailAccount.findFirst({
