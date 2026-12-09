@@ -59,5 +59,3 @@ export const sendEmail = async (mailOpt: MailType) => {
     );
   }
 };
-
-export const EMAIL_EXPIRES_IN = 60 * 60;

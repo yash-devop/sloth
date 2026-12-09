@@ -1,4 +1,4 @@
-export type SyncGmailOptionsType = {
+export type SyncEmailsOptionsType = {
   gmailAccountId?: string;
   query?: string;
   maxResults?: number;
