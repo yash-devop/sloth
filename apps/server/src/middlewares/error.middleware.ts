@@ -76,5 +76,7 @@ export const errorMiddleware = (
     return errorResponse(res, err.status, err.code, err.message, err.meta);
   }
 
+  console.error("Unhandled error", err);
+
   return errorResponse(res, 500, "INTERNAL_ERROR", "Something went wrong");
 };
