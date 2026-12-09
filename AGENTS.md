@@ -121,6 +121,28 @@ pnpm exec turbo run <task> --filter=web
 - Surface API failures with the shared toast component; never use `window.alert` or `window.confirm`.
 - Render rich/untrusted content through a sanitizer or a safe renderer; never use `dangerouslySetInnerHTML` on email or user content.
 
+## Server layering (`apps/server`, `apps/worker`)
+
+One-way dependency only: `route → controller → service → lib`. Never the reverse.
+
+| Layer             | May import                                                    | Must not import                             |
+| ----------------- | ------------------------------------------------------------- | ------------------------------------------- |
+| `*.route.ts`      | middleware, controller, `@repo/schemas`                       | service, prisma, lib                        |
+| `*.controller.ts` | service, `lib/http`                                           | prisma, googleapis, bullmq, business rules  |
+| `*.service.ts`    | prisma, lib, other services (acyclic), `AppError`             | req/res, express types                      |
+| `lib/*`           | pure third-party deps (googleapis, nodemailer, bullmq client) | `modules/*`, prisma, `AppError`, HTTP codes |
+
+- The test for every function: does it know **why**, or only **how**? `how` (talk to Gmail, send SMTP, push a job, parse MIME) lives in `lib`; `why` (upsert this email, mark an account disconnected, decide what to enqueue, 404 vs 409) lives in a `service`.
+- `lib` must never import `modules/*`. If it does, a cycle already exists — that logic belongs in a service. A service may import a lib; a lib must never import a service. Single exception: `lib/better-auth` declares the account database hooks, so it composes `accountsService` and `emailSyncService`.
+- `lib` must never import `prisma` or throw `AppError`. It returns data or throws a domain error; the service maps it to `AppError` with an explicit code (`"NOT_FOUND"`, `"CONFLICT"`, …).
+- Controllers stay one line of service call + one `okResponse`; no queries, no conditionals, no response shaping.
+- One responsibility per service file: `email.service` = reads/CRUD, `email-sync.service` = sync use-case, `email-analysis.service` = enqueue use-case. No service re-implements another module's logic.
+- Hooks, routes, processors, and workers call the owning service — never re-implement its logic and never reach into `lib`.
+- Cross-app contracts (queue names, job payloads, API payloads) live in `@repo/schemas`, never duplicated per app. `apps/worker` follows the same split: `processors/*` are use-cases, `lib/*` are adapters, and it imports contracts from `@repo/schemas`, never from `apps/server`.
+- Litmus for a new file: if the HTTP layer were deleted, does the file still make sense? Yes → `service` or `lib`; no → controller or route.
+- Litmus for `lib`: could it be published as a standalone adapter with zero knowledge of Sloth's DB, auth, or API? No → not `lib`.
+- Middleware only translates errors into the envelope; it never contains business logic and always forwards unknown errors via `next(err)`.
+
 ## Git
 
 - **Never commit automatically.** Do not run `git add`, `git commit`, `git push`, or any other history-changing command unless the user explicitly asks in the current request. Finishing a task is never implicit permission to commit.
