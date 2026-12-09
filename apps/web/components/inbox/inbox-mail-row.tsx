@@ -3,18 +3,21 @@
 import type { EmailPriorityType } from "@repo/schemas";
 import { Checkbox } from "@repo/ui/checkbox";
 import { cn } from "@repo/ui/cn";
-import { IconUrgent } from "@tabler/icons-react";
+import {
+  IconChecklist,
+  IconClock,
+  IconPencil,
+  IconTag,
+  IconUrgent,
+} from "@tabler/icons-react";
 import type { ComponentType } from "react";
 import { useState } from "react";
-import type {
-  EmailActionBadgeType,
-  InboxMailType,
-} from "@/features/inbox/inbox.type";
 import {
   PriorityHighIcon,
   PriorityLowIcon,
   PriorityMediumIcon,
 } from "@/components/icons";
+import type { InboxMailType } from "@/features/inbox/inbox.type";
 import { EqualPadding } from "../wrappers/equal-padding";
 import { InboxLabels } from "./inbox-labels";
 
@@ -32,14 +35,30 @@ const PRIORITY_BADGE_META: Record<
   URGENT: { label: "Urgent", variant: "urgent", icon: IconUrgent },
 };
 
-const ACTION_BADGE_META: Record<
-  EmailActionBadgeType,
-  { label: string; variant: "info" | "warn" | "error" }
-> = {
-  NEEDS_REPLY: { label: "Needs reply", variant: "info" },
-  DUE_TODAY: { label: "Due today", variant: "warn" },
-  DUE_TOMORROW: { label: "Due tomorrow", variant: "warn" },
-  OVERDUE: { label: "Overdue", variant: "error" },
+type PreparedActionType = {
+  label: string;
+  variant: "info" | "neutral" | "success";
+  icon: ComponentType<{ className?: string }>;
+};
+
+/**
+ * One badge per row: a prepared reply beats a proposed label, and extracted
+ * tasks only surface when Sloth did not draft anything.
+ */
+const toPreparedAction = (mail: InboxMailType): PreparedActionType | null => {
+  if (mail.draft) {
+    return { label: "Draft ready", variant: "info", icon: IconPencil };
+  }
+
+  if (mail.proposedLabel) {
+    return { label: mail.proposedLabel, variant: "neutral", icon: IconTag };
+  }
+
+  if (mail.hasActionItems || mail.deadline) {
+    return { label: "Task extracted", variant: "success", icon: IconChecklist };
+  }
+
+  return null;
 };
 
 export const InboxMailRow = ({
@@ -53,8 +72,8 @@ export const InboxMailRow = ({
 }) => {
   const [opened, setOpened] = useState(false);
 
-  const action = mail.action ? ACTION_BADGE_META[mail.action] : null;
   const priority = PRIORITY_BADGE_META[mail.priority];
+  const preparedAction = toPreparedAction(mail);
 
   const openMail = () => setOpened(true);
 
@@ -63,7 +82,7 @@ export const InboxMailRow = ({
       role="button"
       tabIndex={0}
       aria-expanded={opened}
-      aria-label={`${mail.sender}: ${mail.subject}`}
+      aria-label={`${mail.sender}: ${mail.summary}`}
       onClick={openMail}
       onKeyDown={(event) => {
         if (event.key === "Enter" || event.key === " ") {
@@ -72,7 +91,7 @@ export const InboxMailRow = ({
         }
       }}
       className={cn(
-        "group/row flex w-full cursor-pointer items-center gap-3 outline-none transition-colors",
+        "group/row flex w-full cursor-pointer items-start gap-3 outline-none transition-colors md:items-center",
         "hover:bg-muted/50 focus-visible:bg-muted/50 focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:ring-inset",
         selected &&
           "bg-primary/25 hover:bg-primary/25 dark:bg-primary/10 hover:dark:bg-primary/10",
@@ -80,7 +99,7 @@ export const InboxMailRow = ({
       )}
     >
       <div
-        className="flex shrink-0 items-center"
+        className="flex shrink-0 items-center self-start pt-0.5 md:self-center md:pt-0"
         onClick={(event) => event.stopPropagation()}
         onKeyDown={(event) => event.stopPropagation()}
       >
@@ -92,62 +111,72 @@ export const InboxMailRow = ({
         />
       </div>
 
-      <div className="flex min-w-0 flex-1 flex-col gap-1 md:flex-row md:items-center md:gap-3">
-        <div className="flex items-center justify-between gap-2 md:contents">
-          <div className="flex min-w-0 flex-1 items-center md:w-full md:max-w-[210px] md:flex-none">
-            <span
-              className={cn(
-                "flex items-center gap-1.5 text-[13px] truncate min-w-0",
-                mail.unread
-                  ? "font-semibold"
-                  : "font-medium text-secondary-foreground",
-              )}
-            >
-              {mail.unread && (
-                <span
-                  aria-hidden
-                  className="size-1.25 shrink-0 rounded-full bg-primary md:hidden"
-                />
-              )}
-              {mail.sender}
+      <div className="flex min-w-0 flex-1 flex-col gap-2 md:flex-row md:items-center md:gap-4">
+        {/* Left: sender */}
+        <div className="flex min-w-0 items-center gap-1.5 md:w-40 md:flex-none">
+          <span
+            aria-hidden
+            className={cn(
+              "size-1.5 shrink-0 rounded-full",
+              mail.unread ? "bg-primary" : "bg-transparent",
+            )}
+          />
+          <span
+            className={cn(
+              "truncate text-[13px]",
+              mail.unread
+                ? "font-semibold"
+                : "font-medium text-secondary-foreground",
+            )}
+          >
+            {mail.sender}
+          </span>
+        </div>
+
+        {/* Center: AI summary, then subject + deadline */}
+        <div className="min-w-0 flex-1">
+          <p
+            className={cn(
+              "truncate text-[13px] leading-snug",
+              mail.unread
+                ? "font-semibold text-foreground"
+                : "font-medium text-foreground/90",
+            )}
+          >
+            {mail.summary}
+          </p>
+          <div className="mt-0.5 flex min-w-0 items-center gap-1.5">
+            <span className="truncate text-[11px] text-muted-foreground">
+              {mail.subject}
             </span>
+            {mail.deadline ? (
+              <InboxLabels
+                name={mail.deadline}
+                variant="warn"
+                icon={IconClock}
+                className="shrink-0"
+              />
+            ) : null}
           </div>
-          <div className="flex shrink-0 items-center gap-1.5 md:order-3">
+        </div>
+
+        {/* Right: priority, prepared action, timestamp */}
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5 md:w-60 md:flex-none md:flex-nowrap md:justify-end">
+          <div className="flex flex-wrap items-center gap-1.5 md:flex-nowrap md:justify-end">
             <InboxLabels
               name={priority.label}
               variant={priority.variant}
               icon={priority.icon}
             />
-            {action && (
-              <InboxLabels name={action.label} variant={action.variant} />
-            )}
-          </div>
-        </div>
-
-        <div className="flex items-center justify-between gap-2 md:contents">
-          <div className="flex min-w-0 flex-1 items-center relative md:order-2">
-            {mail.unread && (
-              <span
-                aria-hidden
-                className="size-1.25 shrink-0 rounded-full bg-primary absolute hidden md:block"
+            {preparedAction ? (
+              <InboxLabels
+                name={preparedAction.label}
+                variant={preparedAction.variant}
+                icon={preparedAction.icon}
               />
-            )}
-            <span
-              className={cn(
-                "truncate text-xs md:ml-4",
-                mail.unread
-                  ? "text-foreground font-semibold"
-                  : "text-foreground/90",
-              )}
-            >
-              {mail.subject}
-              <span className={"text-muted-foreground/90 font-normal"}>
-                {" - "}
-                {mail.shortMessagePreview}
-              </span>
-            </span>
+            ) : null}
           </div>
-          <span className="flex shrink-0 items-center justify-end text-[10px] text-muted-foreground md:order-4 md:w-full md:max-w-[70px]">
+          <span className="ml-auto shrink-0 text-[10px] tabular-nums text-muted-foreground md:ml-0 md:w-12 md:text-right">
             {mail.time}
           </span>
         </div>
