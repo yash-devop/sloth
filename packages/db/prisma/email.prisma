@@ -9,6 +9,7 @@ model Email {
   id             String      @id @default(cuid())
   gmailMessageId String
   threadId       String?
+  messageIdHeader String?
   sender         String
   recipients     String[]    @default([])
   subject        String
@@ -29,7 +30,6 @@ model Email {
 
   @@unique([gmailAccountId, gmailMessageId])
   @@index([userId, receivedAt])
-  @@index([gmailAccountId, receivedAt])
   @@index([gmailAccountId, threadId])
   @@map("email")
 }
