@@ -3,6 +3,7 @@ import type { Prisma } from "@repo/db";
 export type EmailMessageType = {
   id: string;
   threadId: string;
+  messageIdHeader: string | null;
   from: string;
   to: string[];
   subject: string;

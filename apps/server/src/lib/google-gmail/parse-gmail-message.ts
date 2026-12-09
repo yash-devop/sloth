@@ -123,6 +123,7 @@ export const parseGmailMessage = (
   return {
     id: message.id ?? "",
     threadId: message.threadId ?? "",
+    messageIdHeader: findHeader(headers, "message-id") || null,
     from: findHeader(headers, "from"),
     to: findHeader(headers, "to")
       .split(",")
