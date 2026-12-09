@@ -1,6 +1,7 @@
 enum GmailAccountStatus {
   CONNECTED
   DISCONNECTED
+  TOKEN_EXPIRED
 }
 
 model GmailAccount {
@@ -8,7 +9,7 @@ model GmailAccount {
    * Google's auth response
    */
   id                    String    @id @default(cuid())
-  userId                String
+  userId                String    @unique   // enforcing 1 Gmail account per user in v1 to protect your 100-user Google Testing Mode quota
   googleAccountId       String    @unique
   email                 String
   accessToken           String?

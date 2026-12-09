@@ -18,7 +18,7 @@ model User {
   accounts      Account[]
   sessions      Session[]
   userEmails    Email[]
-  gmailAccounts GmailAccount[]
+  gmailAccounts GmailAccount?
 
   @@map("user")
 }
