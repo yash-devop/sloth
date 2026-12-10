@@ -1,4 +1,4 @@
-export const ErrorCodes = [
+export const ERROR_CODES = [
   "INTERNAL_ERROR",
   "VALIDATION_ERROR",
   "UNAUTHORIZED",

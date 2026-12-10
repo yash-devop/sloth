@@ -1,7 +1,7 @@
 import { Response } from "express";
-import { ErrorCodes } from "@/constants/error-codes";
+import { ERROR_CODES } from "@/constants/error-codes";
 
-export type TErrorCodeType = (typeof ErrorCodes)[number];
+export type TErrorCodeType = (typeof ERROR_CODES)[number];
 
 export type TApiErrorType = {
   code: TErrorCodeType;
