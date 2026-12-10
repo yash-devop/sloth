@@ -1,4 +1,4 @@
-import { AiError } from "@repo/ai";
+import { AiError } from "@repo/ai/core";
 import { prisma } from "@repo/db";
 import { workerEnv } from "@repo/env/worker-env";
 import { EMAIL_ANALYSIS_QUEUE, type EmailAnalysisJobType } from "@repo/queue";
