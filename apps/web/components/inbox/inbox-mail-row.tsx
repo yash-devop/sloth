@@ -18,7 +18,7 @@ import {
   PriorityMediumIcon,
 } from "@/components/icons";
 import type { InboxMailType } from "@/features/inbox/inbox.type";
-import { EqualPadding } from "../wrappers/equal-padding";
+import { EqualPadding } from "@/components/wrappers/equal-padding";
 import { InboxLabels } from "./inbox-labels";
 
 const PRIORITY_BADGE_META: Record<

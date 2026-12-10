@@ -1,5 +1,5 @@
 import type { InboxMailSectionType } from "@/features/inbox/inbox.type";
-import { EqualPadding } from "../wrappers/equal-padding";
+import { EqualPadding } from "@/components/wrappers/equal-padding";
 import { InboxMailRow } from "./inbox-mail-row";
 
 export const InboxMailList = ({
