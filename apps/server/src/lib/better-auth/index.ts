@@ -2,9 +2,9 @@ import { prisma } from "@repo/db";
 import { serverEnv } from "@repo/env/server-env";
 import { betterAuth } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
-import { accountsService } from "../../modules/accounts/accounts.service";
-import { emailSyncService } from "../../modules/email/email-sync.service";
-import { allowedOrigins } from "../cors";
+import { accountsService } from "@/modules/accounts/accounts.service";
+import { emailSyncService } from "@/modules/email/email-sync.service";
+import { allowedOrigins } from "@/lib/cors";
 import type { OAuthAccountType } from "./index.type";
 
 /**

@@ -10,7 +10,7 @@ import {
   validateBodyMiddleware,
   validateParamsMiddleware,
   validateQueryMiddleware,
-} from "../../middlewares/validate.middleware";
+} from "@/middlewares/validate.middleware";
 import { emailController } from "./email.controller";
 
 export const emailRouter = Router() as Router;

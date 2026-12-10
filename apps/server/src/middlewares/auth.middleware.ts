@@ -1,6 +1,6 @@
 import { fromNodeHeaders } from "better-auth/node";
 import { NextFunction, Request, Response } from "express";
-import { auth } from "../lib/better-auth";
+import { auth } from "@/lib/better-auth";
 import { AppError } from "./error.middleware";
 
 export const authMiddleware = async (

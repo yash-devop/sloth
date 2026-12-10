@@ -1,5 +1,5 @@
 import { Request, Response } from "express";
-import { okResponse } from "../../lib/http";
+import { okResponse } from "@/lib/http";
 import { triageService } from "./triage.service";
 
 export const triageController = {

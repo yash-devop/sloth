@@ -3,7 +3,7 @@ import {
   TApiEnvelopeType,
   TApiResponseType,
   TErrorCodeType,
-} from "../../types/http.type";
+} from "@/types/http.type";
 
 const send = <T>(
   res: TApiResponseType<T>,

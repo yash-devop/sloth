@@ -6,7 +6,7 @@ import {
   EmailSyncType,
 } from "@repo/schemas";
 import { Request, Response } from "express";
-import { okResponse } from "../../lib/http";
+import { okResponse } from "@/lib/http";
 import { emailAnalysisService } from "./email-analysis.service";
 import { emailService } from "./email.service";
 

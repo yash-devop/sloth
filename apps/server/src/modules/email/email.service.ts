@@ -4,12 +4,12 @@ import {
   EmailListQueryType,
   EmailSyncType,
 } from "@repo/schemas";
-import { AppError } from "../../middlewares/error.middleware";
+import { AppError } from "@/middlewares/error.middleware";
 import {
   EmailDetailType,
   EmailSummaryType,
   InboxSummaryType,
-} from "../../types/email.type";
+} from "@/types/email.type";
 import { emailSyncService } from "./email-sync.service";
 
 export const emailService = {

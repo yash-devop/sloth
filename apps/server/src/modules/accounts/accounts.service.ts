@@ -1,8 +1,8 @@
 import { prisma } from "@repo/db";
 import { serverEnv } from "@repo/env/server-env";
-import type { OAuthAccountType } from "../../lib/better-auth/index.type";
-import { createGmailClient } from "../../lib/google-gmail/client";
-import { AppError } from "../../middlewares/error.middleware";
+import type { OAuthAccountType } from "@/lib/better-auth/index.type";
+import { createGmailClient } from "@/lib/google-gmail/client";
+import { AppError } from "@/middlewares/error.middleware";
 import type {
   AccountType,
   AuthorizedGmailClientType,

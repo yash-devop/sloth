@@ -1,5 +1,5 @@
 import type { gmail_v1 } from "googleapis";
-import type { EmailMessageType } from "../../types/email.type";
+import type { EmailMessageType } from "@/types/email.type";
 import { parseGmailMessage } from "./parse-gmail-message";
 
 const DEFAULT_QUERY = "in:inbox";

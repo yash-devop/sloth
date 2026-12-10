@@ -1,12 +1,12 @@
 import { prisma } from "@repo/db";
 import { EmailSyncType } from "@repo/schemas";
-import { isInvalidGrant } from "../../lib/google-gmail/errors";
+import { isInvalidGrant } from "@/lib/google-gmail/errors";
 import {
   fetchGmailMessage,
   listGmailMessageIds,
-} from "../../lib/google-gmail/sync";
-import { AppError } from "../../middlewares/error.middleware";
-import { accountsService } from "../accounts/accounts.service";
+} from "@/lib/google-gmail/sync";
+import { AppError } from "@/middlewares/error.middleware";
+import { accountsService } from "@/modules/accounts/accounts.service";
 import { emailAnalysisService } from "./email-analysis.service";
 import type {
   SyncEmailsOptionsType,

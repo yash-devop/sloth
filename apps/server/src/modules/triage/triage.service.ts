@@ -4,7 +4,7 @@ import {
   EmailClassificationResponseType,
   EmailInputType,
 } from "@repo/schemas";
-import { AppError } from "../../middlewares/error.middleware";
+import { AppError } from "@/middlewares/error.middleware";
 
 export const triageService = {
   classify: async (

@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { authMiddleware } from "../middlewares/auth.middleware";
+import { authMiddleware } from "@/middlewares/auth.middleware";
 import { accountsRouter } from "./accounts/accounts.route";
 import { emailRouter } from "./email/email.route";
 import { triageRouter } from "./triage/triage.route";

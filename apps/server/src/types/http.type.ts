@@ -1,5 +1,5 @@
 import { Response } from "express";
-import { ErrorCodes } from "../constants/error-codes";
+import { ErrorCodes } from "@/constants/error-codes";
 
 export type TErrorCodeType = (typeof ErrorCodes)[number];
 

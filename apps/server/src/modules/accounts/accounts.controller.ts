@@ -1,6 +1,6 @@
 import { AccountIdType } from "@repo/schemas";
 import { Request, Response } from "express";
-import { okResponse } from "../../lib/http";
+import { okResponse } from "@/lib/http";
 import { accountsService } from "./accounts.service";
 
 export const accountsController = {
