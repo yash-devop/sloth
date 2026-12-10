@@ -1,40 +1,10 @@
-import { GoogleGenAI } from "@google/genai";
 import {
   EMAIL_CATEGORIES,
   EMAIL_PRIORITIES,
-  emailClassificationResponseSchema,
-  type EmailClassificationResponseType,
   type EmailInputType,
 } from "@repo/schemas";
-import type { TriageConfigType, TriageErrorCodeType } from "./triage.type";
 
-export class AiError extends Error {
-  readonly code: TriageErrorCodeType;
-
-  constructor(
-    message: string,
-    code: TriageErrorCodeType,
-    options?: ErrorOptions,
-  ) {
-    super(message, options);
-    this.name = "AiError";
-    this.code = code;
-  }
-}
-
-let client: GoogleGenAI | undefined;
-let clientApiKey: string | undefined;
-
-const getClient = (apiKey: string): GoogleGenAI => {
-  if (!client || clientApiKey !== apiKey) {
-    client = new GoogleGenAI({ apiKey });
-    clientApiKey = apiKey;
-  }
-
-  return client;
-};
-
-export const generatePrompt = (userInput: EmailInputType): string => `
+export const buildTriagePrompt = (userInput: EmailInputType): string => `
               You are an intelligent email triage assistant.
 
               Your job is to analyze incoming emails, understand their intent, identify important information, and determine what actions the recipient may need to take.
@@ -49,6 +19,7 @@ export const generatePrompt = (userInput: EmailInputType): string => `
               - Finance: Banking, payments, invoices, bills, transactions, financial updates, etc.
               - Promotions: Marketing emails, newsletters, offers, product announcements, etc.
               - Spam: Unsolicited, suspicious, misleading, fraudulent, phishing, or potentially malicious emails.
+              - Other: Anything that does not fit the categories above.
 
               **Fraud and phishing detection:**
 
@@ -230,72 +201,3 @@ export const generatePrompt = (userInput: EmailInputType): string => `
               - Invalid examples: "priority": "High", "priority": "high"
 
     `;
-
-export const classifyEmail = async (
-  userInput: EmailInputType,
-  config: TriageConfigType,
-): Promise<EmailClassificationResponseType> => {
-  const prompt = generatePrompt(userInput);
-
-  let raw: string | undefined;
-  try {
-    const response = await getClient(config.apiKey).models.generateContent({
-      model: config.model,
-      contents: prompt,
-    });
-    raw = response.text;
-  } catch (error) {
-    throw new AiError("Email triage request failed", "REQUEST_FAILED", {
-      cause: error,
-    });
-  }
-
-  if (!raw) {
-    throw new AiError("No response from Gemini API", "EMPTY_RESPONSE");
-  }
-
-  const parsed = parseModelJson(raw);
-  const result = emailClassificationResponseSchema.safeParse(
-    normalize(isRecord(parsed) ? parsed : {}),
-  );
-
-  if (!result.success) {
-    throw new AiError(
-      "Model returned an invalid triage response",
-      "INVALID_RESPONSE",
-      { cause: result.error },
-    );
-  }
-
-  return result.data;
-};
-
-const toUpperEnum = (value: unknown): string | undefined =>
-  typeof value === "string" ? value.trim().toUpperCase() : undefined;
-
-const isRecord = (value: unknown): value is Record<string, unknown> =>
-  typeof value === "object" && value !== null && !Array.isArray(value);
-
-const normalize = (raw: Record<string, unknown>) => ({
-  ...raw,
-  category: toUpperEnum(raw.category),
-  priority: toUpperEnum(raw.priority),
-  suggestedTone: toUpperEnum(raw.suggestedTone) ?? "NONE",
-  actionItems: Array.isArray(raw.actionItems) ? raw.actionItems : [],
-  deadlines: Array.isArray(raw.deadlines) ? raw.deadlines : [],
-});
-
-const parseModelJson = (raw: string): unknown => {
-  const cleaned = raw
-    .replace(/^\s*```(?:json)?/i, "")
-    .replace(/```\s*$/i, "")
-    .trim();
-
-  try {
-    return JSON.parse(cleaned);
-  } catch (error) {
-    throw new AiError("Model returned invalid JSON", "INVALID_JSON", {
-      cause: error,
-    });
-  }
-};
