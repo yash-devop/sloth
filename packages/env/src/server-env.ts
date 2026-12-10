@@ -13,8 +13,6 @@ const serverEnvSchema = z.object({
   POSTGRES_PASSWORD: z.string().min(1),
   POSTGRES_DB: z.string().min(1),
   DATABASE_URL: z.string().url(),
-  SMTP_USER: z.string().min(1),
-  SMTP_PASS: z.string().min(1),
   NEXT_PUBLIC_FRONTEND_URL: z.string().url(),
   BETTER_AUTH_URL: z.string().url(),
   BETTER_AUTH_SECRET: z.string().min(32),
