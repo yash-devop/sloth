@@ -1,0 +1,14 @@
+{{#if isClientComponent}}"use client";
+
+{{/if}}import { cn } from "cn";
+import type { JSX } from "react";
+
+type {{pascalCase name}}PropsType = {
+  className?: string;
+};
+
+function {{pascalCase name}}({ className }: {{pascalCase name}}PropsType): JSX.Element {
+  return <div data-slot="{{kebabCase name}}" className={cn(className)} />;
+}
+
+export { {{pascalCase name}} };
