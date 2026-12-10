@@ -59,7 +59,7 @@ function InboxPageContent() {
 
   return (
     <PageWrapper
-      sticky
+      isSticky
       actions={
         <header className="flex w-full h-full">
           <nav className="flex flex-col lg:flex-row lg:justify-between lg:items-center items-start w-full h-full gap-2 lg:gap-x-2">
@@ -104,7 +104,7 @@ function InboxPageContent() {
                   >
                     <InboxMobileTab
                       tab={tab}
-                      active={activeFilter === tab.value}
+                      isActive={activeFilter === tab.value}
                       onValueChange={handleFilters}
                     />
                   </CarouselItem>
@@ -123,7 +123,7 @@ function InboxPageContent() {
                   <InboxTabTrigger
                     key={tab.value}
                     tab={tab}
-                    active={activeFilter === tab.value}
+                    isActive={activeFilter === tab.value}
                   />
                 ))}
               </TabsList>

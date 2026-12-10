@@ -10,7 +10,7 @@ export function PageWrapper({
   className,
   extras,
   toolbar,
-  sticky = false,
+  isSticky = false,
 }: {
   title?: string;
   actions?: React.ReactNode;
@@ -18,12 +18,12 @@ export function PageWrapper({
   children?: React.ReactNode;
   extras?: React.ReactNode;
   toolbar?: React.ReactNode;
-  sticky?: boolean;
+  isSticky?: boolean;
 }) {
   return (
     <div className={cn(`w-full flex flex-col items-start  `, className)}>
       <div
-        className={cn("w-full", sticky && "sticky top-0 z-30 bg-background")}
+        className={cn("w-full", isSticky && "sticky top-0 z-30 bg-background")}
       >
         <EqualPadding className="">
           <div className="flex w-full flex-col gap-3 lg:flex-row lg:items-center">

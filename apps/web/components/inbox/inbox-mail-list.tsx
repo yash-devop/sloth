@@ -43,7 +43,7 @@ export const InboxMailList = ({
                 <InboxMailRow
                   key={mail.id}
                   mail={mail}
-                  selected={selectedIds.includes(mail.id)}
+                  isSelected={selectedIds.includes(mail.id)}
                   onSelectedChange={() => onToggleMail(mail.id)}
                 />
               ))}

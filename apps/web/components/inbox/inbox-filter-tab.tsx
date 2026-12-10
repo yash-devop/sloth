@@ -38,16 +38,16 @@ const InboxTabContent = ({ tab }: { tab: InboxFilterTabWithCountType }) => (
 
 export const InboxTabTrigger = ({
   tab,
-  active,
+  isActive,
   className,
   ...props
 }: Omit<React.ComponentProps<typeof TabsTrigger>, "value" | "children"> & {
   tab: InboxFilterTabWithCountType;
-  active: boolean;
+  isActive: boolean;
 }) => (
   <TabsTrigger
     value={tab.value}
-    className={cn(triggerClass, active && activeTriggerClass, className)}
+    className={cn(triggerClass, isActive && activeTriggerClass, className)}
     {...props}
   >
     <InboxTabContent tab={tab} />
@@ -56,20 +56,20 @@ export const InboxTabTrigger = ({
 
 export const InboxMobileTab = ({
   tab,
-  active,
+  isActive,
   onValueChange,
   className,
   ...props
 }: Omit<React.ComponentProps<"button">, "children" | "onClick" | "type"> & {
   tab: InboxFilterTabWithCountType;
-  active: boolean;
+  isActive: boolean;
   onValueChange: (value: string) => void;
 }) => (
   <button
     type="button"
-    aria-pressed={active}
+    aria-pressed={isActive}
     onClick={() => onValueChange(tab.value)}
-    className={cn(mobileTabClass, active && mobileActiveTabClass, className)}
+    className={cn(mobileTabClass, isActive && mobileActiveTabClass, className)}
     {...props}
   >
     <InboxTabContent tab={tab} />

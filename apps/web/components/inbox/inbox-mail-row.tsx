@@ -62,11 +62,11 @@ const toPreparedAction = (mail: InboxMailType): PreparedActionType | null => {
 
 export const InboxMailRow = ({
   mail,
-  selected,
+  isSelected,
   onSelectedChange,
 }: {
   mail: InboxMailType;
-  selected: boolean;
+  isSelected: boolean;
   onSelectedChange: () => void;
 }) => {
   const [opened, setOpened] = useState(false);
@@ -93,9 +93,9 @@ export const InboxMailRow = ({
       className={cn(
         "group/row flex w-full cursor-pointer items-start gap-3 outline-none transition-colors md:items-center",
         "hover:bg-muted/50 focus-visible:bg-muted/50 focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:ring-inset",
-        selected &&
+        isSelected &&
           "bg-primary/25 hover:bg-primary/25 dark:bg-primary/10 hover:dark:bg-primary/10",
-        opened && !selected && "bg-muted/40",
+        opened && !isSelected && "bg-muted/40",
       )}
     >
       <div
@@ -105,7 +105,7 @@ export const InboxMailRow = ({
       >
         <Checkbox
           aria-label={`Select email from ${mail.sender}`}
-          checked={selected}
+          checked={isSelected}
           onCheckedChange={onSelectedChange}
           className="shrink-0 cursor-pointer"
         />
