@@ -1,5 +1,5 @@
 import { cn } from "@repo/ui/cn";
-import { cva, VariantProps } from "@repo/ui/cva";
+import { cva, type VariantProps } from "@repo/ui/cva";
 import type { ComponentType } from "react";
 
 /**
