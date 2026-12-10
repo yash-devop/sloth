@@ -2,11 +2,11 @@ import { serverEnv } from "@repo/env/server-env";
 import { toNodeHandler } from "better-auth/node";
 import cors from "cors";
 import express from "express";
-import { errorResponse } from "./lib/http";
-import { auth } from "./lib/better-auth";
-import { corsConfig } from "./lib/cors";
-import { errorMiddleware } from "./middlewares/error.middleware";
-import { versionRouter } from "./modules/version.route";
+import { errorResponse } from "@/lib/http";
+import { auth } from "@/lib/better-auth";
+import { corsConfig } from "@/lib/cors";
+import { errorMiddleware } from "@/middlewares/error.middleware";
+import { versionRouter } from "@/modules/version.route";
 
 const app = express();
 

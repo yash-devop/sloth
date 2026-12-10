@@ -1,8 +1,8 @@
 import { Router } from "express";
 import { authMiddleware } from "@/middlewares/auth.middleware";
-import { accountsRouter } from "./accounts/accounts.route";
-import { emailRouter } from "./email/email.route";
-import { triageRouter } from "./triage/triage.route";
+import { accountsRouter } from "@/modules/accounts/accounts.route";
+import { emailRouter } from "@/modules/email/email.route";
+import { triageRouter } from "@/modules/triage/triage.route";
 
 const v1Router = Router() as Router;
 
