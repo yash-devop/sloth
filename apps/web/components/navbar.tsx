@@ -11,7 +11,7 @@ import { usePathname } from "next/navigation";
 import { LastSyncSection, SyncIconButton } from "./inbox";
 import { SlothIcon } from "./icons";
 import { NavbarAccountMenu } from "./navbar-account-menu";
-import { EqualPadding } from "./wrappers/equal-padding";
+import { EqualPadding } from "@/components/wrappers/equal-padding";
 
 export const Navbar = () => {
   const pathname = usePathname();
