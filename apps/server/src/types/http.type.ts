@@ -1,20 +1,20 @@
 import { Response } from "express";
 import { ERROR_CODES } from "@/constants/error-codes";
 
-export type TErrorCodeType = (typeof ERROR_CODES)[number];
+export type ErrorCodeType = (typeof ERROR_CODES)[number];
 
-export type TApiErrorType = {
-  code: TErrorCodeType;
+export type ApiErrorType = {
+  code: ErrorCodeType;
   message: string;
   details: unknown;
 };
 
-export type TApiEnvelopeType<T> = {
+export type ApiEnvelopeType<T> = {
   status: number;
   data: T;
   message: string;
-  error: TApiErrorType | null;
+  error: ApiErrorType | null;
   success: boolean;
 };
 
-export type TApiResponseType<T> = Response<TApiEnvelopeType<T>>;
+export type ApiResponseType<T> = Response<ApiEnvelopeType<T>>;

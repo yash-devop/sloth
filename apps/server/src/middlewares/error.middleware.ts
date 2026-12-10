@@ -2,17 +2,17 @@ import { Prisma } from "@repo/db";
 import { NextFunction, Request, Response } from "express";
 import { ZodError } from "zod";
 import { errorResponse } from "@/lib/http";
-import { TErrorCodeType } from "@/types/http.type";
+import { ErrorCodeType } from "@/types/http.type";
 
 export class AppError extends Error {
   status: number;
-  code: TErrorCodeType;
+  code: ErrorCodeType;
   meta?: unknown;
 
   constructor(
     message: string,
     status = 500,
-    code: TErrorCodeType = "INTERNAL_ERROR",
+    code: ErrorCodeType = "INTERNAL_ERROR",
     meta?: unknown,
   ) {
     super(message);
@@ -24,7 +24,7 @@ export class AppError extends Error {
 
 const mapPrismaCode = (
   code: string,
-): { status: number; code: TErrorCodeType } => {
+): { status: number; code: ErrorCodeType } => {
   switch (code) {
     case "P2002":
       return { status: 409, code: "ALREADY_PRESENT" };
