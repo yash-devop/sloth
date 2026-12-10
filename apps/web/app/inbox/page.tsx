@@ -15,7 +15,7 @@ import {
 } from "@/components/inbox";
 import { InboxMailList } from "@/components/inbox/inbox-mail-list";
 import { EqualPadding } from "@/components/wrappers/equal-padding";
-import PageWrapper from "@/components/wrappers/page-wrapper";
+import { PageWrapper } from "@/components/wrappers/page-wrapper";
 import { Checkbox, Tabs, TabsList } from "@repo/ui";
 import { Carousel, CarouselContent, CarouselItem } from "@repo/ui/carousel";
 import {

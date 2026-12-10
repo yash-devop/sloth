@@ -3,7 +3,7 @@ import { cn } from "@repo/ui/cn";
 import React from "react";
 import { EqualPadding } from "./equal-padding";
 
-export default function PageWrapper({
+export function PageWrapper({
   title,
   actions,
   children,
