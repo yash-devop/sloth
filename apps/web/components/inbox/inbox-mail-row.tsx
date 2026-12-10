@@ -1,6 +1,6 @@
 "use client";
 
-import type { EmailPriorityType } from "@repo/schemas";
+import { EMAIL_PRIORITY_META, type EmailPriorityType } from "@repo/schemas";
 import { Checkbox } from "@repo/ui/checkbox";
 import { cn } from "@repo/ui/cn";
 import {
@@ -24,15 +24,14 @@ import { InboxLabels } from "./inbox-labels";
 const PRIORITY_BADGE_META: Record<
   EmailPriorityType,
   {
-    label: string;
     variant: "low" | "medium" | "high" | "urgent";
     icon: ComponentType<{ className?: string }>;
   }
 > = {
-  LOW: { label: "Low", variant: "low", icon: PriorityLowIcon },
-  MEDIUM: { label: "Medium", variant: "medium", icon: PriorityMediumIcon },
-  HIGH: { label: "High", variant: "high", icon: PriorityHighIcon },
-  URGENT: { label: "Urgent", variant: "urgent", icon: IconUrgent },
+  LOW: { variant: "low", icon: PriorityLowIcon },
+  MEDIUM: { variant: "medium", icon: PriorityMediumIcon },
+  HIGH: { variant: "high", icon: PriorityHighIcon },
+  URGENT: { variant: "urgent", icon: IconUrgent },
 };
 
 type PreparedActionType = {
@@ -73,6 +72,7 @@ export const InboxMailRow = ({
   const [opened, setOpened] = useState(false);
 
   const priority = PRIORITY_BADGE_META[mail.priority];
+  const priorityLabel = EMAIL_PRIORITY_META[mail.priority].label;
   const preparedAction = toPreparedAction(mail);
 
   const openMail = () => setOpened(true);
@@ -164,7 +164,7 @@ export const InboxMailRow = ({
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5 md:w-60 md:flex-none md:flex-nowrap md:justify-end">
           <div className="flex flex-wrap items-center gap-1.5 md:flex-nowrap md:justify-end">
             <InboxLabels
-              name={priority.label}
+              name={priorityLabel}
               variant={priority.variant}
               icon={priority.icon}
             />
