@@ -6,7 +6,8 @@
     "outDir": "dist",
     "strictNullChecks": true,
     "paths": {
-      "@repo/ui/*": ["./src/*"]
+      "@repo/ui/*": ["./src/*"],
+      "@repo/ui/cn": ["./src/utilities/cn.ts"]
     }
   },
   "include": ["src"],
