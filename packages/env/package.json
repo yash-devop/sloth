@@ -4,7 +4,6 @@
   "private": true,
   "type": "module",
   "exports": {
-    ".": "./src/index.ts",
     "./resolve-env-file": "./src/resolve-env-file.ts",
     "./server-env": "./src/server-env.ts",
     "./worker-env": "./src/worker-env.ts"
