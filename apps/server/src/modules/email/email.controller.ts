@@ -1,11 +1,11 @@
-import {
+import type {
   EmailAnalyzeType,
   EmailIdType,
   EmailInboxSummaryQueryType,
   EmailListQueryType,
   EmailSyncType,
 } from "@repo/schemas";
-import { Request, Response } from "express";
+import type { Request, Response } from "express";
 import { okResponse } from "@/lib/http";
 import { emailAnalysisService } from "./email-analysis.service";
 import { emailService } from "./email.service";

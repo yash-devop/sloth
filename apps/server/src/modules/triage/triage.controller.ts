@@ -1,4 +1,4 @@
-import { Request, Response } from "express";
+import type { Request, Response } from "express";
 import { okResponse } from "@/lib/http";
 import { triageService } from "./triage.service";
 

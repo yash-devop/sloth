@@ -1,5 +1,5 @@
-import { AccountIdType } from "@repo/schemas";
-import { Request, Response } from "express";
+import type { AccountIdType } from "@repo/schemas";
+import type { Request, Response } from "express";
 import { okResponse } from "@/lib/http";
 import { accountsService } from "./accounts.service";
 

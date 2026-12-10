@@ -1,11 +1,11 @@
 import { prisma } from "@repo/db";
-import {
+import type {
   EmailInboxSummaryQueryType,
   EmailListQueryType,
   EmailSyncType,
 } from "@repo/schemas";
 import { AppError } from "@/middlewares/error.middleware";
-import {
+import type {
   EmailDetailType,
   EmailSummaryType,
   InboxSummaryType,

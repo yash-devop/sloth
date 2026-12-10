@@ -1,5 +1,5 @@
-import { Response } from "express";
-import {
+import type { Response } from "express";
+import type {
   ApiEnvelopeType,
   ApiResponseType,
   ErrorCodeType,

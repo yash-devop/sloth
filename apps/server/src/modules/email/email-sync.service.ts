@@ -1,5 +1,5 @@
 import { prisma } from "@repo/db";
-import { EmailSyncType } from "@repo/schemas";
+import type { EmailSyncType } from "@repo/schemas";
 import { isInvalidGrant } from "@/lib/google-gmail/errors";
 import {
   fetchGmailMessage,

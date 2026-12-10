@@ -1,5 +1,5 @@
 import { serverEnv } from "@repo/env/server-env";
-import { CorsOptions } from "cors";
+import type { CorsOptions } from "cors";
 
 export const allowedOrigins = [
   serverEnv.NEXT_PUBLIC_FRONTEND_URL.replace(/\/$/, ""),

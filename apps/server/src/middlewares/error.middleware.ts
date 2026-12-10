@@ -1,8 +1,8 @@
 import { Prisma } from "@repo/db";
-import { NextFunction, Request, Response } from "express";
+import type { NextFunction, Request, Response } from "express";
 import { ZodError } from "zod";
 import { errorResponse } from "@/lib/http";
-import { ErrorCodeType } from "@/types/http.type";
+import type { ErrorCodeType } from "@/types/http.type";
 
 export class AppError extends Error {
   status: number;

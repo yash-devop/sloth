@@ -1,4 +1,4 @@
-import { Response } from "express";
+import type { Response } from "express";
 import { ERROR_CODES } from "@/constants/error-codes";
 
 export type ErrorCodeType = (typeof ERROR_CODES)[number];

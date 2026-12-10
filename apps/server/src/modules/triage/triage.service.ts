@@ -1,6 +1,6 @@
 import { AiError, classifyEmail } from "@repo/ai";
 import { serverEnv } from "@repo/env/server-env";
-import {
+import type {
   EmailClassificationResponseType,
   EmailInputType,
 } from "@repo/schemas";
