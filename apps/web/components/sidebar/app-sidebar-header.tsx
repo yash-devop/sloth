@@ -1,5 +1,5 @@
 import { SidebarHeader } from "@repo/ui";
-import { SlothIcon } from "../icons";
+import { SlothIcon } from "@/components/icons";
 import { AppSidebarAccount } from "./app-sidebar-account";
 import { AppSidebarTrigger } from "./app-sidebar-trigger";
 export const AppSidebarHeader = () => {

@@ -11,7 +11,7 @@ export const ThemeToggle = () => {
     <Button
       variant="outline"
       aria-label="Toggle theme"
-      className="rounded-sm h-7 px-2 pl-1.5 w-fit text-secondary-foreground cursor-pointer has-[svg]:gap-1 text-[13px]"
+      className="h-7 px-2 pl-1.5 w-fit text-secondary-foreground cursor-pointer has-[svg]:gap-1 text-[13px]"
       onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
     >
       <IconSunFilled className="mt-px dark:hidden" />

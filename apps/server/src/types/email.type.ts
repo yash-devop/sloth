@@ -1,8 +1,9 @@
 import type { Prisma } from "@repo/db";
 
-export type TEmailMessage = {
+export type EmailMessageType = {
   id: string;
   threadId: string;
+  messageIdHeader: string | null;
   from: string;
   to: string[];
   subject: string;
@@ -13,48 +14,45 @@ export type TEmailMessage = {
   labels: string[];
 };
 
-export type TEmailListAnalysis = {
-  category: string;
-  priority: string;
-  requiresReply: boolean;
-  summary: string;
-  deadlines: string[];
+export type EmailListAnalysisType = Pick<
+  Prisma.EmailAnalysis,
+  "category" | "priority" | "requiresReply" | "summary" | "deadlines"
+>;
+
+export type EmailSummaryType = Pick<
+  Prisma.Email,
+  | "id"
+  | "threadId"
+  | "sender"
+  | "subject"
+  | "snippet"
+  | "labels"
+  | "status"
+  | "receivedAt"
+> & {
+  emailAnalysis: EmailListAnalysisType | null;
 };
 
-export type TEmailSummary = {
-  id: string;
-  threadId: string | null;
-  sender: string;
-  subject: string;
-  snippet: string | null;
-  labels: string[];
-  status: Prisma.Email["status"];
-  receivedAt: Date;
-  emailAnalysis: TEmailListAnalysis | null;
+export type EmailDetailType = Pick<
+  Prisma.Email,
+  | "id"
+  | "threadId"
+  | "sender"
+  | "recipients"
+  | "subject"
+  | "body"
+  | "html"
+  | "snippet"
+  | "labels"
+  | "status"
+  | "receivedAt"
+> & {
+  emailAnalysis: Prisma.EmailAnalysis | null;
 };
 
-export type TEmailAnalysis = {
-  category: string;
-  priority: string;
-  requiresReply: boolean;
-  intent: string;
-  summary: string;
-  actionItems: string[];
-  deadlines: string[];
-  suggestedTone: string;
-  replyDraft: string | null;
-};
-
-export type TInboxSummary = {
+export type InboxSummaryType = {
   new: number;
   important: number;
   needsReply: number;
   withDeadlines: number;
-};
-
-export type TEmailDetail = Omit<TEmailSummary, "emailAnalysis"> & {
-  recipients: string[];
-  body: string;
-  html: string | null;
-  emailAnalysis: TEmailAnalysis | null;
 };

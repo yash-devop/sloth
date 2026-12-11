@@ -1,6 +1,6 @@
 import { Router } from "express";
 import { accountsController } from "./accounts.controller";
-import { validateParamsMiddleware } from "../../middlewares/validate.middleware";
+import { validateParamsMiddleware } from "@/middlewares/validate.middleware";
 import { accountIdSchema } from "@repo/schemas";
 
 export const accountsRouter = Router() as Router;

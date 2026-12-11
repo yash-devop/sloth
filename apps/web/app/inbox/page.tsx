@@ -1,17 +1,22 @@
 "use client";
-import { inboxFilterTabs } from "@/common/inbox-tabs";
-import { inboxMails } from "@/common/inbox-mails";
 import {
+  countInboxFilters,
+  isReplyNeeded,
+  parseInboxFilter,
+  toInboxSections,
+} from "@/features/inbox/inbox-filter";
+import { INBOX_FILTER_TABS_DATA } from "@/features/inbox/inbox-filter-tabs";
+import { INBOX_MAILS_DATA } from "@/features/inbox/inbox.mocks";
+import {
+  InboxBriefingStrip,
   InboxMobileTab,
   InboxTabTrigger,
-  LastSyncSection,
   TotalEmails,
 } from "@/components/inbox";
 import { InboxMailList } from "@/components/inbox/inbox-mail-list";
 import { EqualPadding } from "@/components/wrappers/equal-padding";
-import PageWrapper from "@/components/wrappers/page-wrapper";
-import { Checkbox, Input, Tabs, TabsList } from "@repo/ui";
-import { Button } from "@repo/ui/button";
+import { PageWrapper } from "@/components/wrappers/page-wrapper";
+import { Checkbox, Tabs, TabsList } from "@repo/ui";
 import { Carousel, CarouselContent, CarouselItem } from "@repo/ui/carousel";
 import {
   InputGroup,
@@ -19,18 +24,31 @@ import {
   InputGroupInput,
 } from "@repo/ui/input-group";
 import { useInboxSelection } from "@/components/inbox/use-inbox-selection";
-import { IconFilterFilled, IconReload, IconSearch } from "@tabler/icons-react";
+import { IconSearch } from "@tabler/icons-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { Suspense } from "react";
 
-export default function InboxPage() {
+function InboxPageContent() {
   const searchParams = useSearchParams();
   const pathname = usePathname();
   const { replace } = useRouter();
 
-  const { selectedIds, allSelected, someSelected, toggleAll, toggle } =
-    useInboxSelection(inboxMails);
+  const { selectedIds, isAllSelected, hasPartialSelection, toggleAll, toggle } =
+    useInboxSelection(INBOX_MAILS_DATA);
 
-  const activeFilter = searchParams.get("filter") ?? "all";
+  const activeFilter = parseInboxFilter(searchParams.get("filter"));
+
+  const filterCounts = countInboxFilters(INBOX_MAILS_DATA);
+  const filterTabs = INBOX_FILTER_TABS_DATA.map((tab) => ({
+    ...tab,
+    count: filterCounts[tab.value],
+  }));
+  const sections = toInboxSections(INBOX_MAILS_DATA, activeFilter);
+
+  const needsReplyCount = INBOX_MAILS_DATA.filter(isReplyNeeded).length;
+  const readyToLabelCount = INBOX_MAILS_DATA.filter(
+    (mail) => !mail.action && mail.priority === "LOW",
+  ).length;
 
   const handleFilters = (filter: string) => {
     const params = new URLSearchParams(searchParams);
@@ -41,8 +59,7 @@ export default function InboxPage() {
 
   return (
     <PageWrapper
-      sticky
-      title="Inbox"
+      isSticky
       actions={
         <header className="flex w-full h-full">
           <nav className="flex flex-col lg:flex-row lg:justify-between lg:items-center items-start w-full h-full gap-2 lg:gap-x-2">
@@ -58,32 +75,20 @@ export default function InboxPage() {
                     className="w-full"
                   />
                 </InputGroup>
-                <Button
-                  variant={"outline"}
-                  className="cursor-pointer shrink-0 text-secondary-foreground"
-                >
-                  <IconFilterFilled />
-                  <span className="hidden md:block">Filter</span>
-                </Button>
-                <Button variant={"default"} className="cursor-pointer shrink-0">
-                  <IconReload />
-                  Sync mails
-                </Button>
               </div>
             </div>
-            <LastSyncSection className="w-full lg:w-auto justify-between lg:justify-center px-1 pt-1" />
           </nav>
         </header>
       }
-      className=""
+      // className="mx-auto w-full max-w-5xl px-4"
       toolbar={
         <div className="w-full border-b">
           <EqualPadding className="w-full flex items-center gap-4">
             <Checkbox
               aria-label="Select all emails"
-              checked={allSelected}
-              indeterminate={someSelected}
-              disabled={inboxMails.length === 0}
+              checked={isAllSelected}
+              indeterminate={hasPartialSelection}
+              disabled={INBOX_MAILS_DATA.length === 0}
               onCheckedChange={toggleAll}
               className={"size-4 p-2 shrink-0 rounded-sm mt-1"}
             />
@@ -92,14 +97,14 @@ export default function InboxPage() {
               className="md:hidden min-w-0 flex-1 -mb-2.5"
             >
               <CarouselContent className="-ml-2">
-                {inboxFilterTabs.map((tab) => (
+                {filterTabs.map((tab) => (
                   <CarouselItem
                     key={tab.value}
                     className="basis-auto pl-2 pb-2.5"
                   >
                     <InboxMobileTab
                       tab={tab}
-                      active={activeFilter === tab.value}
+                      isActive={activeFilter === tab.value}
                       onValueChange={handleFilters}
                     />
                   </CarouselItem>
@@ -114,11 +119,11 @@ export default function InboxPage() {
               }
             >
               <TabsList variant="line" className={"gap-4"}>
-                {inboxFilterTabs.map((tab) => (
+                {filterTabs.map((tab) => (
                   <InboxTabTrigger
                     key={tab.value}
                     tab={tab}
-                    active={activeFilter === tab.value}
+                    isActive={activeFilter === tab.value}
                   />
                 ))}
               </TabsList>
@@ -128,10 +133,27 @@ export default function InboxPage() {
         </div>
       }
     >
-      <InboxMailList selectedIds={selectedIds} onToggleMail={toggle} />
+      <h1 className="sr-only">Triage</h1>
+      <InboxBriefingStrip
+        needsReply={needsReplyCount}
+        readyToLabel={readyToLabelCount}
+      />
+      <InboxMailList
+        sections={sections}
+        selectedIds={selectedIds}
+        onToggleMail={toggle}
+      />
 
       {/* Add Empty states */}
       {/* add email loading states - fetching */}
     </PageWrapper>
+  );
+}
+
+export default function InboxPage() {
+  return (
+    <Suspense fallback={null}>
+      <InboxPageContent />
+    </Suspense>
   );
 }

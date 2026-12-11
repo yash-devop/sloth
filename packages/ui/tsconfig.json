@@ -2,13 +2,14 @@
   "extends": "@repo/typescript-config/nextjs.json",
 
   "compilerOptions": {
-    "rootDir": "./src",
     "outDir": "dist",
     "strictNullChecks": true,
+    "types": ["node"],
     "paths": {
-      "@repo/ui/*": ["./src/*"]
+      "@repo/ui/*": ["./src/*"],
+      "@repo/ui/cn": ["./src/utilities/cn.ts"]
     }
   },
-  "include": ["src"],
+  "include": ["src", "turbo"],
   "exclude": ["node_modules", "dist"]
 }

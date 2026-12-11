@@ -1,11 +1,11 @@
 import Image, { type ImageProps } from "next/image";
 
-type Props = Omit<ImageProps, "src"> & {
+type PropsType = Omit<ImageProps, "src"> & {
   srcLight: string;
   srcDark: string;
 };
 
-const ThemeImage = (props: Props) => {
+const ThemeImage = (props: PropsType) => {
   const { srcLight, srcDark, ...rest } = props;
 
   return (

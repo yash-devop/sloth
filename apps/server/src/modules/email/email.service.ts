@@ -1,15 +1,15 @@
 import { prisma } from "@repo/db";
-import {
+import type {
   EmailInboxSummaryQueryType,
   EmailListQueryType,
   EmailSyncType,
 } from "@repo/schemas";
-import { AppError } from "../../middlewares/error.middleware";
-import {
-  TEmailDetail,
-  TEmailSummary,
-  TInboxSummary,
-} from "../../types/email.type";
+import { AppError } from "@/middlewares/error.middleware";
+import type {
+  EmailDetailType,
+  EmailSummaryType,
+  InboxSummaryType,
+} from "@/types/email.type";
 import { emailSyncService } from "./email-sync.service";
 
 export const emailService = {
@@ -24,7 +24,7 @@ export const emailService = {
       requiresReply,
       status,
     }: EmailListQueryType,
-  ): Promise<TEmailSummary[]> => {
+  ): Promise<EmailSummaryType[]> => {
     const analysisWhere = {
       ...(category ? { category } : {}),
       ...(priority ? { priority } : {}),
@@ -77,7 +77,7 @@ export const emailService = {
     return emails;
   },
 
-  getEmail: async (userId: string, id: string): Promise<TEmailDetail> => {
+  getEmail: async (userId: string, id: string): Promise<EmailDetailType> => {
     const email = await prisma.email.findFirst({
       where: { id, userId },
       select: {
@@ -110,7 +110,7 @@ export const emailService = {
   summary: async (
     userId: string,
     { gmailAccountId }: EmailInboxSummaryQueryType,
-  ): Promise<TInboxSummary> => {
+  ): Promise<InboxSummaryType> => {
     const last24Hours = new Date(Date.now() - 24 * 60 * 60 * 1000);
 
     const [newCount, importantCount, needsReplyCount, withDeadlinesCount] =

@@ -1,12 +1,16 @@
-import { Response } from "express";
-import { TApiEnvelope, TApiResponse, TErrorCode } from "../../types/http.type";
+import type { Response } from "express";
+import type {
+  ApiEnvelopeType,
+  ApiResponseType,
+  ErrorCodeType,
+} from "@/types/http.type";
 
 const send = <T>(
-  res: TApiResponse<T>,
+  res: ApiResponseType<T>,
   status: number,
   data: T,
   message: string,
-): TApiResponse<T> =>
+): ApiResponseType<T> =>
   res.status(status).json({
     status,
     data,
@@ -16,24 +20,24 @@ const send = <T>(
   });
 
 export const okResponse = <T>(
-  res: TApiResponse<T>,
+  res: ApiResponseType<T>,
   data: T,
   message: string = "Ok",
-): TApiResponse<T> => send(res, 200, data, message);
+): ApiResponseType<T> => send(res, 200, data, message);
 
 export const createdResponse = <T>(
-  res: Response<TApiEnvelope<T>>,
+  res: Response<ApiEnvelopeType<T>>,
   data: T,
   message: string = "Created",
-): TApiResponse<T> => send(res, 201, data, message);
+): ApiResponseType<T> => send(res, 201, data, message);
 
 export const errorResponse = (
-  res: Response<TApiEnvelope<null>>,
+  res: Response<ApiEnvelopeType<null>>,
   status: number,
-  code: TErrorCode,
+  code: ErrorCodeType,
   message: string,
   details?: unknown,
-): TApiResponse<null> =>
+): ApiResponseType<null> =>
   res.status(status).json({
     status,
     data: null,

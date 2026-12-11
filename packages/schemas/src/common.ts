@@ -9,12 +9,12 @@ export const emailCategorySchema = z.enum([
   "OTHER",
 ]);
 
-export type EmailCategory = z.infer<typeof emailCategorySchema>;
+export type EmailCategoryType = z.infer<typeof emailCategorySchema>;
 
 export const EMAIL_CATEGORIES = emailCategorySchema.options;
 
 export const EMAIL_CATEGORY_META: Record<
-  EmailCategory,
+  EmailCategoryType,
   { label: string; description: string }
 > = {
   WORK: {
@@ -43,19 +43,14 @@ export const EMAIL_CATEGORY_META: Record<
   },
 };
 
-export const emailPrioritySchema = z.enum([
-  "LOW",
-  "MEDIUM",
-  "HIGH",
-  "URGENT",
-]);
+export const emailPrioritySchema = z.enum(["LOW", "MEDIUM", "HIGH", "URGENT"]);
 
-export type EmailPriority = z.infer<typeof emailPrioritySchema>;
+export type EmailPriorityType = z.infer<typeof emailPrioritySchema>;
 
 export const EMAIL_PRIORITIES = emailPrioritySchema.options;
 
 export const EMAIL_PRIORITY_META: Record<
-  EmailPriority,
+  EmailPriorityType,
   { label: string; description: string }
 > = {
   LOW: {
@@ -84,7 +79,7 @@ export const emailToneSchema = z.enum([
   "NONE",
 ]);
 
-export type EmailTone = z.infer<typeof emailToneSchema>;
+export type EmailToneType = z.infer<typeof emailToneSchema>;
 
 export const emailStatusSchema = z.enum([
   "PENDING",
@@ -93,7 +88,7 @@ export const emailStatusSchema = z.enum([
   "FAILED",
 ]);
 
-export type EmailStatus = z.infer<typeof emailStatusSchema>;
+export type EmailStatusType = z.infer<typeof emailStatusSchema>;
 
 /**
  * Query strings arrive as text, so `"false"` must map to `false`.

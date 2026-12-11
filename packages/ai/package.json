@@ -5,7 +5,9 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
-    "./*": "./src/*.ts"
+    "./core": "./src/core/index.ts",
+    "./providers": "./src/providers/index.ts",
+    "./triage": "./src/tasks/triage/index.ts"
   },
   "scripts": {
     "lint": "eslint . --max-warnings 0",

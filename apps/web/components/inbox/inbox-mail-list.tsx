@@ -1,73 +1,56 @@
-import { inboxMails, type InboxMailGroup } from "@/common/inbox-mails";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@repo/ui/accordion";
-import { IconCaretDownFilled } from "@tabler/icons-react";
-import { EqualPadding } from "../wrappers/equal-padding";
+import type { InboxMailSectionType } from "@/features/inbox/inbox.type";
+import { EqualPadding } from "@/components/wrappers/equal-padding";
 import { InboxMailRow } from "./inbox-mail-row";
 
-const inboxMailGroups: { value: InboxMailGroup; label: string }[] = [
-  { value: "today", label: "Today" },
-  { value: "yesterday", label: "Yesterday" },
-  { value: "last-7-days", label: "Last 7 Days" },
-  { value: "older", label: "Older" },
-];
-
 export const InboxMailList = ({
+  sections,
   selectedIds,
   onToggleMail,
 }: {
+  sections: InboxMailSectionType[];
   selectedIds: string[];
   onToggleMail: (id: string) => void;
 }) => {
+  const hasRows = sections.some((section) => section.mails.length > 0);
+
+  if (!hasRows) {
+    return (
+      <EqualPadding className="text-xs text-muted-foreground">
+        Nothing waiting in this view.
+      </EqualPadding>
+    );
+  }
+
   return (
-    <div className="w-full flex flex-col h-full">
-      <Accordion
-        multiple
-        defaultValue={inboxMailGroups.map((group) => group.value)}
-        className={"flex items-center justify-center w-full h-full"}
-      >
-        {inboxMailGroups.map((group) => {
-          const mails = inboxMails.filter((mail) => mail.group === group.value);
+    <div className="flex w-full flex-col">
+      {sections.map((section) => {
+        if (section.mails.length === 0) return null;
 
-          if (mails.length === 0) return null;
-
-          return (
-            <AccordionItem
-              key={group.value}
-              value={group.value}
-              className={"w-full group divide-y border-b"}
-            >
-              <AccordionTrigger className="**:data-[slot=accordion-trigger-icon]:hidden rounded-none h-12 flex items-center hover:no-underline cursor-pointer bg-sidebar-accent">
-                <EqualPadding className="flex items-center w-full h-full">
-                  <span className="flex items-center gap-2 text-secondary-foreground font-normal text-xs">
-                    <IconCaretDownFilled
-                      size={16}
-                      className="transition-transform group-data-open:rotate-180 -translate-x-px"
-                    />
-                    {group.label}
-                  </span>
-                </EqualPadding>
-              </AccordionTrigger>
-              <AccordionContent className={"w-full pb-0"}>
-                <div className="divide-y">
-                  {mails.map((mail) => (
-                    <InboxMailRow
-                      key={mail.id}
-                      mail={mail}
-                      selected={selectedIds.includes(mail.id)}
-                      onSelectedChange={() => onToggleMail(mail.id)}
-                    />
-                  ))}
-                </div>
-              </AccordionContent>
-            </AccordionItem>
-          );
-        })}
-      </Accordion>
+        return (
+          <section key={section.id} className="w-full border-b">
+            {section.label ? (
+              <EqualPadding className="flex items-center justify-between gap-2 bg-sidebar-accent">
+                <h2 className="text-xs font-medium text-secondary-foreground">
+                  {section.label}
+                </h2>
+                <span className="text-[11px] tabular-nums text-muted-foreground">
+                  {section.mails.length}
+                </span>
+              </EqualPadding>
+            ) : null}
+            <div className="divide-y">
+              {section.mails.map((mail) => (
+                <InboxMailRow
+                  key={mail.id}
+                  mail={mail}
+                  isSelected={selectedIds.includes(mail.id)}
+                  onSelectedChange={() => onToggleMail(mail.id)}
+                />
+              ))}
+            </div>
+          </section>
+        );
+      })}
     </div>
   );
 };

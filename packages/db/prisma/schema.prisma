@@ -18,7 +18,7 @@ model User {
   accounts      Account[]
   sessions      Session[]
   userEmails    Email[]
-  gmailAccounts GmailAccount[]
+  gmailAccounts GmailAccount?
 
   @@map("user")
 }
@@ -56,7 +56,6 @@ model Account {
 
   @@map("account")
 }
-
 model Verification {
   id         String   @id
   identifier String

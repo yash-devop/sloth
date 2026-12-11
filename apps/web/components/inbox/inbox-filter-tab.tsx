@@ -1,5 +1,5 @@
 "use client";
-import { InboxFilterTab } from "@/common/inbox-tabs";
+import type { InboxFilterTabWithCountType } from "@/features/inbox/inbox-filter.type";
 import { cn } from "@repo/ui/cn";
 import { TabsTrigger } from "@repo/ui/tabs";
 import React from "react";
@@ -9,13 +9,13 @@ const triggerClass = cn(
 );
 
 const activeTriggerClass = cn(
-  "h-7 py-1 pl-2 pr-1 rounded-md",
+  "h-7 py-1 pl-2 pr-1 rounded-full",
   "group-data-[variant=line]/tabs-list:data-active:border-border group-data-[variant=line]/tabs-list:data-active:bg-input/30",
   "dark:group-data-[variant=line]/tabs-list:data-active:border-border dark:group-data-[variant=line]/tabs-list:data-active:bg-input/30",
 );
 
 const mobileTabClass = cn(
-  "relative inline-flex items-center justify-center gap-1.5 rounded-md border border-transparent text-xs font-medium whitespace-nowrap text-foreground/60 transition-colors hover:text-foreground dark:text-muted-foreground dark:hover:text-foreground cursor-pointer py-1 pl-2 pr-1 h-[29px]",
+  "relative inline-flex items-center justify-center gap-1.5 rounded-full border border-transparent text-xs font-medium whitespace-nowrap text-foreground/60 transition-colors hover:text-foreground dark:text-muted-foreground dark:hover:text-foreground cursor-pointer py-1 pl-2 pr-1 h-[29px]",
   "after:absolute after:inset-x-0 after:bottom-[-10px] after:h-0.5 after:bg-foreground after:opacity-0 after:transition-opacity",
 );
 
@@ -23,14 +23,14 @@ const mobileActiveTabClass = cn(
   "border-border bg-input/30 text-foreground dark:border-border dark:bg-input/30 dark:text-foreground after:opacity-100",
 );
 
-const InboxTabContent = ({ tab }: { tab: InboxFilterTab }) => (
+const InboxTabContent = ({ tab }: { tab: InboxFilterTabWithCountType }) => (
   <>
     <div
       className="size-1 rounded-full bg-primary shrink-0"
       style={{ backgroundColor: tab.color }}
     />
     <span className="font-medium">{tab.name}</span>
-    <div className="bg-secondary h-full rounded-sm border px-1 py-1 text-[11px] flex items-center justify-center shrink-0">
+    <div className="bg-secondary h-full rounded-full border px-1 py-1 text-[11px] flex items-center justify-center shrink-0">
       {tab.count}
     </div>
   </>
@@ -38,16 +38,16 @@ const InboxTabContent = ({ tab }: { tab: InboxFilterTab }) => (
 
 export const InboxTabTrigger = ({
   tab,
-  active,
+  isActive,
   className,
   ...props
 }: Omit<React.ComponentProps<typeof TabsTrigger>, "value" | "children"> & {
-  tab: InboxFilterTab;
-  active: boolean;
+  tab: InboxFilterTabWithCountType;
+  isActive: boolean;
 }) => (
   <TabsTrigger
     value={tab.value}
-    className={cn(triggerClass, active && activeTriggerClass, className)}
+    className={cn(triggerClass, isActive && activeTriggerClass, className)}
     {...props}
   >
     <InboxTabContent tab={tab} />
@@ -56,20 +56,20 @@ export const InboxTabTrigger = ({
 
 export const InboxMobileTab = ({
   tab,
-  active,
+  isActive,
   onValueChange,
   className,
   ...props
 }: Omit<React.ComponentProps<"button">, "children" | "onClick" | "type"> & {
-  tab: InboxFilterTab;
-  active: boolean;
+  tab: InboxFilterTabWithCountType;
+  isActive: boolean;
   onValueChange: (value: string) => void;
 }) => (
   <button
     type="button"
-    aria-pressed={active}
+    aria-pressed={isActive}
     onClick={() => onValueChange(tab.value)}
-    className={cn(mobileTabClass, active && mobileActiveTabClass, className)}
+    className={cn(mobileTabClass, isActive && mobileActiveTabClass, className)}
     {...props}
   >
     <InboxTabContent tab={tab} />

@@ -63,15 +63,28 @@ export const emailAnalyzeSchema = z.object({
 
 export type EmailAnalyzeType = z.infer<typeof emailAnalyzeSchema>;
 
+const toUpperEnum = (value: unknown): string | undefined =>
+  typeof value === "string" ? value.trim().toUpperCase() : undefined;
+
+const toStringArray = (value: unknown): unknown =>
+  Array.isArray(value) ? value : [];
+
+/**
+ * Models occasionally return title-case enums or omit arrays. Normalizing at
+ * the schema boundary keeps the rest of the pipeline strict.
+ */
 export const emailClassificationResponseSchema = z.object({
-  category: emailCategorySchema,
-  priority: emailPrioritySchema,
+  category: z.preprocess(toUpperEnum, emailCategorySchema),
+  priority: z.preprocess(toUpperEnum, emailPrioritySchema),
   requiresReply: z.boolean(),
   intent: z.string(),
   summary: z.string(),
-  actionItems: z.string().array(),
-  deadlines: z.string().array(),
-  suggestedTone: emailToneSchema,
+  actionItems: z.preprocess(toStringArray, z.string().array()),
+  deadlines: z.preprocess(toStringArray, z.string().array()),
+  suggestedTone: z.preprocess(
+    (value) => toUpperEnum(value) ?? "NONE",
+    emailToneSchema,
+  ),
   replyDraft: z.string().nullable(),
 });
 

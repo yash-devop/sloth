@@ -1,8 +1,10 @@
 import { serverEnv } from "@repo/env/server-env";
+import {
+  EMAIL_ANALYSIS_JOB_NAME,
+  EMAIL_ANALYSIS_QUEUE,
+  type EmailAnalysisJobType,
+} from "@repo/queue";
 import { Queue } from "bullmq";
-import type { EmailAnalysisJobType } from "./analysis.queue.type";
-
-export const EMAIL_ANALYSIS_QUEUE = "email-analysis";
 
 const EMAIL_ANALYSIS_JOB_OPTIONS = {
   attempts: 3,
@@ -36,7 +38,7 @@ export const enqueueEmailAnalysis = async (
   if (jobs.length === 0) return 0;
 
   await emailAnalysisQueue.addBulk(
-    jobs.map((data) => ({ name: "analyze", data })),
+    jobs.map((data) => ({ name: EMAIL_ANALYSIS_JOB_NAME, data })),
   );
 
   return jobs.length;

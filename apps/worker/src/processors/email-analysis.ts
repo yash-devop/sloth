@@ -1,10 +1,16 @@
-import { classifyEmail } from "@repo/ai";
+import { createAiProvider } from "@repo/ai/providers";
+import { classifyEmail } from "@repo/ai/triage";
 import { prisma } from "@repo/db";
 import { workerEnv } from "@repo/env/worker-env";
-import { type EmailAnalysisJobType } from "../lib/queue.type";
+import { type EmailAnalysisJobType } from "@repo/queue";
 import { type Job } from "bullmq";
 
 const BODY_LIMIT = 20_000;
+
+const aiProvider = createAiProvider({
+  apiKey: workerEnv.GEMINI_API_KEY,
+  model: workerEnv.GEMINI_MODEL,
+});
 
 const extractAddress = (value: string): string => {
   const match = /<([^>]+)>/.exec(value);
@@ -50,10 +56,7 @@ export const processEmailAnalysis = async (
       body: email.body.slice(0, BODY_LIMIT),
       receivedAt: email.receivedAt,
     },
-    {
-      apiKey: workerEnv.GEMINI_API_KEY,
-      model: workerEnv.GEMINI_MODEL,
-    },
+    aiProvider,
   );
 
   await prisma.$transaction([

@@ -1,5 +1,5 @@
 import { prisma } from "@repo/db";
-import { enqueueEmailAnalysis } from "../../lib/queue/analysis.queue";
+import { enqueueEmailAnalysis } from "@/lib/queue/analysis.queue";
 
 const BATCH_SIZE = 100;
 

@@ -1,4 +1,4 @@
-export type GmailSyncAccount = {
+export type OAuthAccountType = {
   providerId: string;
   userId: string;
   accountId: string;

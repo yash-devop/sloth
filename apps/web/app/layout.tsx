@@ -1,6 +1,8 @@
-import type { Metadata } from "next";
-import { Inter, Geist_Mono } from "next/font/google";
+import { MobileTabBar } from "@/components/mobile-tab-bar";
+import { Navbar } from "@/components/navbar";
 import { ThemeProvider } from "@/components/theme-provider";
+import type { Metadata } from "next";
+import { Geist_Mono, Inter } from "next/font/google";
 import "./globals.css";
 
 const interSans = Inter({
@@ -26,14 +28,22 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${interSans.variable} ${interMono.variable}`}>
+      <body
+        className={`${interSans.variable} ${interMono.variable} h-dvh overflow-hidden bg-muted p-1`}
+      >
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
           enableSystem
           disableTransitionOnChange
         >
-          {children}
+          <main className="flex h-full min-h-0 flex-col overflow-hidden">
+            <Navbar />
+            <div className="min-h-0 flex-1 overflow-hidden rounded-xl border border-input bg-background">
+              {children}
+            </div>
+            <MobileTabBar />
+          </main>
         </ThemeProvider>
       </body>
     </html>
