@@ -1,5 +1,5 @@
-import { PageWrapper } from "@/components/wrappers/page-wrapper";
+import { TasksView } from "@/components/tasks";
 
 export default function TasksPage() {
-  return <PageWrapper title="Tasks" />;
+  return <TasksView />;
 }
