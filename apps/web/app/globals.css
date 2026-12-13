@@ -17,3 +17,13 @@
     scroll-padding-top: 6rem;
   }
 }
+
+/*
+ * Sonner only sizes its toast wrapper (`width: var(--width)`) when its own
+ * styled shell is on. `@/components/toast` renders unstyled toasts, so the
+ * wrapper would stay shrink-to-fit and collapse onto itself.
+ */
+[data-sonner-toaster] [data-sonner-toast] {
+  left: 0;
+  right: 0;
+}
