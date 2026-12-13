@@ -7,9 +7,15 @@ export const useInboxSelection = (mails: SelectableMailType[]) => {
 
   const mailIds = useMemo(() => mails.map((mail) => mail.id), [mails]);
 
+  /** Resolved mail leaves the list, so selection must ignore ids it no longer owns. */
+  const selectedMailIds = useMemo(
+    () => selectedIds.filter((id) => mailIds.includes(id)),
+    [selectedIds, mailIds],
+  );
+
   const isAllSelected =
-    mailIds.length > 0 && selectedIds.length === mailIds.length;
-  const hasPartialSelection = selectedIds.length > 0 && !isAllSelected;
+    mailIds.length > 0 && selectedMailIds.length === mailIds.length;
+  const hasPartialSelection = selectedMailIds.length > 0 && !isAllSelected;
 
   const toggleAll = useCallback(() => {
     setSelectedIds(isAllSelected ? [] : mailIds);
@@ -23,5 +29,11 @@ export const useInboxSelection = (mails: SelectableMailType[]) => {
     );
   }, []);
 
-  return { selectedIds, isAllSelected, hasPartialSelection, toggleAll, toggle };
+  return {
+    selectedIds: selectedMailIds,
+    isAllSelected,
+    hasPartialSelection,
+    toggleAll,
+    toggle,
+  };
 };
