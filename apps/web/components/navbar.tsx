@@ -2,7 +2,7 @@
 
 import { isActivePath } from "@/features/navigation/is-active-path";
 import { NAVBAR_ACCOUNTS_DATA } from "@/features/navigation/navbar.mocks";
-import { NAVBAR_ITEMS_DATA } from "@/features/navigation/navbar-items";
+import { useNavbarItems } from "@/hooks/use-navbar-items";
 import { Button } from "@repo/ui";
 import { Avatar, AvatarFallback, AvatarImage } from "@repo/ui/avatar";
 import { cn } from "@repo/ui/cn";
@@ -10,11 +10,13 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { LastSyncSection, SyncIconButton } from "./inbox";
 import { SlothIcon } from "./icons";
+import { NavBadge } from "./nav-badge";
 import { NavbarAccountMenu } from "./navbar-account-menu";
 import { EqualPadding } from "@/components/wrappers/equal-padding";
 
 export const Navbar = () => {
   const pathname = usePathname();
+  const navbarItems = useNavbarItems();
 
   return (
     <>
@@ -49,7 +51,7 @@ export const Navbar = () => {
             </Link>
 
             <nav className="flex items-center gap-1">
-              {NAVBAR_ITEMS_DATA.map((item) => {
+              {navbarItems.map((item) => {
                 const isActive = isActivePath(pathname, item.href);
 
                 return (
@@ -68,6 +70,11 @@ export const Navbar = () => {
                   >
                     {/* <item.icon /> */}
                     <span>{item.title}</span>
+                    <NavBadge
+                      count={item.count ?? 0}
+                      isActive={isActive}
+                      className="ml-0.5"
+                    />
                   </Button>
                 );
               })}

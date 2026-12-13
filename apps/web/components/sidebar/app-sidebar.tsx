@@ -17,12 +17,13 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { IconChevronLeft } from "@tabler/icons-react";
 import { isActivePath } from "@/features/navigation/is-active-path";
-import { NAVBAR_ITEMS_DATA } from "@/features/navigation/navbar-items";
+import { useNavbarItems } from "@/hooks/use-navbar-items";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { AppSidebarHeader } from "./app-sidebar-header";
 
 export const AppSidebar = () => {
   const pathname = usePathname();
+  const navbarItems = useNavbarItems();
 
   const { setOpen, setOpenMobile } = useSidebar();
 
@@ -33,7 +34,7 @@ export const AppSidebar = () => {
         <SidebarGroup className="gap-1">
           <SidebarGroupContent>
             <SidebarMenu className="gap-0.5">
-              {NAVBAR_ITEMS_DATA.map((item) => {
+              {navbarItems.map((item) => {
                 const isActive = isActivePath(pathname, item.href);
 
                 return (

@@ -1,21 +1,23 @@
 "use client";
 
 import { isActivePath } from "@/features/navigation/is-active-path";
-import { NAVBAR_ITEMS_DATA } from "@/features/navigation/navbar-items";
+import { useNavbarItems } from "@/hooks/use-navbar-items";
 import { Button } from "@repo/ui";
 import { cn } from "@repo/ui/cn";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { NavBadge } from "./nav-badge";
 
 export const MobileTabBar = () => {
   const pathname = usePathname();
+  const navbarItems = useNavbarItems();
 
   return (
     <nav
       aria-label="Primary"
       className="mt-1 flex h-[60px] shrink-0 items-center gap-1 rounded-xl border border-input bg-background px-2 md:hidden"
     >
-      {NAVBAR_ITEMS_DATA.map((item) => {
+      {navbarItems.map((item) => {
         const isActive = isActivePath(pathname, item.href);
 
         return (
@@ -33,7 +35,10 @@ export const MobileTabBar = () => {
                     isActive ? "text-foreground" : "text-muted-foreground",
                   )}
                 >
-                  <span className="truncate">{item.title}</span>
+                  <span className="flex min-w-0 items-center gap-1">
+                    <span className="truncate">{item.title}</span>
+                    <NavBadge count={item.count ?? 0} isActive={isActive} />
+                  </span>
                 </Link>
               }
             />
