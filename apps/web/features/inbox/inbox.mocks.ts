@@ -1,4 +1,4 @@
-import type { InboxMailType } from "./inbox.type";
+import type { InboxLogEntryType, InboxMailType } from "./inbox.type";
 
 export const INBOX_MAILS_DATA: InboxMailType[] = [
   {
@@ -14,7 +14,14 @@ export const INBOX_MAILS_DATA: InboxMailType[] = [
       "Payouts usually settle within 2 business days.",
       "The receipt is filed automatically — no action needed.",
     ],
-    actionItems: [],
+    actionItems: [
+      {
+        id: "1-1",
+        label: "File the December payout receipt",
+        dueGroup: "none",
+        isCompleted: false,
+      },
+    ],
     bodyText:
       "Hi Yash,\n\nYour payout of $1,284.00 USD has been initiated and is on its way to the bank account ending in 4242.\n\nExpected arrival: within 2 business days.\n\nYou can view the full breakdown, including fees, in your Stripe Dashboard. No further action is required.\n\n— Stripe",
     proposedLabel: "Sloth/Receipts",
@@ -43,6 +50,7 @@ export const INBOX_MAILS_DATA: InboxMailType[] = [
         id: "2-1",
         label: "Review PR #42 and leave inline notes",
         dueDate: "Today, 4:00 PM",
+        dueGroup: "today",
         isCompleted: false,
       },
     ],
@@ -55,7 +63,7 @@ export const INBOX_MAILS_DATA: InboxMailType[] = [
     unread: true,
     category: "WORK",
     priority: "HIGH",
-    action: "NEEDS_REPLY",
+    action: "REQUIRES_REPLY",
     actionStatus: "pending",
   },
   {
@@ -76,12 +84,14 @@ export const INBOX_MAILS_DATA: InboxMailType[] = [
         id: "3-1",
         label: "Finalize and submit the project proposal",
         dueDate: "Today, 5:00 PM",
+        dueGroup: "today",
         isCompleted: false,
       },
       {
         id: "3-2",
         label: "Attach the latest pricing sheet",
         dueDate: "Today, 5:00 PM",
+        dueGroup: "today",
         isCompleted: false,
       },
     ],
@@ -140,6 +150,7 @@ export const INBOX_MAILS_DATA: InboxMailType[] = [
         id: "5-1",
         label: "Resolve the 6 comments in the inbox redesign file",
         dueDate: "Tomorrow",
+        dueGroup: "upcoming",
         isCompleted: false,
       },
     ],
@@ -172,6 +183,7 @@ export const INBOX_MAILS_DATA: InboxMailType[] = [
         id: "6-1",
         label: "Review the blocked sign-in activity",
         dueDate: "Today",
+        dueGroup: "today",
         isCompleted: false,
       },
     ],
@@ -251,6 +263,7 @@ export const INBOX_MAILS_DATA: InboxMailType[] = [
         id: "9-1",
         label: "Confirm Thursday interview availability",
         dueDate: "Thu Interview",
+        dueGroup: "upcoming",
         isCompleted: false,
       },
     ],
@@ -264,7 +277,7 @@ export const INBOX_MAILS_DATA: InboxMailType[] = [
     unread: false,
     category: "WORK",
     priority: "HIGH",
-    action: "NEEDS_REPLY",
+    action: "REQUIRES_REPLY",
     actionStatus: "pending",
   },
   {
@@ -285,6 +298,7 @@ export const INBOX_MAILS_DATA: InboxMailType[] = [
         id: "10-1",
         label: "Update the AWS payment method",
         dueDate: "Today",
+        dueGroup: "today",
         isCompleted: false,
       },
     ],
@@ -299,5 +313,33 @@ export const INBOX_MAILS_DATA: InboxMailType[] = [
     priority: "URGENT",
     action: "DUE_TODAY",
     actionStatus: "pending",
+  },
+];
+
+/** Pre-seeded sweeps so the audit trail is populated on first load. */
+export const INBOX_AGENT_LOG_DATA: InboxLogEntryType[] = [
+  {
+    id: "log-1",
+    sender: "Linear",
+    subject: "Your team's weekly digest",
+    actionLabel: "Draft saved to Gmail",
+    status: "approved",
+    timestamp: "2026-12-07T06:12:00Z",
+  },
+  {
+    id: "log-2",
+    sender: "Lenny's Newsletter",
+    subject: "The state of AI products in 2026",
+    actionLabel: "Label: Sloth/Newsletters",
+    status: "approved",
+    timestamp: "2026-12-06T17:48:00Z",
+  },
+  {
+    id: "log-3",
+    sender: "Product Hunt Daily",
+    subject: "Today's top 10 launches",
+    actionLabel: "Label: Sloth/Promotions",
+    status: "rejected",
+    timestamp: "2026-12-06T09:05:00Z",
   },
 ];
