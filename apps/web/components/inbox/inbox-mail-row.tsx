@@ -1,6 +1,5 @@
 "use client";
 
-import { EMAIL_PRIORITY_META, type EmailPriorityType } from "@repo/schemas";
 import { Checkbox } from "@repo/ui/checkbox";
 import { cn } from "@repo/ui/cn";
 import {
@@ -8,31 +7,12 @@ import {
   IconClock,
   IconPencil,
   IconTag,
-  IconUrgent,
 } from "@tabler/icons-react";
 import type { ComponentType } from "react";
-import { useState } from "react";
-import {
-  PriorityHighIcon,
-  PriorityLowIcon,
-  PriorityMediumIcon,
-} from "@/components/icons";
+import { INBOX_PRIORITY_BADGE_META } from "@/features/inbox/inbox-priority";
 import type { InboxMailType } from "@/features/inbox/inbox.type";
 import { EqualPadding } from "@/components/wrappers/equal-padding";
 import { InboxLabels } from "./inbox-labels";
-
-const PRIORITY_BADGE_META: Record<
-  EmailPriorityType,
-  {
-    variant: "low" | "medium" | "high" | "urgent";
-    icon: ComponentType<{ className?: string }>;
-  }
-> = {
-  LOW: { variant: "low", icon: PriorityLowIcon },
-  MEDIUM: { variant: "medium", icon: PriorityMediumIcon },
-  HIGH: { variant: "high", icon: PriorityHighIcon },
-  URGENT: { variant: "urgent", icon: IconUrgent },
-};
 
 type PreparedActionType = {
   label: string;
@@ -53,7 +33,7 @@ const toPreparedAction = (mail: InboxMailType): PreparedActionType | null => {
     return { label: mail.proposedLabel, variant: "neutral", icon: IconTag };
   }
 
-  if (mail.hasActionItems || mail.deadline) {
+  if (mail.actionItems.length > 0 || mail.deadline) {
     return { label: "Task extracted", variant: "success", icon: IconChecklist };
   }
 
@@ -63,25 +43,27 @@ const toPreparedAction = (mail: InboxMailType): PreparedActionType | null => {
 export const InboxMailRow = ({
   mail,
   isSelected,
+  isActive,
   onSelectedChange,
+  onOpenMail,
 }: {
   mail: InboxMailType;
   isSelected: boolean;
+  isActive: boolean;
   onSelectedChange: () => void;
+  onOpenMail: (mailId: string) => void;
 }) => {
-  const [opened, setOpened] = useState(false);
-
-  const priority = PRIORITY_BADGE_META[mail.priority];
-  const priorityLabel = EMAIL_PRIORITY_META[mail.priority].label;
+  const priority = INBOX_PRIORITY_BADGE_META[mail.priority];
   const preparedAction = toPreparedAction(mail);
 
-  const openMail = () => setOpened(true);
+  const openMail = () => onOpenMail(mail.id);
 
   return (
     <EqualPadding
       role="button"
       tabIndex={0}
-      aria-expanded={opened}
+      aria-expanded={isActive}
+      aria-haspopup="dialog"
       aria-label={`${mail.sender}: ${mail.summary}`}
       onClick={openMail}
       onKeyDown={(event) => {
@@ -95,7 +77,7 @@ export const InboxMailRow = ({
         "hover:bg-muted/50 focus-visible:bg-muted/50 focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:ring-inset",
         isSelected &&
           "bg-primary/25 hover:bg-primary/25 dark:bg-primary/10 hover:dark:bg-primary/10",
-        opened && !isSelected && "bg-muted/40",
+        isActive && !isSelected && "bg-muted/40",
       )}
     >
       <div
@@ -164,7 +146,7 @@ export const InboxMailRow = ({
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5 md:w-60 md:flex-none md:flex-nowrap md:justify-end">
           <div className="flex flex-wrap items-center gap-1.5 md:flex-nowrap md:justify-end">
             <InboxLabels
-              name={priorityLabel}
+              name={priority.label}
               variant={priority.variant}
               icon={priority.icon}
             />

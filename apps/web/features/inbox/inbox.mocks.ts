@@ -9,13 +9,21 @@ export const INBOX_MAILS_DATA: InboxMailType[] = [
     subject: "Your payout is on the way",
     preview: "A payout of $1,284.00 is on its way to your bank account.",
     summary: "Confirms your $1,284 payout is on the way to your bank.",
+    bulletPoints: [
+      "$1,284.00 USD was initiated to your bank account ending in 4242.",
+      "Payouts usually settle within 2 business days.",
+      "The receipt is filed automatically — no action needed.",
+    ],
+    actionItems: [],
+    bodyText:
+      "Hi Yash,\n\nYour payout of $1,284.00 USD has been initiated and is on its way to the bank account ending in 4242.\n\nExpected arrival: within 2 business days.\n\nYou can view the full breakdown, including fees, in your Stripe Dashboard. No further action is required.\n\n— Stripe",
     proposedLabel: "Sloth/Receipts",
-    hasActionItems: false,
     time: "9:41 AM",
     receivedAt: "2026-12-07T09:41:00Z",
     unread: true,
     category: "FINANCE",
     priority: "MEDIUM",
+    actionStatus: "pending",
   },
   {
     id: "2",
@@ -25,15 +33,30 @@ export const INBOX_MAILS_DATA: InboxMailType[] = [
     subject: "New pull request #42",
     preview: "sara opened a pull request: feat: add triage queue filters.",
     summary: "Asks you to review PR #42 adding the triage queue filters.",
+    bulletPoints: [
+      "Sara opened PR #42 to add triage queue filters.",
+      "CI is still running on the latest commit.",
+      "Review notes are requested before the merge.",
+    ],
+    actionItems: [
+      {
+        id: "2-1",
+        label: "Review PR #42 and leave inline notes",
+        dueDate: "Today, 4:00 PM",
+        isCompleted: false,
+      },
+    ],
+    bodyText:
+      "Hey Yash,\n\nSara opened a pull request: feat: add triage queue filters (#42).\n\nThe change adds filter chips, keyboard navigation, and an empty state for the triage queue. CI is still running on the latest commit.\n\nPlease review and leave notes before the end of the day.\n\n— GitHub",
     draft:
       "Happy to review — I'll leave notes on #42 this morning and approve once CI is green.",
-    hasActionItems: false,
     time: "8:15 AM",
     receivedAt: "2026-12-07T08:15:00Z",
     unread: true,
     category: "WORK",
     priority: "HIGH",
     action: "NEEDS_REPLY",
+    actionStatus: "pending",
   },
   {
     id: "3",
@@ -43,7 +66,29 @@ export const INBOX_MAILS_DATA: InboxMailType[] = [
     subject: "Submit project proposal",
     preview: "Reminder: the proposal is due today at 5:00 PM.",
     summary: "Reminds you the project proposal is due today at 5:00 PM.",
-    hasActionItems: true,
+    bulletPoints: [
+      "The final project proposal is due today at 5:00 PM.",
+      "The latest pricing sheet still needs to be attached.",
+      "Late submissions will roll to next week's review.",
+    ],
+    actionItems: [
+      {
+        id: "3-1",
+        label: "Finalize and submit the project proposal",
+        dueDate: "Today, 5:00 PM",
+        isCompleted: false,
+      },
+      {
+        id: "3-2",
+        label: "Attach the latest pricing sheet",
+        dueDate: "Today, 5:00 PM",
+        isCompleted: false,
+      },
+    ],
+    bodyText:
+      "Hi Yash,\n\nA quick reminder that the final project proposal is due today at 5:00 PM.\n\nPlease make sure the pricing sheet is included and that your submission goes through the portal before the deadline. Anything submitted after 5:00 PM will roll to next week's review.\n\nThanks,\nAcme Projects Team",
+    draft:
+      "Hi Acme team,\n\nThanks for the reminder. I'm finishing the proposal now and will send it over before 5:00 PM today with the pricing sheet attached.\n\nBest,\nYash",
     deadline: "Due 5:00 PM",
     time: "7:52 AM",
     receivedAt: "2026-12-07T07:52:00Z",
@@ -51,6 +96,7 @@ export const INBOX_MAILS_DATA: InboxMailType[] = [
     category: "WORK",
     priority: "HIGH",
     action: "DUE_TODAY",
+    actionStatus: "pending",
   },
   {
     id: "4",
@@ -60,13 +106,21 @@ export const INBOX_MAILS_DATA: InboxMailType[] = [
     subject: "Weekly workspace digest",
     preview: "12 updates across your workspace this week.",
     summary: "Summarises 12 workspace updates from the past week.",
+    bulletPoints: [
+      "12 workspace updates landed this week.",
+      "3 pages were shared with you directly.",
+      "This is a newsletter digest — safe to archive.",
+    ],
+    actionItems: [],
+    bodyText:
+      "Your weekly workspace digest\n\n12 updates across your workspace this week:\n\n• 3 pages were shared with you\n• 5 comments were resolved\n• 4 documents were edited by your team\n\nOpen Notion to see the full activity feed.\n\n— The Notion Team",
     proposedLabel: "Sloth/Promotions",
-    hasActionItems: false,
     time: "Yesterday",
     receivedAt: "2026-12-06T18:20:00Z",
     unread: false,
     category: "PROMOTIONS",
     priority: "LOW",
+    actionStatus: "pending",
   },
   {
     id: "5",
@@ -76,14 +130,29 @@ export const INBOX_MAILS_DATA: InboxMailType[] = [
     subject: "Design feedback received",
     preview: "Sara left 6 comments on the inbox redesign file.",
     summary: "Sara left six comments on the inbox redesign file.",
+    bulletPoints: [
+      "Sara left 6 comments on the inbox redesign file.",
+      "Most notes focus on spacing and empty states.",
+      "A reply is already drafted for you to review.",
+    ],
+    actionItems: [
+      {
+        id: "5-1",
+        label: "Resolve the 6 comments in the inbox redesign file",
+        dueDate: "Tomorrow",
+        isCompleted: false,
+      },
+    ],
+    bodyText:
+      "Hi Yash,\n\nSara left 6 comments on the “Inbox Redesign v3” file.\n\nMost of the feedback is about spacing between triage rows and the empty state copy. She also flagged one inconsistency in the mobile filter bar.\n\nOpen the file to reply to each comment.\n\n— Figma",
     draft:
       "Thanks Sara, I'll work through the six comments and push an update by tomorrow.",
-    hasActionItems: true,
     time: "Yesterday",
     receivedAt: "2026-12-06T11:05:00Z",
     unread: false,
     category: "WORK",
     priority: "MEDIUM",
+    actionStatus: "pending",
   },
   {
     id: "6",
@@ -93,13 +162,29 @@ export const INBOX_MAILS_DATA: InboxMailType[] = [
     subject: "Security alert on your account",
     preview: "A new sign-in was blocked on an unrecognized device.",
     summary: "Blocked a sign-in from an unrecognised device and needs review.",
-    hasActionItems: true,
+    bulletPoints: [
+      "A sign-in attempt from an unrecognised device was blocked.",
+      "Your account is still secure and no password change was made.",
+      "Review recent activity and update your password if needed.",
+    ],
+    actionItems: [
+      {
+        id: "6-1",
+        label: "Review the blocked sign-in activity",
+        dueDate: "Today",
+        isCompleted: false,
+      },
+    ],
+    bodyText:
+      "New sign-in blocked\n\nWe blocked a sign-in attempt to your Google Account from an unrecognised device in Warsaw, Poland.\n\nIf this was you, you can ignore this message. If not, we recommend reviewing your recent security activity and changing your password.\n\nReview activity: https://myaccount.google.com/security\n\n— The Google Accounts Team",
+    proposedLabel: "Sloth/Security",
     deadline: "Due today",
     time: "Yesterday",
     receivedAt: "2026-12-06T09:12:00Z",
     unread: true,
     category: "PERSONAL",
     priority: "URGENT",
+    actionStatus: "pending",
   },
   {
     id: "7",
@@ -109,13 +194,21 @@ export const INBOX_MAILS_DATA: InboxMailType[] = [
     subject: "Someone viewed your profile",
     preview: "You appeared in 18 searches this week.",
     summary: "You appeared in 18 profile searches this week.",
-    proposedLabel: "Sloth/Spam",
-    hasActionItems: false,
+    bulletPoints: [
+      "You appeared in 18 searches this week.",
+      "Profile views are up 12% from last week.",
+      "Automated update — no action required.",
+    ],
+    actionItems: [],
+    bodyText:
+      "You appeared in 18 searches this week\n\nYour profile is getting noticed. You appeared in 18 searches this week, up 12% from last week.\n\nSee who's viewing your profile and keep your experience up to date.\n\n— LinkedIn",
+    proposedLabel: "Sloth/Promotions",
     time: "Mon",
     receivedAt: "2026-12-03T16:40:00Z",
     unread: false,
     category: "PROMOTIONS",
     priority: "LOW",
+    actionStatus: "pending",
   },
   {
     id: "8",
@@ -125,13 +218,20 @@ export const INBOX_MAILS_DATA: InboxMailType[] = [
     subject: "Your order has shipped",
     preview: "Your package is on the way. Track it now.",
     summary: "Confirms your order shipped and tracking is available.",
-    proposedLabel: "Sloth/Receipts",
-    hasActionItems: false,
+    bulletPoints: [
+      "Order #113-8842190 has shipped.",
+      "Estimated delivery is Wednesday, December 9.",
+      "Tracking is available in Your Orders.",
+    ],
+    actionItems: [],
+    bodyText:
+      "Hello Yash,\n\nGood news — your order #113-8842190 has shipped and is on its way.\n\nEstimated delivery: Wednesday, December 9\nCarrier: Amazon Logistics\n\nTrack your package in Your Orders.\n\n— Amazon",
     time: "Mon",
     receivedAt: "2026-12-02T10:15:00Z",
     unread: false,
     category: "PROMOTIONS",
     priority: "LOW",
+    actionStatus: "pending",
   },
   {
     id: "9",
@@ -141,9 +241,23 @@ export const INBOX_MAILS_DATA: InboxMailType[] = [
     subject: "Interview confirmation",
     preview: "Please confirm your availability for Thursday's interview.",
     summary: "Asks you to confirm availability for Thursday's interview slot.",
+    bulletPoints: [
+      "The interview is scheduled for Thursday afternoon.",
+      "You need to confirm your availability.",
+      "Afternoons after 2 PM are open on the panel's calendar.",
+    ],
+    actionItems: [
+      {
+        id: "9-1",
+        label: "Confirm Thursday interview availability",
+        dueDate: "Thu Interview",
+        isCompleted: false,
+      },
+    ],
+    bodyText:
+      "Hi Yash,\n\nWe'd like to confirm your availability for the interview on Thursday.\n\nThe panel is available anytime after 2 PM. Please reply with a slot that works for you and we'll send the calendar invite.\n\nBest,\nHR Team",
     draft:
       "Thursday works for me — anytime after 2 PM. Please send the calendar invite.",
-    hasActionItems: true,
     deadline: "Thu Interview",
     time: "Feb 12",
     receivedAt: "2026-02-12T14:30:00Z",
@@ -151,6 +265,7 @@ export const INBOX_MAILS_DATA: InboxMailType[] = [
     category: "WORK",
     priority: "HIGH",
     action: "NEEDS_REPLY",
+    actionStatus: "pending",
   },
   {
     id: "10",
@@ -160,7 +275,22 @@ export const INBOX_MAILS_DATA: InboxMailType[] = [
     subject: "Payment failed for your account",
     preview: "We couldn't charge your card. Update your payment method.",
     summary: "Card declined — update payment to avoid service interruption.",
-    hasActionItems: true,
+    bulletPoints: [
+      "The card ending in 4242 was declined for this month's bill.",
+      "Services will be interrupted if payment isn't updated.",
+      "Updating the payment method retries the charge automatically.",
+    ],
+    actionItems: [
+      {
+        id: "10-1",
+        label: "Update the AWS payment method",
+        dueDate: "Today",
+        isCompleted: false,
+      },
+    ],
+    bodyText:
+      "Hello Yash,\n\nWe were unable to charge the card ending in 4242 for your latest AWS bill.\n\nTo avoid service interruption, please update your payment method in the Billing console. The charge will be retried automatically once the new card is on file.\n\n— Amazon Web Services",
+    proposedLabel: "Sloth/Finance",
     deadline: "Due today",
     time: "6:30 AM",
     receivedAt: "2026-12-07T06:30:00Z",
@@ -168,5 +298,6 @@ export const INBOX_MAILS_DATA: InboxMailType[] = [
     category: "FINANCE",
     priority: "URGENT",
     action: "DUE_TODAY",
+    actionStatus: "pending",
   },
 ];

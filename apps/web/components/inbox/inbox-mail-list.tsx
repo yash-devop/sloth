@@ -5,11 +5,15 @@ import { InboxMailRow } from "./inbox-mail-row";
 export const InboxMailList = ({
   sections,
   selectedIds,
+  activeMailId,
   onToggleMail,
+  onOpenMail,
 }: {
   sections: InboxMailSectionType[];
   selectedIds: string[];
+  activeMailId: string | null;
   onToggleMail: (id: string) => void;
+  onOpenMail: (id: string) => void;
 }) => {
   const hasRows = sections.some((section) => section.mails.length > 0);
 
@@ -44,7 +48,9 @@ export const InboxMailList = ({
                   key={mail.id}
                   mail={mail}
                   isSelected={selectedIds.includes(mail.id)}
+                  isActive={mail.id === activeMailId}
                   onSelectedChange={() => onToggleMail(mail.id)}
+                  onOpenMail={onOpenMail}
                 />
               ))}
             </div>
