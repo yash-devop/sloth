@@ -9,8 +9,8 @@ type ActiveInboxFilterType = Exclude<InboxFilterValueType, "all">;
  * Action signal lives on the `action` badge for now; when the API exposes
  * `requiresReply` / `deadline` these two selectors are the only things to swap.
  */
-export const isReplyNeeded = (mail: InboxMailType) =>
-  mail.action === "NEEDS_REPLY";
+export const isReplyRequired = (mail: InboxMailType) =>
+  mail.action === "REQUIRES_REPLY";
 
 export const hasDeadline = (mail: InboxMailType) =>
   mail.action === "DUE_TODAY" ||
@@ -18,13 +18,13 @@ export const hasDeadline = (mail: InboxMailType) =>
   mail.action === "OVERDUE";
 
 export const isDecisionNeeded = (mail: InboxMailType) =>
-  isReplyNeeded(mail) || hasDeadline(mail);
+  isReplyRequired(mail) || hasDeadline(mail);
 
 const FILTER_PREDICATES: Record<
   ActiveInboxFilterType,
   (mail: InboxMailType) => boolean
 > = {
-  needs_reply: isReplyNeeded,
+  requires_reply: isReplyRequired,
   deadline: hasDeadline,
   important: (mail) => mail.priority === "URGENT" || mail.priority === "HIGH",
   unread: (mail) => mail.unread,

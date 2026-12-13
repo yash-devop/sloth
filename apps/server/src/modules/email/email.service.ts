@@ -113,7 +113,7 @@ export const emailService = {
   ): Promise<InboxSummaryType> => {
     const last24Hours = new Date(Date.now() - 24 * 60 * 60 * 1000);
 
-    const [newCount, importantCount, needsReplyCount, withDeadlinesCount] =
+    const [newCount, importantCount, requiresReplyCount, withDeadlinesCount] =
       await Promise.all([
         prisma.email.count({
           where: {
@@ -162,7 +162,7 @@ export const emailService = {
     return {
       new: newCount,
       important: importantCount,
-      needsReply: needsReplyCount,
+      requiresReply: requiresReplyCount,
       withDeadlines: withDeadlinesCount,
     };
   },

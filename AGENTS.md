@@ -81,11 +81,11 @@ pnpm exec turbo run <task> --filter=web
 
 ### Booleans: prefix with `is` or `has`
 
-- Every function, predicate, or flag that returns or holds a boolean starts with `is` or `has`: `isReplyNeeded`, `hasDeadline`, `isDecisionNeeded`, `isInvalidGrant`, `isActivePath`, `isAllSelected`, `hasPartialSelection`.
-- A bare noun or verb is not a boolean name: `mailNeedsReply` → `isReplyNeeded`, `hideOnMobile` → `isHiddenOnMobile`, `allSelected` → `isAllSelected`.
-- Negations live in the expression, not the name: `!isReplyNeeded(mail)`, never `isNotReplyNeeded` or `noReplyNeeded`.
+- Every function, predicate, or flag that returns or holds a boolean starts with `is` or `has`: `isReplyRequired`, `hasDeadline`, `isDecisionNeeded`, `isInvalidGrant`, `isActivePath`, `isAllSelected`, `hasPartialSelection`.
+- A bare noun or verb is not a boolean name: `mailRequiresReply` → `isReplyRequired`, `hideOnMobile` → `isHiddenOnMobile`, `allSelected` → `isAllSelected`.
+- Negations live in the expression, not the name: `!isReplyRequired(mail)`, never `isNotReplyRequired` or `noReplyRequired`.
 - Handlers and toggles stay verb-first because they return nothing meaningful: `toggleAll`, `toggle`, `handleFilters`, `onCheckedChange`.
-- Keep the rule in the identifier, not the parameter: `isReplyNeeded(mail)`, not `mailIsReplyNeeded`.
+- Keep the rule in the identifier, not the parameter: `isReplyRequired(mail)`, not `mailIsReplyRequired`.
 
 ## Path aliases (required, always start with `@`)
 

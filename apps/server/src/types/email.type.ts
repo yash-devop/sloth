@@ -53,6 +53,6 @@ export type EmailDetailType = Pick<
 export type InboxSummaryType = {
   new: number;
   important: number;
-  needsReply: number;
+  requiresReply: number;
   withDeadlines: number;
 };

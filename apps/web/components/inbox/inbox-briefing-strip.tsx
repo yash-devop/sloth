@@ -5,12 +5,12 @@ import { cn } from "@repo/ui/cn";
 import { IconChecks } from "@tabler/icons-react";
 
 export const InboxBriefingStrip = ({
-  needsReply,
+  requiresReply,
   readyToLabel,
   onBatchApprove,
   className,
 }: {
-  needsReply: number;
+  requiresReply: number;
   readyToLabel: number;
   onBatchApprove?: () => void;
   className?: string;
@@ -29,7 +29,8 @@ export const InboxBriefingStrip = ({
       <span aria-hidden className="hidden px-1.5 text-border sm:inline">
         ·
       </span>
-      <span className="font-medium text-foreground">{needsReply}</span> to reply
+      <span className="font-medium text-foreground">{requiresReply}</span> to
+      reply
       <span aria-hidden className="px-1.5 text-border">
         ·
       </span>

@@ -20,18 +20,18 @@ Sloth is an **approve-first AI email triage agent** built on top of Gmail. It is
 
 Every incoming thread is assigned **one** primary bucket and **one** prepared action:
 
-| Bucket        | Criteria                                                                                                         | Prepared Action                                 | Default UI Pill |
-| :------------ | :--------------------------------------------------------------------------------------------------------------- | :---------------------------------------------- | :-------------- |
-| `NEEDS_REPLY` | Direct human question, lead inquiry, scheduling request, or active client thread awaiting response.              | `SEND_REPLY` (Pre-written draft in user's tone) | `Review Draft`  |
-| `ACTION_TASK` | Email contains a deliverable, deadline, invoice/payment, or commitment without needing an immediate email reply. | `CREATE_TASK` (Extracted task title + due date) | `Add Task`      |
-| `FYI`         | Receipts, shipping updates, status alerts, or CC threads worth knowing.                                          | `ARCHIVE` (Remove `INBOX` label in Gmail)       | `Archive`       |
-| `NOISE`       | Cold outreach, newsletters, automated marketing, social notifications.                                           | `ARCHIVE` (Eligible for bulk `Archive All`)     | `Archive`       |
+| Bucket           | Criteria                                                                                                         | Prepared Action                                 | Default UI Pill |
+| :--------------- | :--------------------------------------------------------------------------------------------------------------- | :---------------------------------------------- | :-------------- |
+| `REQUIRES_REPLY` | Direct human question, lead inquiry, scheduling request, or active client thread awaiting response.              | `SEND_REPLY` (Pre-written draft in user's tone) | `Review Draft`  |
+| `ACTION_TASK`    | Email contains a deliverable, deadline, invoice/payment, or commitment without needing an immediate email reply. | `CREATE_TASK` (Extracted task title + due date) | `Add Task`      |
+| `FYI`            | Receipts, shipping updates, status alerts, or CC threads worth knowing.                                          | `ARCHIVE` (Remove `INBOX` label in Gmail)       | `Archive`       |
+| `NOISE`          | Cold outreach, newsletters, automated marketing, social notifications.                                           | `ARCHIVE` (Eligible for bulk `Archive All`)     | `Archive`       |
 
 ## 4. MVP User Stories (v1.0 Scope)
 
 - **US-1 (Connect & Sync):** User authenticates via Google OAuth (`gmail.modify`, `gmail.send`, `userinfo.email`) and triggers initial sync of recent unread/inbox threads.
 - **US-2 (Triage Feed):** User sees a zero-sidebar, single-column feed displaying Sender, 1-line AI summary, Category badge, and Primary Action pill.
-- **US-3 (Category Filtering):** User filters feed via top tabs: `All`, `Needs Reply`, `Tasks`, `Noise`.
+- **US-3 (Category Filtering):** User filters feed via top tabs: `All`, `Requires Reply`, `Tasks`, `Noise`.
 - **US-4 (Fast Action Execution):** Clicking `Archive` or `Add Task` on a card immediately executes the action, updates Gmail/DB state, and removes the card from the active feed.
 - **US-5 (Batch Noise Clearing):** In the `Noise` tab, user can click `Archive All` to clear all pending `NOISE` items in one operation.
 - **US-6 (Slide-Over Approval Drawer):** Clicking any card opens a drawer showing the full thread history alongside an editable reply composer (for `SEND_REPLY`) or task editor (for `CREATE_TASK`).

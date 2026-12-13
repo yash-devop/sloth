@@ -69,7 +69,7 @@ const InboxApprovalDrawerContent = ({
 
   const priority = INBOX_PRIORITY_BADGE_META[mail.priority];
   const hasDraft = Boolean(mail.draft);
-  const isReplyProposed = mail.action === "NEEDS_REPLY" || hasDraft;
+  const isReplyProposed = mail.action === "REQUIRES_REPLY" || hasDraft;
   const proposedLabel = mail.proposedLabel;
   const hasActionItems = mail.actionItems.length > 0;
 

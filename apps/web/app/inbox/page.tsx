@@ -14,7 +14,7 @@ import { EqualPadding } from "@/components/wrappers/equal-padding";
 import { PageWrapper } from "@/components/wrappers/page-wrapper";
 import {
   countInboxFilters,
-  isReplyNeeded,
+  isReplyRequired,
   parseInboxFilter,
   toInboxSections,
 } from "@/features/inbox/inbox-filter";
@@ -67,7 +67,7 @@ function InboxPageContent() {
   const sections = toInboxSections(pendingMails, activeFilter);
   const queueMails = sections.flatMap((section) => section.mails);
 
-  const needsReplyCount = pendingMails.filter(isReplyNeeded).length;
+  const requiresReplyCount = pendingMails.filter(isReplyRequired).length;
   const readyToLabelCount = pendingMails.filter(
     (mail) => !mail.action && mail.priority === "LOW",
   ).length;
@@ -188,7 +188,7 @@ function InboxPageContent() {
       >
         <h1 className="sr-only">Triage</h1>
         <InboxBriefingStrip
-          needsReply={needsReplyCount}
+          requiresReply={requiresReplyCount}
           readyToLabel={readyToLabelCount}
         />
         <InboxMailList

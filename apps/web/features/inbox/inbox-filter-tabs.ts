@@ -4,21 +4,21 @@ import type {
 } from "./inbox-filter.type";
 
 export const INBOX_FILTER_VALUES = [
-  "needs_reply",
+  "requires_reply",
   "deadline",
   "important",
   "unread",
   "all",
 ] as const;
 
-export const defaultInboxFilter: InboxFilterValueType = "needs_reply";
+export const defaultInboxFilter: InboxFilterValueType = "requires_reply";
 
 // Ordered by urgency: highest-signal work first so the default tab is the most actionable one.
 export const INBOX_FILTER_TABS_DATA: InboxFilterTabType[] = [
   {
-    name: "Needs reply",
-    value: "needs_reply",
-    color: "var(--needsReply)",
+    name: "Requires reply",
+    value: "requires_reply",
+    color: "var(--requiresReply)",
   },
   {
     name: "Deadline",

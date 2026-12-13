@@ -194,7 +194,7 @@ Worth recording, since this is a rules audit and most of it passes:
   `interface` ends in `Type` or `Props`. Literal data all use the `_DATA`
   suffix (`INBOX_MAILS_DATA`, `NAVBAR_ITEMS_DATA`, `NAVBAR_ACCOUNTS_DATA`,
   `INBOX_FILTER_TABS_DATA`); lookup maps use `_META`.
-- **Booleans.** Predicates follow `is` / `has`: `isReplyNeeded`, `hasDeadline`,
+- **Booleans.** Predicates follow `is` / `has`: `isReplyRequired`, `hasDeadline`,
   `isDecisionNeeded`, `isActivePath`, `isAllSelected`, `hasPartialSelection`,
   `isInvalidGrant`, `isAccessExpired`.
 - **Server layering.** Routes import only middleware, controller, and
