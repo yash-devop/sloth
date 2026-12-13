@@ -2,6 +2,7 @@ import { MobileTabBar } from "@/components/mobile-tab-bar";
 import { Navbar } from "@/components/navbar";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Toaster } from "@/components/toast";
+import { InboxTriageProvider } from "@/features/inbox/inbox-triage-provider";
 import type { Metadata } from "next";
 import { Geist_Mono, Inter } from "next/font/google";
 import "./globals.css";
@@ -38,13 +39,15 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <main className="flex h-full min-h-0 flex-col overflow-hidden">
-            <Navbar />
-            <div className="min-h-0 flex-1 overflow-hidden rounded-xl border border-input bg-background">
-              {children}
-            </div>
-            <MobileTabBar />
-          </main>
+          <InboxTriageProvider>
+            <main className="flex h-full min-h-0 flex-col overflow-hidden">
+              <Navbar />
+              <div className="min-h-0 flex-1 overflow-hidden rounded-xl border border-input bg-background">
+                {children}
+              </div>
+              <MobileTabBar />
+            </main>
+          </InboxTriageProvider>
           <Toaster />
         </ThemeProvider>
       </body>

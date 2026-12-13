@@ -5,7 +5,6 @@ import {
   InboxBriefingStrip,
   InboxMobileTab,
   InboxTabTrigger,
-  InboxToast,
   TotalEmails,
 } from "@/components/inbox";
 import { InboxMailList } from "@/components/inbox/inbox-mail-list";
@@ -44,12 +43,11 @@ function InboxPageContent() {
     mails,
     selectedMail,
     isDrawerOpen,
-    toast,
     openMail,
     closeDrawer,
     approveMail,
     rejectMail,
-    toggleActionItem,
+    toggleTask,
   } = useInboxTriage();
 
   const pendingMails = mails.filter(isPendingMail);
@@ -209,10 +207,8 @@ function InboxPageContent() {
         onOpenChange={handleDrawerOpenChange}
         onApprove={handleApprove}
         onReject={handleReject}
-        onToggleActionItem={toggleActionItem}
+        onToggleActionItem={toggleTask}
       />
-
-      {toast ? <InboxToast key={toast.id} toast={toast} /> : null}
     </>
   );
 }
