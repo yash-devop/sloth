@@ -63,7 +63,7 @@ pnpm exec turbo run <task> --filter=web
 
 ## Naming: kebab-case everywhere
 
-- Every file and directory is kebab-case: `email-list.tsx`, `use-triage-queue.ts`, `triage-rules.ts`, `email-list.test.ts`.
+- Every file and directory is kebab-case: `email-list.tsx`, `use-triage-feed.ts`, `triage-rules.ts`, `email-list.test.ts`.
 - Exceptions only for names a framework/tool mandates: `page.tsx`, `layout.tsx`, `route.ts`, `not-found.tsx`, `next.config.js`, `tsconfig.json`, `package.json`, `README.md`, `AGENTS.md`.
 - React components use PascalCase **symbols** in kebab-case **files**: `EmailList` lives in `email-list.tsx`.
 - Hooks: `useEmailTriage` in `use-email-triage.ts`.
@@ -125,16 +125,16 @@ apps/web/
 │     │  ├─ agent-log/
 │     │  │  ├─ agent-log-list.tsx
 │     │  │  ├─ agent-log-view.tsx
-│     │  │  ├─ batch-sweep-card.tsx
 │     │  │  └─ index.ts
-│     │  ├─ queue/
-│     │  │  ├─ triage-queue-view.tsx
+│     │  ├─ feed/
+│     │  │  ├─ triage-feed-view.tsx
 │     │  │  ├─ triage-mail-list.tsx
 │     │  │  ├─ triage-mail-row.tsx
 │     │  │  ├─ triage-approval-drawer.tsx
 │     │  │  ├─ triage-filter-tab.tsx
 │     │  │  ├─ triage-labels.tsx
 │     │  │  ├─ triage-briefing-strip.tsx
+│     │  │  ├─ noise-archive-bar.tsx
 │     │  │  ├─ last-sync.tsx
 │     │  │  └─ index.ts
 │     │  └─ tasks/
@@ -152,7 +152,8 @@ apps/web/
 │     │  ├─ triage-filter.ts
 │     │  ├─ triage-filter-tabs.ts
 │     │  ├─ triage-priority.ts
-│     │  ├─ triage-queue.ts
+│     │  ├─ triage-category.ts
+│     │  ├─ triage-feed.ts
 │     │  ├─ triage-task-sections.ts
 │     │  └─ triage-tasks.ts
 │     ├─ providers/
@@ -194,11 +195,11 @@ apps/web/
 
 - **`components/`** — presentational UI only. Render props/data passed in or read via a feature hook; no fetching, no derived domain selectors, no route logic. Kebab-case file, PascalCase symbol.
   - Single-surface feature: components sit directly in `components/` with a `components/index.ts` barrel (`features/navigation`).
-  - Multi-surface feature: one subfolder per surface (`queue/`, `tasks/`, `agent-log/`), each with its own `index.ts` barrel. Do **not** add a catch-all `components/index.ts`; consumers import the surface they need (`@/features/triage/components/queue`).
+  - Multi-surface feature: one subfolder per surface (`feed/`, `tasks/`, `agent-log/`), each with its own `index.ts` barrel. Do **not** add a catch-all `components/index.ts`; consumers import the surface they need (`@/features/triage/components/feed`).
   - Sibling imports use `./`; every cross-folder import uses `@/`.
 - **`data/`** — `*.mocks.ts` fixtures only, exported as `SCREAMING_SNAKE_CASE` `_DATA` constants. Private to the owning feature; never imported by another feature or by `app/`. Replace with the query layer as it is built.
 - **`hooks/`** — one hook per file, `<use-thing>.ts`, exported symbol matches the file name (`use-triage.ts` → `useTriage`). Domain data intent and mutations live here, not in components.
-- **`lib/`** — framework-free logic and static config: selectors, derivations, filters, lookup maps (`*_META`), tab/section data. No hooks, providers, or JSX; a static metadata map may import icon components as values. Files are `<domain>-<concern>.ts`; when a file starts serving two surfaces, split it (`triage-queue.ts` vs `triage-tasks.ts`).
+- **`lib/`** — framework-free logic and static config: selectors, derivations, filters, lookup maps (`*_META`), tab/section data. No hooks, providers, or JSX; a static metadata map may import icon components as values. Files are `<domain>-<concern>.ts`; when a file starts serving two surfaces, split it (`triage-feed.ts` vs `triage-tasks.ts`).
 - **`providers/`** — React context only, one provider per file, `<domain>-provider.tsx`, exporting `<Domain>Provider` and its context. State contracts live in `types/<domain>-store.type.ts`.
 - **`types/`** — type declarations only (`import type`, no runtime values). Files are `<domain>.type.ts` or `<domain>-<aspect>.type.ts`.
 - **`app/`** — routes only. `page.tsx` renders a feature view or composes feature components; `layout.tsx` composes layout primitives. No domain selectors, store reads, hook-heavy state, derived state, or component definitions in route files. A route that grows beyond a Suspense boundary plus a single feature view should move that logic into `features/<domain>/components/<surface>/`.
@@ -208,7 +209,7 @@ apps/web/
 - Never import across directories with relative paths (`../`, `../../`). Only `./sibling` inside the same folder is allowed.
 - Workspace packages: `@repo/ai`, `@repo/db`, `@repo/env`, `@repo/queue`, `@repo/schemas`, `@repo/ui`, `@repo/eslint-config`, `@repo/typescript-config`.
 - Inside an app, `@/` maps to that app's root:
-  - `@/features/triage/components/queue`
+  - `@/features/triage/components/feed`
   - `@/features/triage/hooks/use-triage`
   - `@/features/triage/lib/triage-filter`
   - `@/components/wrappers/page-wrapper`
