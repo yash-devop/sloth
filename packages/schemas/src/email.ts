@@ -1,10 +1,10 @@
 import z from "zod";
 import {
   emailBooleanQuerySchema,
-  emailCategorySchema,
   emailPrioritySchema,
   emailStatusSchema,
   emailToneSchema,
+  emailTriageCategorySchema,
 } from "./common";
 
 export const emailIdSchema = z.object({
@@ -26,7 +26,7 @@ export const emailListQuerySchema = z.object({
   gmailAccountId: z.string().min(1).optional(),
   limit: z.coerce.number().int().min(1).max(100).default(50),
   q: z.string().trim().min(1).max(200).optional(),
-  category: emailCategorySchema.optional(),
+  category: emailTriageCategorySchema.optional(),
   priority: emailPrioritySchema.optional(),
   requiresReply: emailBooleanQuerySchema.optional(),
   status: emailStatusSchema.optional(),
@@ -74,7 +74,7 @@ const toStringArray = (value: unknown): unknown =>
  * the schema boundary keeps the rest of the pipeline strict.
  */
 export const emailClassificationResponseSchema = z.object({
-  category: z.preprocess(toUpperEnum, emailCategorySchema),
+  category: z.preprocess(toUpperEnum, emailTriageCategorySchema),
   priority: z.preprocess(toUpperEnum, emailPrioritySchema),
   requiresReply: z.boolean(),
   intent: z.string(),
