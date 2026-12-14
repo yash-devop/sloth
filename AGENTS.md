@@ -18,11 +18,14 @@ Sloth is an AI email triage agent. This repo is a Turborepo monorepo: `apps/web`
 ```
 my-turborepo/
 ├─ apps/
-│  ├─ web/    # product app — Next.js, port 3000
-│  └─ server/ # @server — Express API, built with tsup
+│  ├─ web/     # product app — Next.js, port 3000
+│  ├─ server/  # Express API — route → controller → service → lib
+│  └─ worker/  # BullMQ worker — processors → lib adapters
 ├─ packages/
+│  ├─ ai/                 # @repo/ai — provider abstraction + triage task
 │  ├─ db/                 # @repo/db — Prisma 7 client + pg adapter
 │  ├─ env/                # @repo/env — env file resolution and schemas
+│  ├─ queue/              # @repo/queue — queue names, job schemas, payload types
 │  ├─ schemas/            # @repo/schemas — shared zod schemas
 │  ├─ ui/                 # @repo/ui — shared React components
 │  ├─ eslint-config/      # @repo/eslint-config
@@ -68,15 +71,15 @@ pnpm exec turbo run <task> --filter=web
 
 ### Types: always suffix with `Type`
 
-- Every type alias and interface we declare ends in `Type`: `InboxMailType`, `InboxFilterValueType`, `TApiEnvelopeType`, `PropsType`.
+- Every type alias and interface we declare ends in `Type`: `TriageMailType`, `TriageFilterValueType`, `TApiEnvelopeType`, `PropsType`.
 - Never double the suffix — `EmailInputType` stays `EmailInputType`, not `EmailInputTypeType`.
 - The suffix applies to generics, unions, and inferred schema types alike (`type EmailPriorityType = z.infer<typeof emailPrioritySchema>`).
 - Exceptions: global/framework augmentations that must keep their target name (`interface Request` inside `declare global`), third-party names we only import, and Prisma-generated types under `packages/db/generated/`.
 
 ### Constant data: SCREAMING_SNAKE_CASE with `_DATA`
 
-- Literal seed/mock/static data collections are `SCREAMING_SNAKE_CASE` with a `_DATA` suffix: `INBOX_MAILS_DATA`, `INBOX_FILTER_TABS_DATA`, `NAVBAR_ITEMS_DATA`, `NAVBAR_ACCOUNTS_DATA`.
-- The suffix marks "literal data", so derived values (`defaultInboxFilter`), lookup/metadata maps (`*_META`), and schema constants (`EMAIL_PRIORITIES`) keep their own conventions.
+- Literal seed/mock/static data collections are `SCREAMING_SNAKE_CASE` with a `_DATA` suffix: `TRIAGE_MAILS_DATA`, `TRIAGE_FILTER_TABS_DATA`, `NAVBAR_ITEMS_DATA`, `NAVBAR_ACCOUNTS_DATA`.
+- The suffix marks "literal data", so derived values (`defaultTriageFilter`), lookup/metadata maps (`*_META`), and schema constants (`EMAIL_PRIORITIES`) keep their own conventions.
 - Never mix: if a collection is computed rather than literal, it does not take `_DATA`.
 
 ### Booleans: prefix with `is` or `has`
@@ -87,16 +90,131 @@ pnpm exec turbo run <task> --filter=web
 - Handlers and toggles stay verb-first because they return nothing meaningful: `toggleAll`, `toggle`, `handleFilters`, `onCheckedChange`.
 - Keep the rule in the identifier, not the parameter: `isReplyRequired(mail)`, not `mailIsReplyRequired`.
 
+## `apps/web` structure: feature-first, no flat features
+
+Every product domain lives in exactly one feature folder. UI, hooks, logic, state, types, and mock data for that domain stay inside it. The tree is fixed:
+
+```
+apps/web/
+├─ app/                       # Next.js routes only — thin route files
+├─ components/                # product-wide shell only
+│  ├─ icons/
+│  ├─ toast/
+│  ├─ wrappers/
+│  ├─ theme-provider.tsx
+│  └─ theme-toggle.tsx
+├─ features/
+│  ├─ navigation/             # one folder per domain
+│  │  ├─ components/          # single-surface feature: files + one barrel
+│  │  │  ├─ navbar.tsx
+│  │  │  ├─ navbar-account-menu.tsx
+│  │  │  ├─ mobile-tab-bar.tsx
+│  │  │  ├─ nav-badge.tsx
+│  │  │  └─ index.ts
+│  │  ├─ data/
+│  │  │  └─ navbar.mocks.ts
+│  │  ├─ hooks/
+│  │  │  └─ use-navbar-items.ts
+│  │  ├─ lib/
+│  │  │  ├─ is-active-path.ts
+│  │  │  └─ navbar-items.ts
+│  │  └─ types/
+│  │     └─ navbar.type.ts
+│  └─ triage/
+│     ├─ components/          # multi-surface feature: one subfolder per surface
+│     │  ├─ agent-log/
+│     │  │  ├─ agent-log-list.tsx
+│     │  │  ├─ agent-log-view.tsx
+│     │  │  ├─ batch-sweep-card.tsx
+│     │  │  └─ index.ts
+│     │  ├─ queue/
+│     │  │  ├─ triage-queue-view.tsx
+│     │  │  ├─ triage-mail-list.tsx
+│     │  │  ├─ triage-mail-row.tsx
+│     │  │  ├─ triage-approval-drawer.tsx
+│     │  │  ├─ triage-filter-tab.tsx
+│     │  │  ├─ triage-labels.tsx
+│     │  │  ├─ triage-briefing-strip.tsx
+│     │  │  ├─ last-sync.tsx
+│     │  │  └─ index.ts
+│     │  └─ tasks/
+│     │     ├─ tasks-view.tsx
+│     │     ├─ task-section-list.tsx
+│     │     ├─ task-row.tsx
+│     │     ├─ tasks-empty-state.tsx
+│     │     └─ index.ts
+│     ├─ data/
+│     │  └─ triage.mocks.ts
+│     ├─ hooks/
+│     │  ├─ use-triage.ts
+│     │  └─ use-triage-selection.ts
+│     ├─ lib/
+│     │  ├─ triage-filter.ts
+│     │  ├─ triage-filter-tabs.ts
+│     │  ├─ triage-priority.ts
+│     │  ├─ triage-queue.ts
+│     │  ├─ triage-task-sections.ts
+│     │  └─ triage-tasks.ts
+│     ├─ providers/
+│     │  └─ triage-provider.tsx
+│     └─ types/
+│        ├─ triage.type.ts
+│        ├─ triage-filter.type.ts
+│        └─ triage-store.type.ts
+├─ hooks/                     # generic hooks only (e.g. use-is-desktop.ts)
+└─ lib/                       # client infrastructure only (auth client, query layer)
+```
+
+### Placement rules (no exceptions)
+
+- A feature folder contains **only** these groups: `components/`, `data/`, `hooks/`, `lib/`, `providers/`, `types/`. No files directly in the feature root, no `common/`, `utils/`, `helpers/`, or other invented folders. If a file fits none of the groups, ask before creating a new one.
+- Choose the group by role, not convenience:
+
+  | File role                                                | Location                                                             |
+  | -------------------------------------------------------- | -------------------------------------------------------------------- |
+  | Next.js route, layout, metadata                          | `app/`                                                               |
+  | Product-wide shell (icons, wrappers, theme, toasts)      | `components/`                                                        |
+  | Domain UI component                                      | `features/<domain>/components/` (or `<surface>/` when multi-surface) |
+  | Domain React context provider                            | `features/<domain>/providers/`                                       |
+  | Domain hook                                              | `features/<domain>/hooks/`                                           |
+  | Selector, filter, derivation, static config, lookup map  | `features/<domain>/lib/`                                             |
+  | Mock/fixture data (`*.mocks.ts`)                         | `features/<domain>/data/`                                            |
+  | Type declarations (`*.type.ts`)                          | `features/<domain>/types/`                                           |
+  | Hook/utility shared by 2+ features (generic, non-domain) | `apps/web/hooks/` or `apps/web/lib/`                                 |
+  | Logic shared by 2+ apps                                  | `packages/<name>`                                                    |
+
+- **Domain code never lives at app level.** `components/`, `hooks/`, and `lib/` at the app root are reserved for shell and infrastructure. Adding `components/inbox/`, `hooks/use-triage-*`, or `lib/triage-*` anywhere outside the owning feature is a review blocker.
+- **Feature naming follows the domain, not the URL.** Folder is the product-domain noun (`triage`, `navigation`), never a route segment (`inbox`). `app/` owns URLs; `features/` owns the domain. Renaming URLs is a product decision and never part of a refactor.
+- **One-way dependency:** `app → features → components/lib/hooks` and `features → @repo/*`. A feature must never import from `app/`. Features may import other features' `components/`, `hooks/`, `lib/`, and `types/` through `@/`, but never another feature's `data/` mocks.
+- **No duplicated domain logic.** If two features need the same selector, hook, or type, it belongs to the feature that owns the concept and the other feature imports it through `@/`. Never copy it, never reach into another feature's mocks, and never park domain logic in `apps/web/lib/` — that folder is infrastructure only.
+- **Create groups only when they exist.** Omit an empty `providers/` or `data/` folder; do not scaffold placeholders.
+- Every new feature gets this exact shape, and every new file must fit the placement table before it is written.
+
+### Group rules
+
+- **`components/`** — presentational UI only. Render props/data passed in or read via a feature hook; no fetching, no derived domain selectors, no route logic. Kebab-case file, PascalCase symbol.
+  - Single-surface feature: components sit directly in `components/` with a `components/index.ts` barrel (`features/navigation`).
+  - Multi-surface feature: one subfolder per surface (`queue/`, `tasks/`, `agent-log/`), each with its own `index.ts` barrel. Do **not** add a catch-all `components/index.ts`; consumers import the surface they need (`@/features/triage/components/queue`).
+  - Sibling imports use `./`; every cross-folder import uses `@/`.
+- **`data/`** — `*.mocks.ts` fixtures only, exported as `SCREAMING_SNAKE_CASE` `_DATA` constants. Private to the owning feature; never imported by another feature or by `app/`. Replace with the query layer as it is built.
+- **`hooks/`** — one hook per file, `<use-thing>.ts`, exported symbol matches the file name (`use-triage.ts` → `useTriage`). Domain data intent and mutations live here, not in components.
+- **`lib/`** — framework-free logic and static config: selectors, derivations, filters, lookup maps (`*_META`), tab/section data. No hooks, providers, or JSX; a static metadata map may import icon components as values. Files are `<domain>-<concern>.ts`; when a file starts serving two surfaces, split it (`triage-queue.ts` vs `triage-tasks.ts`).
+- **`providers/`** — React context only, one provider per file, `<domain>-provider.tsx`, exporting `<Domain>Provider` and its context. State contracts live in `types/<domain>-store.type.ts`.
+- **`types/`** — type declarations only (`import type`, no runtime values). Files are `<domain>.type.ts` or `<domain>-<aspect>.type.ts`.
+- **`app/`** — routes only. `page.tsx` renders a feature view or composes feature components; `layout.tsx` composes layout primitives. No domain selectors, store reads, hook-heavy state, derived state, or component definitions in route files. A route that grows beyond a Suspense boundary plus a single feature view should move that logic into `features/<domain>/components/<surface>/`.
+
 ## Path aliases (required, always start with `@`)
 
 - Never import across directories with relative paths (`../`, `../../`). Only `./sibling` inside the same folder is allowed.
-- Workspace packages: `@repo/ui`, `@repo/eslint-config`, `@repo/typescript-config`, `@repo/db`, `@repo/env`, `@repo/schemas`.
+- Workspace packages: `@repo/ai`, `@repo/db`, `@repo/env`, `@repo/queue`, `@repo/schemas`, `@repo/ui`, `@repo/eslint-config`, `@repo/typescript-config`.
 - Inside an app, `@/` maps to that app's root:
-  - `@/components/email-list`
-  - `@/hooks/use-triage-queue`
-  - `@/lib/api-client`
-  - `@/features/inbox/inbox-filter`
-- Domain code lives in `features/<domain>/`, never in a catch-all `common/` folder. Each feature owns its `*.type.ts` files, pure logic (`inbox-filter.ts`), static config (`inbox-filter-tabs.ts`), and temporary fixtures (`*.mocks.ts`); `components/` stays presentational and imports from `@/features/<domain>/...`. Cross-feature imports are allowed through `@/`, but a feature must not import another feature's fixtures — move shared data to the owning feature or the query layer.
+  - `@/features/triage/components/queue`
+  - `@/features/triage/hooks/use-triage`
+  - `@/features/triage/lib/triage-filter`
+  - `@/components/wrappers/page-wrapper`
+  - `@/hooks/use-is-desktop`
+  - `@/lib/auth-client`
+- Domain code lives only in `features/<domain>/`; the tree, placement table, and group rules above are normative. There is no catch-all `common/`, `utils/`, or `helpers/` folder.
 - `@repo/ui` exports `"."`, each component by name (e.g. `./button`), and `./globals.css`; import components as `@repo/ui/button`.
 - Do not export the `lib` or `hooks` folders from `package.json`; they are internal. Co-locate hooks with the component that uses them and import via `./sibling`.
 - Any new alias must start with `@`, be declared in the relevant `tsconfig.json` `paths` (plus Next config if needed) before first use, and stay consistent across apps.
@@ -115,7 +233,7 @@ pnpm exec turbo run <task> --filter=web
 
 ## Data fetching & errors
 
-- Server state goes through TanStack Query (add the dependency first): typed API calls in `lib/query/api/*`, hooks in `hooks/*`, keys centralized in `lib/query/keys.ts`. Invalidate the relevant keys after mutations.
+- Server state goes through TanStack Query (add the dependency first): typed API calls in `apps/web/lib/query/api/*`, keys centralized in `apps/web/lib/query/keys.ts`. Domain query and mutation hooks live in `features/<domain>/hooks/`; only hooks shared by multiple features live in `apps/web/hooks/`. Invalidate the relevant keys after mutations.
 - Unwrap the API envelope (`{ status, data, message, error }`) in the API layer; components consume typed data, never raw responses.
 - Keep components presentational; data intent and mutations live in hooks.
 - Surface API failures with the shared toast component; never use `window.alert` or `window.confirm`.
@@ -148,7 +266,7 @@ One-way dependency only: `route → controller → service → lib`. Never the r
 - **Never commit automatically.** Do not run `git add`, `git commit`, `git push`, or any other history-changing command unless the user explicitly asks in the current request. Finishing a task is never implicit permission to commit.
 - **"git commit all" / "commit all" means: split the staged changes into logical, grouped commits — never one dump commit.** Each commit must be one coherent unit (a feature, a fix, a config change, docs, a refactor), and each group is staged and committed separately.
 - Inspect `git status` and `git diff` before staging; stage only files belonging to that group.
-- Conventional Commits: `type(scope): summary` — types `feat|fix|chore|docs|refactor|test|build|ci|perf`; scopes `web|server|db|env|schemas|ui|config|repo`, one per package or app (`web` = `apps/web`, `ui` = `packages/ui`, `repo` = root-level/tooling changes spanning nothing specific).
+- Conventional Commits: `type(scope): summary` — types `feat|fix|chore|docs|refactor|test|build|ci|perf`; scopes `web|server|worker|ui|db|env|schemas|ai|queue|config|repo`, one per package or app (`web` = `apps/web`, `ui` = `packages/ui`, `repo` = root-level/tooling changes spanning nothing specific).
 - Never commit secrets or `.env*`. Do not push unless explicitly asked.
 - Only commit when the user explicitly asks.
 
