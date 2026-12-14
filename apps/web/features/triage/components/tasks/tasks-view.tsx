@@ -2,7 +2,7 @@
 
 import { EqualPadding } from "@/components/wrappers/equal-padding";
 import { PageWrapper } from "@/components/wrappers/page-wrapper";
-import { TriageApprovalDrawer } from "@/features/triage/components/queue/triage-approval-drawer";
+import { TriageApprovalDrawer } from "@/features/triage/components/feed/triage-approval-drawer";
 import { toTriageTaskSections } from "@/features/triage/lib/triage-tasks";
 import { useTriage } from "@/features/triage/hooks/use-triage";
 import type { TriageTaskType } from "@/features/triage/types/triage.type";

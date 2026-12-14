@@ -1,6 +1,10 @@
 "use client";
 
-import { TriageLabels } from "@/features/triage/components/queue/triage-labels";
+import { TriageLabels } from "@/features/triage/components/feed/triage-labels";
+import {
+  TRIAGE_CATEGORY_BADGE_META,
+  toTriageCategoryLabel,
+} from "@/features/triage/lib/triage-category";
 import { TRIAGE_PRIORITY_BADGE_META } from "@/features/triage/lib/triage-priority";
 import type { TriageMailType } from "@/features/triage/types/triage.type";
 import { useIsDesktop } from "@/hooks/use-is-desktop";
@@ -24,6 +28,7 @@ import { Textarea } from "@repo/ui/textarea";
 import {
   IconArchive,
   IconCalendarEvent,
+  IconChecklist,
   IconCircleCheck,
   IconSend,
   IconSparkles,
@@ -68,10 +73,19 @@ const TriageApprovalDrawerContent = ({
   const [draft, setDraft] = useState(mail.draft ?? "");
 
   const priority = TRIAGE_PRIORITY_BADGE_META[mail.priority];
+  const category = TRIAGE_CATEGORY_BADGE_META[mail.category];
   const hasDraft = Boolean(mail.draft);
-  const isReplyProposed = mail.action === "REQUIRES_REPLY" || hasDraft;
+  const isReplyProposed = mail.category === "REQUIRES_REPLY";
   const proposedLabel = mail.proposedLabel;
   const hasActionItems = mail.actionItems.length > 0;
+  const actionItemCount = mail.actionItems.length;
+
+  const approveLabel =
+    mail.category === "ACTION_TASK"
+      ? "Approve & add task"
+      : hasDraft
+        ? "Approve draft"
+        : "Approve & archive";
 
   return (
     <div className="flex h-full min-h-0 flex-col">
@@ -81,10 +95,15 @@ const TriageApprovalDrawerContent = ({
         </div>
 
         <div className="min-w-0 flex-1">
-          <div className="flex min-w-0 items-center gap-2">
+          <div className="flex min-w-0 flex-wrap items-center gap-2">
             <SheetTitle className="truncate text-sm font-semibold text-foreground">
               {mail.sender}
             </SheetTitle>
+            <TriageLabels
+              name={toTriageCategoryLabel(mail.category)}
+              variant={category.variant}
+              icon={category.icon}
+            />
             <TriageLabels
               name={priority.label}
               variant={priority.variant}
@@ -228,6 +247,22 @@ const TriageApprovalDrawerContent = ({
                   Edit freely — changes are saved locally when you approve.
                 </p>
               </div>
+            ) : mail.category === "ACTION_TASK" ? (
+              <div className="mt-3 flex items-start gap-2.5 rounded-lg border bg-muted/30 p-3">
+                <IconChecklist className="mt-0.5 size-4 shrink-0 text-primary" />
+                <div>
+                  <p className="text-[13px] font-medium text-foreground">
+                    {actionItemCount > 0
+                      ? `${actionItemCount} extracted ${
+                          actionItemCount === 1 ? "task" : "tasks"
+                        } ready`
+                      : "Deadline tracked as a task"}
+                  </p>
+                  <p className="mt-0.5 text-[11px] text-muted-foreground">
+                    Approving adds this to Tasks and archives the email.
+                  </p>
+                </div>
+              </div>
             ) : proposedLabel ? (
               <div className="mt-3 flex flex-col gap-2">
                 <div className="flex flex-wrap items-center gap-2 rounded-lg border bg-muted/30 p-3">
@@ -243,7 +278,7 @@ const TriageApprovalDrawerContent = ({
                 </div>
                 <div className="flex items-center gap-2 px-1 text-[13px] text-secondary-foreground">
                   <IconCircleCheck className="size-4 shrink-0 text-primary" />
-                  <span>Mark as read</span>
+                  <span>Mark as read and archive</span>
                 </div>
               </div>
             ) : (
@@ -251,7 +286,7 @@ const TriageApprovalDrawerContent = ({
                 <IconCircleCheck className="mt-0.5 size-4 shrink-0 text-primary" />
                 <div>
                   <p className="text-[13px] font-medium text-foreground">
-                    No action required — mark as reviewed
+                    No reply needed — archive on approval
                   </p>
                   <p className="mt-0.5 text-[11px] text-muted-foreground">
                     Sloth will file this email once you approve.
@@ -277,7 +312,7 @@ const TriageApprovalDrawerContent = ({
           className="w-full cursor-pointer sm:flex-[2]"
         >
           <IconSend />
-          {hasDraft ? "Approve & Save Draft to Gmail" : "Approve Action"}
+          {approveLabel}
         </Button>
       </footer>
     </div>

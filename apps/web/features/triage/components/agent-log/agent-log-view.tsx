@@ -2,16 +2,12 @@
 
 import { EqualPadding } from "@/components/wrappers/equal-padding";
 import { PageWrapper } from "@/components/wrappers/page-wrapper";
-import { toBatchLabelCandidates } from "@/features/triage/lib/triage-queue";
 import { useTriage } from "@/features/triage/hooks/use-triage";
-import { useMemo } from "react";
 import { AgentLogList } from "./agent-log-list";
-import { BatchSweepCard } from "./batch-sweep-card";
 
 export const AgentLogView = () => {
-  const { mails, logEntries, batchApproveMails } = useTriage();
+  const { logEntries } = useTriage();
 
-  const candidates = useMemo(() => toBatchLabelCandidates(mails), [mails]);
   const approvedCount = logEntries.filter(
     (entry) => entry.status === "approved",
   ).length;
@@ -27,11 +23,6 @@ export const AgentLogView = () => {
       }
     >
       <div className="flex w-full flex-col gap-4 border-t p-3 md:p-6">
-        <BatchSweepCard
-          candidates={candidates}
-          onBatchApprove={batchApproveMails}
-        />
-
         <section className="w-full overflow-hidden rounded-xl border">
           <header className="flex items-center justify-between gap-3 border-b bg-muted/20 p-4">
             <h2 className="text-[11px] font-semibold tracking-wide text-secondary-foreground uppercase">

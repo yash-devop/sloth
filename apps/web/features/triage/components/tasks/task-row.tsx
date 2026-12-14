@@ -1,6 +1,6 @@
 "use client";
 
-import { TriageLabels } from "@/features/triage/components/queue/triage-labels";
+import { TriageLabels } from "@/features/triage/components/feed/triage-labels";
 import type { TriageTaskType } from "@/features/triage/types/triage.type";
 import { Button } from "@repo/ui/button";
 import { Checkbox } from "@repo/ui/checkbox";

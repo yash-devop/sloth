@@ -1,18 +1,12 @@
-"use client";
-
-import { Button } from "@repo/ui/button";
 import { cn } from "@repo/ui/cn";
-import { IconChecks } from "@tabler/icons-react";
 
 export const TriageBriefingStrip = ({
   requiresReply,
-  readyToLabel,
-  onBatchApprove,
+  readyToArchive,
   className,
 }: {
   requiresReply: number;
-  readyToLabel: number;
-  onBatchApprove?: () => void;
+  readyToArchive: number;
   className?: string;
 }) => (
   <div
@@ -34,17 +28,8 @@ export const TriageBriefingStrip = ({
       <span aria-hidden className="px-1.5 text-border">
         ·
       </span>
-      <span className="font-medium text-foreground">{readyToLabel}</span>{" "}
-      low-risk to label
+      <span className="font-medium text-foreground">{readyToArchive}</span>{" "}
+      ready to archive
     </p>
-    <Button
-      variant="ghost"
-      size="xs"
-      onClick={onBatchApprove}
-      className="shrink-0 cursor-pointer text-secondary-foreground hover:text-foreground"
-    >
-      <IconChecks />
-      Batch approve
-    </Button>
   </div>
 );

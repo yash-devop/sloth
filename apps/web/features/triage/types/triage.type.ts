@@ -1,11 +1,8 @@
-import type { EmailCategoryType, EmailPriorityType } from "@repo/schemas";
-
-export type EmailActionBadgeType =
-  "REQUIRES_REPLY" | "DUE_TODAY" | "DUE_TOMORROW" | "OVERDUE";
+import type { EmailPriorityType, EmailTriageCategoryType } from "@repo/schemas";
 
 export type TriageActionStatusType = "pending" | "approved" | "rejected";
 
-/** Bucket used by the Tasks view, authored on the fixture instead of parsed. */
+/** Group used by the Tasks view, authored on the fixture instead of parsed. */
 export type TriageTaskDueGroupType = "today" | "upcoming" | "none";
 
 export type TriageActionItemType = {
@@ -39,14 +36,16 @@ export type TriageMailType = {
   proposedLabel?: string;
   /** Human-readable deadline pill, e.g. `Due 5:00 PM` or `Thu Interview`. */
   deadline?: string;
+  /** Group for deadline-only tasks, i.e. mails with a deadline but no items. */
+  deadlineGroup?: TriageTaskDueGroupType;
   time: string;
   /** Sortable timestamp behind `time`; used for oldest-first ordering. */
   receivedAt: string;
   unread: boolean;
-  category: EmailCategoryType;
+  /** PRD category; drives the row badge, filter tabs and the prepared action. */
+  category: EmailTriageCategoryType;
   priority: EmailPriorityType;
-  action?: EmailActionBadgeType;
-  /** Local triage decision; resolved mail leaves the pending queue. */
+  /** Local triage decision; resolved mail leaves the pending feed. */
   actionStatus: TriageActionStatusType;
   /** Completion of a deadline-only task, i.e. a mail with no extracted items. */
   isDeadlineTaskCompleted?: boolean;

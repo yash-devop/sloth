@@ -11,29 +11,30 @@ import {
 
 type ActiveTriageFilterType = Exclude<TriageFilterValueType, "all">;
 
-/**
- * Action signal lives on the `action` badge for now; when the API exposes
- * `requiresReply` / `deadline` these two selectors are the only things to swap.
- */
+/** Category predicates follow the PRD enum; no other classification is consulted. */
 export const isReplyRequired = (mail: TriageMailType) =>
-  mail.action === "REQUIRES_REPLY";
+  mail.category === "REQUIRES_REPLY";
 
-export const hasDeadline = (mail: TriageMailType) =>
-  mail.action === "DUE_TODAY" ||
-  mail.action === "DUE_TOMORROW" ||
-  mail.action === "OVERDUE";
+export const isTaskMail = (mail: TriageMailType) =>
+  mail.category === "ACTION_TASK";
 
+export const isNoiseMail = (mail: TriageMailType) => mail.category === "NOISE";
+
+/** FYI and NOISE both resolve to ARCHIVE, so neither needs a human reply. */
+export const isArchiveableMail = (mail: TriageMailType) =>
+  mail.category === "FYI" || mail.category === "NOISE";
+
+/** Categories that need a decision: reply now or extract a task. */
 export const isDecisionNeeded = (mail: TriageMailType) =>
-  isReplyRequired(mail) || hasDeadline(mail);
+  !isArchiveableMail(mail);
 
 const FILTER_PREDICATES: Record<
   ActiveTriageFilterType,
   (mail: TriageMailType) => boolean
 > = {
   requires_reply: isReplyRequired,
-  deadline: hasDeadline,
-  important: (mail) => mail.priority === "URGENT" || mail.priority === "HIGH",
-  unread: (mail) => mail.unread,
+  tasks: isTaskMail,
+  noise: isNoiseMail,
 };
 
 const priorityRank = (priority: EmailPriorityType) =>
@@ -82,7 +83,7 @@ export const filterTriageMails = (
 
 /**
  * A specific filter renders one flat, prioritised list. `all` splits into the
- * two action buckets: things that need a human decision, and the rest.
+ * two PRD outcomes: things that need a human decision, and things to archive.
  */
 export const toTriageSections = (
   mails: TriageMailType[],
@@ -101,12 +102,9 @@ export const toTriageSections = (
       mails: filterTriageMails(mails.filter(isDecisionNeeded), "all"),
     },
     {
-      id: "ready-to-label",
-      label: "Ready to Label & Clear",
-      mails: filterTriageMails(
-        mails.filter((mail) => !isDecisionNeeded(mail)),
-        "all",
-      ),
+      id: "ready-to-archive",
+      label: "Ready to Archive",
+      mails: filterTriageMails(mails.filter(isArchiveableMail), "all"),
     },
   ];
 };

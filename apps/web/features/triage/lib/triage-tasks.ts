@@ -1,10 +1,11 @@
 import type {
   TriageActionItemType,
   TriageMailType,
+  TriageTaskDueGroupType,
   TriageTaskSectionType,
   TriageTaskType,
 } from "@/features/triage/types/triage.type";
-import { isPendingMail } from "./triage-queue";
+import { isPendingMail } from "./triage-feed";
 import { TRIAGE_TASK_SECTIONS_DATA } from "./triage-task-sections";
 
 const toActionItemTask = (
@@ -23,10 +24,8 @@ const toActionItemTask = (
 });
 
 /** A mail can carry a deadline without a cleanly extracted item. */
-const toDeadlineGroup = (mail: TriageMailType) =>
-  mail.action === "DUE_TODAY" || mail.action === "OVERDUE"
-    ? "today"
-    : "upcoming";
+const toDeadlineGroup = (mail: TriageMailType): TriageTaskDueGroupType =>
+  mail.deadlineGroup ?? (mail.deadline ? "upcoming" : "none");
 
 const toDeadlineTask = (mail: TriageMailType): TriageTaskType => ({
   id: `task-${mail.id}-deadline`,
@@ -51,7 +50,7 @@ export const toTriageTasks = (mails: TriageMailType[]): TriageTaskType[] =>
     return [toDeadlineTask(mail)];
   });
 
-/** Task groups in display order; empty buckets are dropped. */
+/** Task groups in display order; empty groups are dropped. */
 export const toTriageTaskSections = (
   mails: TriageMailType[],
 ): TriageTaskSectionType[] => {

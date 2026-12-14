@@ -1,4 +1,5 @@
 import type { TriageMailSectionType } from "@/features/triage/types/triage.type";
+import type { TriageMailType } from "@/features/triage/types/triage.type";
 import { EqualPadding } from "@/components/wrappers/equal-padding";
 import { TriageMailRow } from "./triage-mail-row";
 
@@ -8,12 +9,14 @@ export const TriageMailList = ({
   activeMailId,
   onToggleMail,
   onOpenMail,
+  onExecuteAction,
 }: {
   sections: TriageMailSectionType[];
   selectedIds: string[];
   activeMailId: string | null;
   onToggleMail: (id: string) => void;
   onOpenMail: (id: string) => void;
+  onExecuteAction: (mail: TriageMailType) => void;
 }) => {
   const hasRows = sections.some((section) => section.mails.length > 0);
 
@@ -51,6 +54,7 @@ export const TriageMailList = ({
                   isActive={mail.id === activeMailId}
                   onSelectedChange={() => onToggleMail(mail.id)}
                   onOpenMail={onOpenMail}
+                  onExecuteAction={onExecuteAction}
                 />
               ))}
             </div>

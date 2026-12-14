@@ -8,7 +8,7 @@ import { useNavbarItems } from "@/features/navigation/hooks/use-navbar-items";
 import {
   LastSyncSection,
   SyncIconButton,
-} from "@/features/triage/components/queue/last-sync";
+} from "@/features/triage/components/feed/last-sync";
 import { Button } from "@repo/ui";
 import { Avatar, AvatarFallback, AvatarImage } from "@repo/ui/avatar";
 import { cn } from "@repo/ui/cn";

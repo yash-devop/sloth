@@ -6,6 +6,8 @@ import { useTriageSelection } from "@/features/triage/hooks/use-triage-selection
 import { useTriage } from "@/features/triage/hooks/use-triage";
 import {
   countTriageFilters,
+  isArchiveableMail,
+  isNoiseMail,
   isReplyRequired,
   parseTriageFilter,
   toTriageSections,
@@ -14,7 +16,8 @@ import { TRIAGE_FILTER_TABS_DATA } from "@/features/triage/lib/triage-filter-tab
 import {
   findNextPendingMailId,
   isPendingMail,
-} from "@/features/triage/lib/triage-queue";
+} from "@/features/triage/lib/triage-feed";
+import type { TriageMailType } from "@/features/triage/types/triage.type";
 import { Checkbox, Tabs, TabsList } from "@repo/ui";
 import { Carousel, CarouselContent, CarouselItem } from "@repo/ui/carousel";
 import {
@@ -25,12 +28,13 @@ import {
 import { IconSearch } from "@tabler/icons-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { TotalEmails } from "./last-sync";
+import { NoiseArchiveBar } from "./noise-archive-bar";
 import { TriageApprovalDrawer } from "./triage-approval-drawer";
 import { TriageBriefingStrip } from "./triage-briefing-strip";
 import { TriageMobileTab, TriageTabTrigger } from "./triage-filter-tab";
 import { TriageMailList } from "./triage-mail-list";
 
-export const TriageQueueView = () => {
+export const TriageFeedView = () => {
   const searchParams = useSearchParams();
   const pathname = usePathname();
   const { replace } = useRouter();
@@ -43,6 +47,7 @@ export const TriageQueueView = () => {
     closeDrawer,
     approveMail,
     rejectMail,
+    batchApproveMails,
     toggleTask,
   } = useTriage();
 
@@ -59,12 +64,22 @@ export const TriageQueueView = () => {
     count: filterCounts[tab.value],
   }));
   const sections = toTriageSections(pendingMails, activeFilter);
-  const queueMails = sections.flatMap((section) => section.mails);
+  const visibleMails = sections.flatMap((section) => section.mails);
 
   const requiresReplyCount = pendingMails.filter(isReplyRequired).length;
-  const readyToLabelCount = pendingMails.filter(
-    (mail) => !mail.action && mail.priority === "LOW",
-  ).length;
+  const readyToArchiveCount = pendingMails.filter(isArchiveableMail).length;
+  const noiseMailIds = pendingMails.filter(isNoiseMail).map((mail) => mail.id);
+
+  const handleExecuteAction = (mail: TriageMailType) => {
+    if (isReplyRequired(mail)) {
+      openMail(mail.id);
+      return;
+    }
+
+    approveMail(mail.id);
+  };
+
+  const handleArchiveAllNoise = () => batchApproveMails(noiseMailIds);
 
   const handleFilters = (filter: string) => {
     const params = new URLSearchParams(searchParams);
@@ -74,7 +89,7 @@ export const TriageQueueView = () => {
   };
 
   const handleApprove = (mailId: string, draft?: string) => {
-    const nextMailId = findNextPendingMailId(queueMails, mailId);
+    const nextMailId = findNextPendingMailId(visibleMails, mailId);
 
     approveMail(mailId, draft);
 
@@ -87,7 +102,7 @@ export const TriageQueueView = () => {
   };
 
   const handleReject = (mailId: string) => {
-    const nextMailId = findNextPendingMailId(queueMails, mailId);
+    const nextMailId = findNextPendingMailId(visibleMails, mailId);
 
     rejectMail(mailId);
 
@@ -182,14 +197,21 @@ export const TriageQueueView = () => {
         <h1 className="sr-only">Triage</h1>
         <TriageBriefingStrip
           requiresReply={requiresReplyCount}
-          readyToLabel={readyToLabelCount}
+          readyToArchive={readyToArchiveCount}
         />
+        {activeFilter === "noise" && noiseMailIds.length > 0 ? (
+          <NoiseArchiveBar
+            count={noiseMailIds.length}
+            onArchiveAll={handleArchiveAllNoise}
+          />
+        ) : null}
         <TriageMailList
           sections={sections}
           selectedIds={selectedIds}
           activeMailId={isDrawerOpen ? (selectedMail?.id ?? null) : null}
           onToggleMail={toggle}
           onOpenMail={openMail}
+          onExecuteAction={handleExecuteAction}
         />
 
         {/* Add Empty states */}

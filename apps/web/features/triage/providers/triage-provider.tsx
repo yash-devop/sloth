@@ -4,7 +4,10 @@ import {
   TRIAGE_AGENT_LOG_DATA,
   TRIAGE_MAILS_DATA,
 } from "@/features/triage/data/triage.mocks";
-import { toTriageLogEntry } from "@/features/triage/lib/triage-queue";
+import {
+  toActionLabel,
+  toTriageLogEntry,
+} from "@/features/triage/lib/triage-feed";
 import type { TriageStoreType } from "@/features/triage/types/triage-store.type";
 import type {
   TriageLogEntryType,
@@ -84,12 +87,7 @@ export const TriageProvider = ({ children }: { children: ReactNode }) => {
       }
 
       toast({
-        title:
-          draft !== undefined
-            ? "Draft saved to Gmail"
-            : mail.proposedLabel
-              ? "Label applied"
-              : "Marked as reviewed",
+        title: toActionLabel(mail, draft),
         type: "success",
       });
     },
@@ -112,7 +110,7 @@ export const TriageProvider = ({ children }: { children: ReactNode }) => {
         appendLogEntries([toTriageLogEntry(mail, "rejected", nextLogId())]);
       }
 
-      toast({ title: "Rejected — removed from the queue", type: "info" });
+      toast({ title: "Rejected — removed from the feed", type: "info" });
     },
     [appendLogEntries, mails, nextLogId],
   );
@@ -142,8 +140,8 @@ export const TriageProvider = ({ children }: { children: ReactNode }) => {
       toast({
         title:
           approvedMails.length === 1
-            ? "1 label applied"
-            : `${approvedMails.length} labels applied`,
+            ? "1 email archived"
+            : `${approvedMails.length} emails archived`,
         type: "success",
       });
     },
