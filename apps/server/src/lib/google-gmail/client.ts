@@ -3,7 +3,7 @@ import type {
   GmailClientType,
   GmailCredentialsType,
   RefreshedGmailTokensType,
-} from "./client.type";
+} from "./client.types";
 
 /**
  * Builds a Gmail client from raw credentials. Token persistence is the

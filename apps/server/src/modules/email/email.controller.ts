@@ -43,7 +43,7 @@ export const emailController = {
   summary: async (
     req: Request<unknown, unknown, unknown, EmailInboxSummaryQueryType>,
     res: Response,
-  ) => {
+  ): Promise<void> => {
     const data = await emailService.summary(req.user.id, req.query);
 
     okResponse(res, data, "Counted successfully");

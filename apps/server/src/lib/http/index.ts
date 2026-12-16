@@ -1,9 +1,6 @@
+import type { ApiEnvelopeType, ErrorCodeType } from "@repo/schemas";
 import type { Response } from "express";
-import type {
-  ApiEnvelopeType,
-  ApiResponseType,
-  ErrorCodeType,
-} from "@/types/http.type";
+import type { ApiResponseType } from "@/types/http.types";
 
 const send = <T>(
   res: ApiResponseType<T>,
@@ -24,12 +21,6 @@ export const okResponse = <T>(
   data: T,
   message: string = "Ok",
 ): ApiResponseType<T> => send(res, 200, data, message);
-
-export const createdResponse = <T>(
-  res: Response<ApiEnvelopeType<T>>,
-  data: T,
-  message: string = "Created",
-): ApiResponseType<T> => send(res, 201, data, message);
 
 export const errorResponse = (
   res: Response<ApiEnvelopeType<null>>,

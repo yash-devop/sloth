@@ -1,5 +1,5 @@
+import type { ZodType } from "@repo/schemas";
 import type { NextFunction, Request, Response } from "express";
-import { ZodType } from "zod";
 
 export const validateBodyMiddleware = <T>(schema: ZodType<T>) => {
   return (

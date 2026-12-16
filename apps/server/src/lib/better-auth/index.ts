@@ -1,19 +1,16 @@
 import { prisma } from "@repo/db";
 import { serverEnv } from "@repo/env/server-env";
-import { betterAuth } from "better-auth";
+import { betterAuth, type Account } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
 import { accountsService } from "@/modules/accounts/accounts.service";
 import { emailSyncService } from "@/modules/email-sync/email-sync.service";
 import { allowedOrigins } from "@/lib/cors";
-import type { OAuthAccountType } from "./index.type";
 
 /**
  * Links the mailbox after an OAuth link. Failures are logged instead of
  * thrown: a mail-sync problem must never block the sign-in flow.
  */
-const handleAccountLinked = async (
-  account: OAuthAccountType,
-): Promise<void> => {
+const handleAccountLinked = async (account: Account): Promise<void> => {
   try {
     const gmailAccount = await accountsService.linkGmailAccount(account);
 

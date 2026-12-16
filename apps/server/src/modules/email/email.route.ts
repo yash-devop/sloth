@@ -20,16 +20,18 @@ emailRouter.get(
   emailController.getEmails,
 );
 
+emailRouter.get(
+  "/emails/summary",
+  validateQueryMiddleware(emailInboxSummaryQuerySchema),
+  emailController.summary,
+);
+
 emailRouter.post(
   "/emails/analyze",
   validateBodyMiddleware(emailAnalyzeSchema),
   emailController.analyzeEmails,
 );
-emailRouter.get(
-  "/inbox/summary",
-  validateQueryMiddleware(emailInboxSummaryQuerySchema),
-  emailController.summary,
-);
+
 emailRouter.get(
   "/emails/:id",
   validateParamsMiddleware(emailIdSchema),

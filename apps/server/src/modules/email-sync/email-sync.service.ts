@@ -1,14 +1,16 @@
 import { prisma } from "@repo/db";
-import type { EmailSyncType } from "@repo/schemas";
+import type { EmailSyncResultType, EmailSyncType } from "@repo/schemas";
+import { AppError } from "@/errors/app-error";
 import { isInvalidGrant } from "@/lib/google-gmail/errors";
 import {
   fetchGmailMessage,
   listGmailMessageIds,
 } from "@/lib/google-gmail/sync";
-import { AppError } from "@/middlewares/error.middleware";
 import { accountsService } from "@/modules/accounts/accounts.service";
-import { emailAnalysisService } from "@/modules/email/email-analysis.service";
-import type { SyncGmailResultType } from "./email-sync.types";
+import {
+  ANALYZE_BATCH_SIZE,
+  emailAnalysisService,
+} from "@/modules/email/email-analysis.service";
 
 const DEFAULT_QUERY = "in:inbox";
 const DEFAULT_MAX_RESULTS = 100;
@@ -23,7 +25,10 @@ const syncing = new Set<string>();
 /** Queueing is best-effort: a failed enqueue must not fail the sync. */
 const queueAnalysis = (userId: string, gmailAccountId: string): void => {
   void emailAnalysisService
-    .enqueuePending(userId, { gmailAccountId })
+    .enqueuePending(userId, {
+      gmailAccountId,
+      limit: ANALYZE_BATCH_SIZE,
+    })
     .catch((error: unknown) => {
       console.error("Failed to enqueue email analysis", error);
     });
@@ -41,7 +46,7 @@ export const emailSyncService = {
       query = DEFAULT_QUERY,
       maxResults = DEFAULT_MAX_RESULTS,
     }: EmailSyncType,
-  ): Promise<SyncGmailResultType> => {
+  ): Promise<EmailSyncResultType> => {
     const { gmailClient, account } =
       await accountsService.getAuthorizedGmailClient(userId, gmailAccountId);
 

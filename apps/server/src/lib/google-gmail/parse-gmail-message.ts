@@ -1,5 +1,5 @@
 import { gmail_v1 } from "googleapis";
-import type { ParsedGmailEmailType } from "./parse-gmail-message.type";
+import type { ParsedGmailEmailType } from "./parse-gmail-message.types";
 
 const decodeQuotedPrintableBytes = (value: string): Buffer =>
   Buffer.from(

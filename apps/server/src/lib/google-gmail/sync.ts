@@ -1,14 +1,15 @@
+import type { EmailSyncType } from "@repo/schemas";
 import type { gmail_v1 } from "googleapis";
-import type { ParsedGmailEmailType } from "./parse-gmail-message.type";
 import { parseGmailMessage } from "./parse-gmail-message";
+import type { ParsedGmailEmailType } from "./parse-gmail-message.types";
 
 const DEFAULT_QUERY = "in:inbox";
 const DEFAULT_MAX_RESULTS = 100;
 
-type ListGmailMessageIdsOptionsType = {
-  query?: string;
-  maxResults?: number;
-};
+type ListGmailMessageIdsOptionsType = Pick<
+  EmailSyncType,
+  "query" | "maxResults"
+>;
 
 export const listGmailMessageIds = async (
   gmailClient: gmail_v1.Gmail,

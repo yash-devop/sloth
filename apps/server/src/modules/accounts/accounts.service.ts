@@ -1,16 +1,16 @@
 import { prisma } from "@repo/db";
 import { serverEnv } from "@repo/env/server-env";
-import type { OAuthAccountType } from "@/lib/better-auth/index.type";
+import type { AccountSummaryType } from "@repo/schemas";
+import type { Account } from "better-auth";
+import { AppError } from "@/errors/app-error";
 import { createGmailClient } from "@/lib/google-gmail/client";
-import { AppError } from "@/middlewares/error.middleware";
 import type {
-  AccountType,
   AuthorizedGmailClientType,
   GmailAccountType,
-} from "./accounts.service.type";
+} from "./accounts.types";
 
 export const accountsService = {
-  list: async (userId: string): Promise<AccountType[]> =>
+  list: async (userId: string): Promise<AccountSummaryType[]> =>
     prisma.gmailAccount.findMany({
       where: { userId },
       orderBy: { createdAt: "asc" },
@@ -42,7 +42,7 @@ export const accountsService = {
    * for other providers and unknown users so callers can skip linking.
    */
   linkGmailAccount: async (
-    account: OAuthAccountType,
+    account: Account,
   ): Promise<GmailAccountType | null> => {
     if (account.providerId !== "google") return null;
 

@@ -6,7 +6,7 @@ import { errorResponse } from "@/lib/http";
 import { auth } from "@/lib/better-auth";
 import { corsConfig } from "@/lib/cors";
 import { errorMiddleware } from "@/middlewares/error.middleware";
-import { versionRouter } from "@/modules/version.route";
+import { versionRouter } from "@/modules/version/version.route";
 
 const app = express();
 

@@ -3,12 +3,10 @@ import { authMiddleware } from "@/middlewares/auth.middleware";
 import { accountsRouter } from "@/modules/accounts/accounts.route";
 import { emailSyncRouter } from "@/modules/email-sync/email-sync.route";
 import { emailRouter } from "@/modules/email/email.route";
-import { triageRouter } from "@/modules/triage/triage.route";
 
 const v1Router = Router() as Router;
 
 v1Router.use(authMiddleware);
-v1Router.use(triageRouter);
 v1Router.use(emailRouter);
 v1Router.use(emailSyncRouter);
 v1Router.use(accountsRouter);

@@ -1,23 +1,31 @@
 import { prisma } from "@repo/db";
 import type {
+  EmailDetailType,
   EmailInboxSummaryQueryType,
   EmailListQueryType,
-  EmailTriageCategoryType,
-} from "@repo/schemas";
-import { AppError } from "@/middlewares/error.middleware";
-import type {
-  EmailDetailType,
   EmailSummaryType,
+  EmailTriageCategoryType,
   InboxSummaryType,
-} from "./email.types";
+} from "@repo/schemas";
+import { AppError } from "@/errors/app-error";
 
 export const emailService = {
   list: async (
     userId: string,
-    { gmailAccountId, limit, category, q, status }: EmailListQueryType,
+    {
+      gmailAccountId,
+      limit,
+      category,
+      preparedAction,
+      actionStatus,
+      q,
+      status,
+    }: EmailListQueryType,
   ): Promise<EmailSummaryType[]> => {
     const analysisWhere = {
       ...(category ? { category } : {}),
+      ...(preparedAction ? { preparedAction } : {}),
+      ...(actionStatus ? { actionStatus } : {}),
     };
 
     const where = {
@@ -81,7 +89,15 @@ export const emailService = {
         labels: true,
         status: true,
         receivedAt: true,
-        emailAnalysis: true,
+        emailAnalysis: {
+          select: {
+            category: true,
+            preparedAction: true,
+            summary: true,
+            taskTitle: true,
+            dueDate: true,
+          },
+        },
       },
     });
 
