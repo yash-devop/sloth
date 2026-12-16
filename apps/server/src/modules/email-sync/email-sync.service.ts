@@ -7,11 +7,8 @@ import {
 } from "@/lib/google-gmail/sync";
 import { AppError } from "@/middlewares/error.middleware";
 import { accountsService } from "@/modules/accounts/accounts.service";
-import { emailAnalysisService } from "./email-analysis.service";
-import type {
-  SyncEmailsOptionsType,
-  SyncGmailResultType,
-} from "./email-sync.service.type";
+import { emailAnalysisService } from "@/modules/email/email-analysis.service";
+import type { SyncGmailResultType } from "./email-sync.types";
 
 const DEFAULT_QUERY = "in:inbox";
 const DEFAULT_MAX_RESULTS = 100;
@@ -23,14 +20,27 @@ const INITIAL_MAX_RESULTS = 200;
 // the work until `lastEmailSyncAt` is set.
 const syncing = new Set<string>();
 
+/** Queueing is best-effort: a failed enqueue must not fail the sync. */
+const queueAnalysis = (userId: string, gmailAccountId: string): void => {
+  void emailAnalysisService
+    .enqueuePending(userId, { gmailAccountId })
+    .catch((error: unknown) => {
+      console.error("Failed to enqueue email analysis", error);
+    });
+};
+
 export const emailSyncService = {
+  /**
+   * Pulls the requested messages out of Gmail, upserts them, then queues the
+   * new ones for triage.
+   */
   syncEmails: async (
     userId: string,
     {
       gmailAccountId,
       query = DEFAULT_QUERY,
       maxResults = DEFAULT_MAX_RESULTS,
-    }: SyncEmailsOptionsType,
+    }: EmailSyncType,
   ): Promise<SyncGmailResultType> => {
     const { gmailClient, account } =
       await accountsService.getAuthorizedGmailClient(userId, gmailAccountId);
@@ -114,10 +124,13 @@ export const emailSyncService = {
       data: { lastEmailSyncAt: new Date() },
     });
 
+    queueAnalysis(userId, account.id);
+
     return { fetched: messageIds.length, saved, failed };
   },
 
-  startInitial: (userId: string, gmailAccountId: string): void => {
+  /** First sync after a mailbox is connected; runs in the background. */
+  startInitialSync: (userId: string, gmailAccountId: string): void => {
     if (syncing.has(gmailAccountId)) return;
 
     syncing.add(gmailAccountId);
@@ -128,29 +141,11 @@ export const emailSyncService = {
         query: INITIAL_QUERY,
         maxResults: INITIAL_MAX_RESULTS,
       })
-      .then(() =>
-        emailAnalysisService.enqueuePending(userId, { gmailAccountId }),
-      )
       .catch((error: unknown) => {
         console.error("Initial Gmail sync failed", error);
       })
       .finally(() => {
         syncing.delete(gmailAccountId);
       });
-  },
-
-  syncNow: async (
-    userId: string,
-    input: EmailSyncType,
-  ): Promise<SyncGmailResultType> => {
-    const result = await emailSyncService.syncEmails(userId, input);
-
-    void emailAnalysisService
-      .enqueuePending(userId, { gmailAccountId: input.gmailAccountId })
-      .catch((error: unknown) => {
-        console.error("Failed to enqueue email analysis", error);
-      });
-
-    return result;
   },
 };

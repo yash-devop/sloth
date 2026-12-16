@@ -3,7 +3,7 @@ import { serverEnv } from "@repo/env/server-env";
 import { betterAuth } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
 import { accountsService } from "@/modules/accounts/accounts.service";
-import { emailSyncService } from "@/modules/email/email-sync.service";
+import { emailSyncService } from "@/modules/email-sync/email-sync.service";
 import { allowedOrigins } from "@/lib/cors";
 import type { OAuthAccountType } from "./index.type";
 
@@ -18,7 +18,7 @@ const handleAccountLinked = async (
     const gmailAccount = await accountsService.linkGmailAccount(account);
 
     if (gmailAccount && !gmailAccount.lastEmailSyncAt) {
-      emailSyncService.startInitial(account.userId, gmailAccount.id);
+      emailSyncService.startInitialSync(account.userId, gmailAccount.id);
     }
   } catch (error) {
     console.error("Failed to sync Gmail account", error);

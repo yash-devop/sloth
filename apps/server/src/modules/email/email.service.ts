@@ -2,15 +2,14 @@ import { prisma } from "@repo/db";
 import type {
   EmailInboxSummaryQueryType,
   EmailListQueryType,
-  EmailSyncType,
+  EmailTriageCategoryType,
 } from "@repo/schemas";
 import { AppError } from "@/middlewares/error.middleware";
 import type {
   EmailDetailType,
   EmailSummaryType,
   InboxSummaryType,
-} from "./email.service.type";
-import { emailSyncService } from "./email-sync.service";
+} from "./email.types";
 
 export const emailService = {
   list: async (
@@ -93,17 +92,13 @@ export const emailService = {
     return email;
   },
 
-  sync: async (userId: string, input: EmailSyncType) => {
-    return emailSyncService.syncNow(userId, input);
-  },
-
   summary: async (
     userId: string,
     { gmailAccountId }: EmailInboxSummaryQueryType,
   ): Promise<InboxSummaryType> => {
     const last24Hours = new Date(Date.now() - 24 * 60 * 60 * 1000);
 
-    const countByCategory = (category: "REQUIRES_REPLY" | "ACTION_TASK" | "NOISE") =>
+    const countByCategory = (category: EmailTriageCategoryType) =>
       prisma.email.count({
         where: {
           userId,
