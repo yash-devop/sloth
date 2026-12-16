@@ -6,6 +6,12 @@ import {
   emailTriageCategorySchema,
 } from "./common";
 
+/**
+ * v1 links one mailbox per user (`GmailAccount.userId` is unique). The
+ * `gmailAccountId` parameters are kept for forward compatibility and resolve
+ * to that mailbox when omitted.
+ */
+
 export const emailIdSchema = z.object({
   id: z.string().min(1),
 });
@@ -96,3 +102,61 @@ export const emailClassificationResponseSchema = z.object({
 export type EmailClassificationResponseType = z.infer<
   typeof emailClassificationResponseSchema
 >;
+
+/**
+ * Response contracts. The server derives these types for its handlers and the
+ * client parses responses with the same schemas, so dates arrive as ISO
+ * strings and are coerced back to `Date` by the parser.
+ */
+
+/** Analysis columns exposed in the feed list. */
+export const emailAnalysisSummarySchema = z.object({
+  category: emailTriageCategorySchema,
+  preparedAction: emailPreparedActionSchema,
+  summary: z.string(),
+  taskTitle: z.string().nullable(),
+  dueDate: z.coerce.date().nullable(),
+});
+
+export type EmailAnalysisSummaryType = z.infer<
+  typeof emailAnalysisSummarySchema
+>;
+
+export const emailSummarySchema = z.object({
+  id: z.string(),
+  threadId: z.string().nullable(),
+  sender: z.string(),
+  subject: z.string(),
+  snippet: z.string().nullable(),
+  labels: z.array(z.string()),
+  status: emailStatusSchema,
+  receivedAt: z.coerce.date(),
+  emailAnalysis: emailAnalysisSummarySchema.nullable(),
+});
+
+export type EmailSummaryType = z.infer<typeof emailSummarySchema>;
+
+export const emailDetailSchema = emailSummarySchema.extend({
+  recipients: z.array(z.string()),
+  body: z.string(),
+  html: z.string().nullable(),
+});
+
+export type EmailDetailType = z.infer<typeof emailDetailSchema>;
+
+export const emailSyncResultSchema = z.object({
+  fetched: z.number().int().nonnegative(),
+  saved: z.number().int().nonnegative(),
+  failed: z.number().int().nonnegative(),
+});
+
+export type EmailSyncResultType = z.infer<typeof emailSyncResultSchema>;
+
+export const inboxSummarySchema = z.object({
+  new: z.number().int().nonnegative(),
+  requiresReply: z.number().int().nonnegative(),
+  tasks: z.number().int().nonnegative(),
+  noise: z.number().int().nonnegative(),
+});
+
+export type InboxSummaryType = z.infer<typeof inboxSummarySchema>;
