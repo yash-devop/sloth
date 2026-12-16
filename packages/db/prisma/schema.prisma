@@ -18,6 +18,7 @@ model User {
   accounts      Account[]
   sessions      Session[]
   userEmails    Email[]
+  action_tasks   ActionTask[]
   gmailAccounts GmailAccount?
 
   @@map("user")

@@ -5,10 +5,30 @@ enum EmailStatus {
   FAILED
 }
 
+enum Category {
+  REQUIRES_REPLY
+  ACTION_TASK
+  FYI
+  NOISE
+}
+
+enum PreparedAction {
+  SEND_REPLY
+  CREATE_TASK
+  ARCHIVE
+}
+
+enum ActionStatus {
+  PENDING
+  APPROVED
+  DISMISSED
+}
+
 model Email {
   id             String      @id @default(cuid())
   gmailMessageId String
   threadId       String?
+  historyId      String
   messageIdHeader String?
   sender         String
   recipients     String[]    @default([])
@@ -36,21 +56,22 @@ model Email {
 
 model EmailAnalysis {
   id            String   @id @default(cuid())
-  category      String
-  priority      String
-  requiresReply Boolean
-  intent        String
+  category      Category
+  preparedAction PreparedAction
   summary       String   @db.Text
-  actionItems   String[]
-  deadlines     String[]
-  suggestedTone String
+  reasoning     String
   replyDraft    String?  @db.Text
+  taskTitle     String?
+  dueDate       DateTime?
+  actionStatus  ActionStatus @default(PENDING)
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
   emailId String @unique
   email   Email  @relation(fields: [emailId], references: [id], onDelete: Cascade)
+  actionTask ActionTask?
 
   @@map("email_analysis")
+  @@index([actionStatus])
 }

@@ -1,0 +1,20 @@
+model ActionTask {
+    id String @id @default(cuid())
+    title String
+    dueDate DateTime?
+    isCompleted Boolean @default(false)
+
+    userId String
+    gmailThreadId String?
+    emailAnalysisId String? @unique
+    user User @relation(fields:[userId], references: [id], onDelete: Cascade)
+
+    emailAnalysis EmailAnalysis? @relation(fields: [emailAnalysisId], references: [id], onDelete: SetNull)
+
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+
+    @@map("action_task")
+
+    @@index([userId, isCompleted])
+}
