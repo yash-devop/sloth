@@ -2,6 +2,8 @@ import { AppError } from "@/errors/app-error";
 import { GmailApiError } from "@/lib/google-gmail/errors";
 import {
   fetchGmailMessage,
+  getGmailHistoryId,
+  listGmailHistoryMessageIds,
   listGmailMessageIds,
 } from "@/lib/google-gmail/sync";
 import { accountsService } from "@/modules/accounts/accounts.service";
@@ -24,6 +26,9 @@ const syncing = new Set<string>();
 
 const isTokenExpiredError = (error: unknown): boolean =>
   error instanceof GmailApiError && error.code === "TOKEN_EXPIRED";
+
+const isHistoryExpiredError = (error: unknown): boolean =>
+  error instanceof GmailApiError && error.code === "HISTORY_EXPIRED";
 
 export const emailSyncService = {
   /**
@@ -50,12 +55,34 @@ export const emailSyncService = {
     };
 
     let messageIds: string[];
+    let historyId: string;
 
     try {
-      messageIds = await listGmailMessageIds(gmailClient, {
-        query,
-        maxResults,
-      });
+      if (account.historyId) {
+        try {
+          const history = await listGmailHistoryMessageIds(
+            gmailClient,
+            account.historyId,
+          );
+
+          messageIds = history.messageIds;
+          historyId = history.historyId;
+        } catch (error) {
+          if (!isHistoryExpiredError(error)) throw error;
+
+          historyId = await getGmailHistoryId(gmailClient);
+          messageIds = await listGmailMessageIds(gmailClient, {
+            query,
+            maxResults,
+          });
+        }
+      } else {
+        historyId = await getGmailHistoryId(gmailClient);
+        messageIds = await listGmailMessageIds(gmailClient, {
+          query,
+          maxResults,
+        });
+      }
     } catch (error) {
       if (isTokenExpiredError(error)) await throwRevokedAccess();
 
@@ -115,7 +142,7 @@ export const emailSyncService = {
 
     await prisma.gmailAccount.update({
       where: { id: account.id },
-      data: { lastEmailSyncAt: new Date() },
+      data: { historyId, lastEmailSyncAt: new Date() },
     });
 
     void emailAnalysisService
