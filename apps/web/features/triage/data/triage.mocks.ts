@@ -32,7 +32,6 @@ export const TRIAGE_MAILS_DATA: TriageMailType[] = [
     receivedAt: "2026-12-07T09:41:00Z",
     unread: true,
     category: "FYI",
-    priority: "MEDIUM",
     actionStatus: "pending",
   },
   {
@@ -65,7 +64,6 @@ export const TRIAGE_MAILS_DATA: TriageMailType[] = [
     receivedAt: "2026-12-07T08:15:00Z",
     unread: true,
     category: "REQUIRES_REPLY",
-    priority: "HIGH",
     actionStatus: "pending",
   },
   {
@@ -105,7 +103,6 @@ export const TRIAGE_MAILS_DATA: TriageMailType[] = [
     receivedAt: "2026-12-07T07:52:00Z",
     unread: true,
     category: "ACTION_TASK",
-    priority: "HIGH",
     actionStatus: "pending",
   },
   {
@@ -129,7 +126,6 @@ export const TRIAGE_MAILS_DATA: TriageMailType[] = [
     receivedAt: "2026-12-06T18:20:00Z",
     unread: false,
     category: "NOISE",
-    priority: "LOW",
     actionStatus: "pending",
   },
   {
@@ -162,7 +158,6 @@ export const TRIAGE_MAILS_DATA: TriageMailType[] = [
     receivedAt: "2026-12-06T11:05:00Z",
     unread: false,
     category: "REQUIRES_REPLY",
-    priority: "MEDIUM",
     actionStatus: "pending",
   },
   {
@@ -196,7 +191,6 @@ export const TRIAGE_MAILS_DATA: TriageMailType[] = [
     receivedAt: "2026-12-06T09:12:00Z",
     unread: true,
     category: "ACTION_TASK",
-    priority: "URGENT",
     actionStatus: "pending",
   },
   {
@@ -220,7 +214,6 @@ export const TRIAGE_MAILS_DATA: TriageMailType[] = [
     receivedAt: "2026-12-03T16:40:00Z",
     unread: false,
     category: "NOISE",
-    priority: "LOW",
     actionStatus: "pending",
   },
   {
@@ -243,7 +236,6 @@ export const TRIAGE_MAILS_DATA: TriageMailType[] = [
     receivedAt: "2026-12-02T10:15:00Z",
     unread: false,
     category: "FYI",
-    priority: "LOW",
     actionStatus: "pending",
   },
   {
@@ -278,7 +270,6 @@ export const TRIAGE_MAILS_DATA: TriageMailType[] = [
     receivedAt: "2026-02-12T14:30:00Z",
     unread: false,
     category: "REQUIRES_REPLY",
-    priority: "HIGH",
     actionStatus: "pending",
   },
   {
@@ -312,7 +303,6 @@ export const TRIAGE_MAILS_DATA: TriageMailType[] = [
     receivedAt: "2026-12-07T06:30:00Z",
     unread: true,
     category: "ACTION_TASK",
-    priority: "URGENT",
     actionStatus: "pending",
   },
 ];

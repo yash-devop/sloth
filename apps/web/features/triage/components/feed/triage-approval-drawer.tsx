@@ -5,7 +5,6 @@ import {
   TRIAGE_CATEGORY_BADGE_META,
   toTriageCategoryLabel,
 } from "@/features/triage/lib/triage-category";
-import { TRIAGE_PRIORITY_BADGE_META } from "@/features/triage/lib/triage-priority";
 import type { TriageMailType } from "@/features/triage/types/triage.type";
 import { useIsDesktop } from "@/hooks/use-is-desktop";
 import {
@@ -72,7 +71,6 @@ const TriageApprovalDrawerContent = ({
 }: TriageApprovalDrawerContentPropsType) => {
   const [draft, setDraft] = useState(mail.draft ?? "");
 
-  const priority = TRIAGE_PRIORITY_BADGE_META[mail.priority];
   const category = TRIAGE_CATEGORY_BADGE_META[mail.category];
   const hasDraft = Boolean(mail.draft);
   const isReplyProposed = mail.category === "REQUIRES_REPLY";
@@ -103,11 +101,6 @@ const TriageApprovalDrawerContent = ({
               name={toTriageCategoryLabel(mail.category)}
               variant={category.variant}
               icon={category.icon}
-            />
-            <TriageLabels
-              name={priority.label}
-              variant={priority.variant}
-              icon={priority.icon}
             />
           </div>
           <p className="truncate text-xs text-muted-foreground">

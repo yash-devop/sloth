@@ -1,4 +1,4 @@
-import type { EmailPriorityType, EmailTriageCategoryType } from "@repo/schemas";
+import type { EmailTriageCategoryType } from "@repo/schemas";
 
 export type TriageActionStatusType = "pending" | "approved" | "rejected";
 
@@ -44,7 +44,6 @@ export type TriageMailType = {
   unread: boolean;
   /** PRD category; drives the row badge, filter tabs and the prepared action. */
   category: EmailTriageCategoryType;
-  priority: EmailPriorityType;
   /** Local triage decision; resolved mail leaves the pending feed. */
   actionStatus: TriageActionStatusType;
   /** Completion of a deadline-only task, i.e. a mail with no extracted items. */

@@ -1,4 +1,3 @@
-import { EMAIL_PRIORITIES, type EmailPriorityType } from "@repo/schemas";
 import type { TriageFilterValueType } from "@/features/triage/types/triage-filter.type";
 import type {
   TriageMailSectionType,
@@ -37,12 +36,8 @@ const FILTER_PREDICATES: Record<
   noise: isNoiseMail,
 };
 
-const priorityRank = (priority: EmailPriorityType) =>
-  EMAIL_PRIORITIES.indexOf(priority);
-
-/** Urgent → High → Medium → Low, then oldest-first so neglected work floats up. */
-const byPriorityThenOldest = (a: TriageMailType, b: TriageMailType) =>
-  priorityRank(b.priority) - priorityRank(a.priority) ||
+/** Oldest-first, so neglected work floats up. */
+const byOldestFirst = (a: TriageMailType, b: TriageMailType) =>
   Date.parse(a.receivedAt) - Date.parse(b.receivedAt);
 
 export const parseTriageFilter = (
@@ -78,11 +73,11 @@ export const filterTriageMails = (
   const matching =
     filter === "all" ? mails : mails.filter(FILTER_PREDICATES[filter]);
 
-  return [...matching].sort(byPriorityThenOldest);
+  return [...matching].sort(byOldestFirst);
 };
 
 /**
- * A specific filter renders one flat, prioritised list. `all` splits into the
+ * A specific filter renders one flat list, oldest first. `all` splits into the
  * two PRD outcomes: things that need a human decision, and things to archive.
  */
 export const toTriageSections = (

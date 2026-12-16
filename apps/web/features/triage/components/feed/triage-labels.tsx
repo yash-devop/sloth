@@ -9,10 +9,10 @@ import type { ComponentType } from "react";
  * scale and radius — so rows keep an even baseline no matter which badge sits
  * in them. Only hue changes, and each hue means exactly one thing:
  *
- * - gray    → neutral / filing (`Sloth/...` labels, low priority)
- * - sky     → medium priority
- * - amber   → time pressure (high priority, deadlines)
- * - red     → critical (urgent priority, failures)
+ * - gray    → neutral / filing (`Sloth/...` labels, FYI)
+ * - sky     → informational
+ * - amber   → time pressure (action tasks, deadlines)
+ * - red     → critical (failures)
  * - indigo  → Sloth wrote something (a prepared reply)
  * - emerald → Sloth extracted something (tasks, action items)
  *
