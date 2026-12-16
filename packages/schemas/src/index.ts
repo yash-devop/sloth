@@ -1,6 +1,7 @@
 export * from "./common";
 export * from "./email";
 export * from "./account";
+export * from "./http";
 
 /**
  * Re-export the validator type from the package that owns the schemas, so any
@@ -8,4 +9,3 @@ export * from "./account";
  * the schema. Prevents "two copies of zod" type mismatches.
  */
 export type { ZodType } from "zod";
-

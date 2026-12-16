@@ -47,7 +47,7 @@
   --all: var(--color-primary);
   --unread: #ffd400;
   --important: #17dcc2;
-  --needsReply: #177ddc;
+  --requiresReply: #177ddc;
   --deadline: #e33500;
 }
 

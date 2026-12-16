@@ -1,26 +1,9 @@
 import { Prisma } from "@repo/db";
+import type { ErrorCodeType } from "@repo/schemas";
 import type { NextFunction, Request, Response } from "express";
 import { ZodError } from "zod";
+import { AppError } from "@/errors/app-error";
 import { errorResponse } from "@/lib/http";
-import type { ErrorCodeType } from "@/types/http.type";
-
-export class AppError extends Error {
-  status: number;
-  code: ErrorCodeType;
-  meta?: unknown;
-
-  constructor(
-    message: string,
-    status = 500,
-    code: ErrorCodeType = "INTERNAL_ERROR",
-    meta?: unknown,
-  ) {
-    super(message);
-    this.code = code;
-    this.status = status;
-    this.meta = meta;
-  }
-}
 
 const mapPrismaCode = (
   code: string,

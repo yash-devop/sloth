@@ -1,15 +1,14 @@
 import { prisma } from "@repo/db";
+import type { EmailAnalyzeType } from "@repo/schemas";
 import { enqueueEmailAnalysis } from "@/lib/queue/analysis.queue";
 
-const BATCH_SIZE = 100;
+/** Emails queued per analysis batch. */
+export const ANALYZE_BATCH_SIZE = 100;
 
 export const emailAnalysisService = {
   enqueuePending: async (
     userId: string,
-    {
-      gmailAccountId,
-      limit = BATCH_SIZE,
-    }: { gmailAccountId?: string; limit?: number } = {},
+    { gmailAccountId, limit }: EmailAnalyzeType,
   ): Promise<{ queued: number }> => {
     const pending = await prisma.email.findMany({
       where: {

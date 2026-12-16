@@ -3,7 +3,6 @@ import {
   emailIdSchema,
   emailInboxSummaryQuerySchema,
   emailListQuerySchema,
-  emailSyncSchema,
 } from "@repo/schemas";
 import { Router } from "express";
 import {
@@ -21,21 +20,18 @@ emailRouter.get(
   emailController.getEmails,
 );
 
-emailRouter.post(
-  "/emails/sync",
-  validateBodyMiddleware(emailSyncSchema),
-  emailController.syncEmails,
+emailRouter.get(
+  "/emails/summary",
+  validateQueryMiddleware(emailInboxSummaryQuerySchema),
+  emailController.summary,
 );
+
 emailRouter.post(
   "/emails/analyze",
   validateBodyMiddleware(emailAnalyzeSchema),
   emailController.analyzeEmails,
 );
-emailRouter.get(
-  "/inbox/summary",
-  validateQueryMiddleware(emailInboxSummaryQuerySchema),
-  emailController.summary,
-);
+
 emailRouter.get(
   "/emails/:id",
   validateParamsMiddleware(emailIdSchema),

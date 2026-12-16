@@ -1,16 +1,13 @@
 import { prisma } from "@repo/db";
 import type {
+  EmailDetailType,
   EmailInboxSummaryQueryType,
   EmailListQueryType,
-  EmailSyncType,
-} from "@repo/schemas";
-import { AppError } from "@/middlewares/error.middleware";
-import type {
-  EmailDetailType,
   EmailSummaryType,
+  EmailTriageCategoryType,
   InboxSummaryType,
-} from "@/types/email.type";
-import { emailSyncService } from "./email-sync.service";
+} from "@repo/schemas";
+import { AppError } from "@/errors/app-error";
 
 export const emailService = {
   list: async (
@@ -19,16 +16,16 @@ export const emailService = {
       gmailAccountId,
       limit,
       category,
-      priority,
+      preparedAction,
+      actionStatus,
       q,
-      requiresReply,
       status,
     }: EmailListQueryType,
   ): Promise<EmailSummaryType[]> => {
     const analysisWhere = {
       ...(category ? { category } : {}),
-      ...(priority ? { priority } : {}),
-      ...(requiresReply !== undefined ? { requiresReply } : {}),
+      ...(preparedAction ? { preparedAction } : {}),
+      ...(actionStatus ? { actionStatus } : {}),
     };
 
     const where = {
@@ -65,10 +62,10 @@ export const emailService = {
         emailAnalysis: {
           select: {
             category: true,
-            priority: true,
-            requiresReply: true,
+            preparedAction: true,
             summary: true,
-            deadlines: true,
+            taskTitle: true,
+            dueDate: true,
           },
         },
       },
@@ -92,7 +89,15 @@ export const emailService = {
         labels: true,
         status: true,
         receivedAt: true,
-        emailAnalysis: true,
+        emailAnalysis: {
+          select: {
+            category: true,
+            preparedAction: true,
+            summary: true,
+            taskTitle: true,
+            dueDate: true,
+          },
+        },
       },
     });
 
@@ -103,17 +108,22 @@ export const emailService = {
     return email;
   },
 
-  sync: async (userId: string, input: EmailSyncType) => {
-    return emailSyncService.syncNow(userId, input);
-  },
-
   summary: async (
     userId: string,
     { gmailAccountId }: EmailInboxSummaryQueryType,
   ): Promise<InboxSummaryType> => {
     const last24Hours = new Date(Date.now() - 24 * 60 * 60 * 1000);
 
-    const [newCount, importantCount, needsReplyCount, withDeadlinesCount] =
+    const countByCategory = (category: EmailTriageCategoryType) =>
+      prisma.email.count({
+        where: {
+          userId,
+          gmailAccountId,
+          emailAnalysis: { is: { category } },
+        },
+      });
+
+    const [newCount, requiresReplyCount, taskCount, noiseCount] =
       await Promise.all([
         prisma.email.count({
           where: {
@@ -124,46 +134,16 @@ export const emailService = {
             },
           },
         }),
-        prisma.email.count({
-          where: {
-            userId,
-            gmailAccountId,
-            emailAnalysis: {
-              priority: {
-                in: ["HIGH", "URGENT"],
-              },
-            },
-          },
-        }),
-        prisma.email.count({
-          where: {
-            userId,
-            gmailAccountId,
-            emailAnalysis: {
-              requiresReply: {
-                equals: true,
-              },
-            },
-          },
-        }),
-        prisma.email.count({
-          where: {
-            userId,
-            gmailAccountId,
-            emailAnalysis: {
-              deadlines: {
-                isEmpty: false,
-              },
-            },
-          },
-        }),
+        countByCategory("REQUIRES_REPLY"),
+        countByCategory("ACTION_TASK"),
+        countByCategory("NOISE"),
       ]);
 
     return {
       new: newCount,
-      important: importantCount,
-      needsReply: needsReplyCount,
-      withDeadlines: withDeadlinesCount,
+      requiresReply: requiresReplyCount,
+      tasks: taskCount,
+      noise: noiseCount,
     };
   },
 };

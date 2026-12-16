@@ -26,7 +26,7 @@
                                        1. Fetch full thread & truncate body to 2,000 chars
                                        2. Skip if sent by user or already triaged
                                        3. LLM Pass 1 (Free Tier Primary -> Fallback): Classify + Summary + Deadline + Reasoning
-                                       4. If NEEDS_REPLY -> LLM Pass 2: Draft reply
+                                       4. If REQUIRES_REPLY -> LLM Pass 2: Draft reply
                                        5. Upsert `triage_items` + Insert `agent_logs`
                                               │
                                               ▼

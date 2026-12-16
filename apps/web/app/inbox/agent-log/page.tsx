@@ -1,5 +1,5 @@
-import { PageWrapper } from "@/components/wrappers/page-wrapper";
+import { AgentLogView } from "@/features/triage/components/agent-log";
 
 export default function AgentLogPage() {
-  return <PageWrapper title="Agent Log" />;
+  return <AgentLogView />;
 }
