@@ -12,14 +12,14 @@ export const emailIdSchema = z.object({
 
 export type EmailIdType = z.infer<typeof emailIdSchema>;
 
-export const emailInputSchema = z.object({
+export const emailTriageInputSchema = z.object({
   sender: z.email("Invalid email"),
   subject: z.string("Invalid subject").min(1).max(100),
   body: z.string().max(20_000),
   receivedAt: z.coerce.date("Invalid date"),
 });
 
-export type EmailInputType = z.infer<typeof emailInputSchema>;
+export type EmailTriageInputType = z.infer<typeof emailTriageInputSchema>;
 
 export const emailListQuerySchema = z.object({
   gmailAccountId: z.string().min(1).optional(),

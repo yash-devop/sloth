@@ -1,10 +1,10 @@
 import {
   EMAIL_PREPARED_ACTIONS,
   EMAIL_TRIAGE_CATEGORIES,
-  type EmailInputType,
+  type EmailTriageInputType,
 } from "@repo/schemas";
 
-export const buildTriagePrompt = (userInput: EmailInputType): string => `
+export const buildTriagePrompt = (userInput: EmailTriageInputType): string => `
               You are an intelligent email triage assistant.
 
               Your job is to analyze an incoming email, understand what the recipient must do, and prepare exactly one action for the human to approve.
