@@ -1,7 +1,5 @@
-import { prisma } from "@repo/db";
-import type { EmailSyncResultType, EmailSyncType } from "@repo/schemas";
 import { AppError } from "@/errors/app-error";
-import { isInvalidGrant } from "@/lib/google-gmail/errors";
+import { GmailApiError } from "@/lib/google-gmail/errors";
 import {
   fetchGmailMessage,
   listGmailMessageIds,
@@ -11,6 +9,8 @@ import {
   ANALYZE_BATCH_SIZE,
   emailAnalysisService,
 } from "@/modules/email/email-analysis.service";
+import { prisma } from "@repo/db";
+import type { EmailSyncResultType, EmailSyncType } from "@repo/schemas";
 
 const DEFAULT_QUERY = "in:inbox";
 const DEFAULT_MAX_RESULTS = 100;
@@ -22,17 +22,8 @@ const INITIAL_MAX_RESULTS = 200;
 // the work until `lastEmailSyncAt` is set.
 const syncing = new Set<string>();
 
-/** Queueing is best-effort: a failed enqueue must not fail the sync. */
-const queueAnalysis = (userId: string, gmailAccountId: string): void => {
-  void emailAnalysisService
-    .enqueuePending(userId, {
-      gmailAccountId,
-      limit: ANALYZE_BATCH_SIZE,
-    })
-    .catch((error: unknown) => {
-      console.error("Failed to enqueue email analysis", error);
-    });
-};
+const isTokenExpiredError = (error: unknown): boolean =>
+  error instanceof GmailApiError && error.code === "TOKEN_EXPIRED";
 
 export const emailSyncService = {
   /**
@@ -51,10 +42,10 @@ export const emailSyncService = {
       await accountsService.getAuthorizedGmailClient(userId, gmailAccountId);
 
     const throwRevokedAccess = async (): Promise<never> => {
-      await accountsService.markDisconnected(account.id, "invalid_grant");
+      await accountsService.markDisconnected(account.id, "token_expired");
 
       throw new AppError(
-        "Gmail access was revoked. Reconnect this account.",
+        "Gmail access expired. Reconnect this account.",
         409,
         "CONFLICT",
       );
@@ -68,7 +59,7 @@ export const emailSyncService = {
         maxResults,
       });
     } catch (error) {
-      if (isInvalidGrant(error)) await throwRevokedAccess();
+      if (isTokenExpiredError(error)) await throwRevokedAccess();
 
       throw error;
     }
@@ -117,7 +108,7 @@ export const emailSyncService = {
 
         saved += 1;
       } catch (error) {
-        if (isInvalidGrant(error)) await throwRevokedAccess();
+        if (isTokenExpiredError(error)) await throwRevokedAccess();
 
         failed += 1;
         console.error(`Failed to sync Gmail message ${messageId}`, error);
@@ -129,7 +120,14 @@ export const emailSyncService = {
       data: { lastEmailSyncAt: new Date() },
     });
 
-    queueAnalysis(userId, account.id);
+    void emailAnalysisService
+      .enqueuePending(userId, {
+        gmailAccountId,
+        limit: ANALYZE_BATCH_SIZE,
+      })
+      .catch((error: unknown) => {
+        console.error("Failed to enqueue email analysis", error);
+      });
 
     return { fetched: messageIds.length, saved, failed };
   },

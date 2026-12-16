@@ -1,5 +1,6 @@
 import type { EmailSyncType } from "@repo/schemas";
 import type { gmail_v1 } from "googleapis";
+import { toGmailApiError } from "./errors";
 import { parseGmailMessage } from "./parse-gmail-message";
 import type { ParsedGmailEmailType } from "./parse-gmail-message.types";
 
@@ -22,20 +23,28 @@ export const listGmailMessageIds = async (
   let pageToken: string | undefined;
 
   do {
-    const list = await gmailClient.users.messages.list({
-      userId: "me",
-      q: query,
-      maxResults,
-      pageToken,
-    });
+    let response;
 
-    for (const message of list.data.messages ?? []) {
+    try {
+      response = await gmailClient.users.messages.list({
+        userId: "me",
+        q: query,
+        maxResults,
+        pageToken,
+      });
+    } catch (error) {
+      throw toGmailApiError(error);
+    }
+
+    const list = response.data;
+
+    for (const message of list.messages ?? []) {
       if (message.id && messageIds.length < maxResults) {
         messageIds.push(message.id);
       }
     }
 
-    pageToken = list.data.nextPageToken ?? undefined;
+    pageToken = list.nextPageToken ?? undefined;
   } while (pageToken && messageIds.length < maxResults);
 
   return messageIds;
@@ -45,11 +54,17 @@ export const fetchGmailMessage = async (
   gmailClient: gmail_v1.Gmail,
   messageId: string,
 ): Promise<ParsedGmailEmailType> => {
-  const message = await gmailClient.users.messages.get({
-    userId: "me",
-    id: messageId,
-    format: "full",
-  });
+  let response;
 
-  return parseGmailMessage(message.data);
+  try {
+    response = await gmailClient.users.messages.get({
+      userId: "me",
+      id: messageId,
+      format: "full",
+    });
+  } catch (error) {
+    throw toGmailApiError(error);
+  }
+
+  return parseGmailMessage(response.data);
 };
