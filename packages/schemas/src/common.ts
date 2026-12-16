@@ -29,19 +29,13 @@ export const emailActionStatusSchema = z.enum(ActionStatus);
 
 export type EmailActionStatusType = z.infer<typeof emailActionStatusSchema>;
 
-export const EMAIL_ACTION_STATUSES = emailActionStatusSchema.options;
-
 export const emailStatusSchema = z.enum(EmailStatus);
 
 export type EmailStatusType = z.infer<typeof emailStatusSchema>;
 
-export const EMAIL_STATUSES = emailStatusSchema.options;
-
 export const gmailAccountStatusSchema = z.enum(GmailAccountStatus);
 
 export type GmailAccountStatusType = z.infer<typeof gmailAccountStatusSchema>;
-
-export const GMAIL_ACCOUNT_STATUSES = gmailAccountStatusSchema.options;
 
 export const EMAIL_PREPARED_ACTION_META: Record<
   EmailPreparedActionType,

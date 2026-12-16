@@ -33,12 +33,6 @@ export const emailListQuerySchema = z.object({
 
 export type EmailListQueryType = z.infer<typeof emailListQuerySchema>;
 
-export const emailThreadParamsSchema = z.object({
-  threadId: z.string().min(1),
-});
-
-export type EmailThreadParamsType = z.infer<typeof emailThreadParamsSchema>;
-
 export const emailInboxSummaryQuerySchema = z.object({
   gmailAccountId: z.string().min(1).optional(),
 });
