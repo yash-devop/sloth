@@ -30,14 +30,12 @@ export const emailSyncService = {
    * Pulls the requested messages out of Gmail, upserts them, then queues the
    * new ones for triage.
    */
-  syncEmails: async (
-    userId: string,
-    {
-      gmailAccountId,
-      query = DEFAULT_QUERY,
-      maxResults = DEFAULT_MAX_RESULTS,
-    }: EmailSyncType,
-  ): Promise<EmailSyncResultType> => {
+  syncEmails: async ({
+    userId,
+    gmailAccountId,
+    query = DEFAULT_QUERY,
+    maxResults = DEFAULT_MAX_RESULTS,
+  }: EmailSyncType & { userId: string }): Promise<EmailSyncResultType> => {
     const { gmailClient, account } =
       await accountsService.getAuthorizedGmailClient(userId, gmailAccountId);
 
@@ -139,7 +137,8 @@ export const emailSyncService = {
     syncing.add(gmailAccountId);
 
     void emailSyncService
-      .syncEmails(userId, {
+      .syncEmails({
+        userId,
         gmailAccountId,
         query: INITIAL_QUERY,
         maxResults: INITIAL_MAX_RESULTS,

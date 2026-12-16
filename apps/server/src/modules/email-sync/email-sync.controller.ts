@@ -8,7 +8,10 @@ export const emailSyncController = {
     req: Request<unknown, unknown, EmailSyncType>,
     res: Response,
   ): Promise<void> => {
-    const data = await emailSyncService.syncEmails(req.user.id, req.body);
+    const data = await emailSyncService.syncEmails({
+      ...req.body,
+      userId: req.user.id,
+    });
 
     okResponse(res, data, "Emails synced successfully");
   },
