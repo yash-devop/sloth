@@ -9,26 +9,16 @@ import type {
   EmailDetailType,
   EmailSummaryType,
   InboxSummaryType,
-} from "@/types/email.type";
+} from "./email.service.type";
 import { emailSyncService } from "./email-sync.service";
 
 export const emailService = {
   list: async (
     userId: string,
-    {
-      gmailAccountId,
-      limit,
-      category,
-      priority,
-      q,
-      requiresReply,
-      status,
-    }: EmailListQueryType,
+    { gmailAccountId, limit, category, q, status }: EmailListQueryType,
   ): Promise<EmailSummaryType[]> => {
     const analysisWhere = {
       ...(category ? { category } : {}),
-      ...(priority ? { priority } : {}),
-      ...(requiresReply !== undefined ? { requiresReply } : {}),
     };
 
     const where = {
@@ -65,10 +55,10 @@ export const emailService = {
         emailAnalysis: {
           select: {
             category: true,
-            priority: true,
-            requiresReply: true,
+            preparedAction: true,
             summary: true,
-            deadlines: true,
+            taskTitle: true,
+            dueDate: true,
           },
         },
       },
@@ -113,7 +103,16 @@ export const emailService = {
   ): Promise<InboxSummaryType> => {
     const last24Hours = new Date(Date.now() - 24 * 60 * 60 * 1000);
 
-    const [newCount, importantCount, requiresReplyCount, withDeadlinesCount] =
+    const countByCategory = (category: "REQUIRES_REPLY" | "ACTION_TASK" | "NOISE") =>
+      prisma.email.count({
+        where: {
+          userId,
+          gmailAccountId,
+          emailAnalysis: { is: { category } },
+        },
+      });
+
+    const [newCount, requiresReplyCount, taskCount, noiseCount] =
       await Promise.all([
         prisma.email.count({
           where: {
@@ -124,46 +123,16 @@ export const emailService = {
             },
           },
         }),
-        prisma.email.count({
-          where: {
-            userId,
-            gmailAccountId,
-            emailAnalysis: {
-              priority: {
-                in: ["HIGH", "URGENT"],
-              },
-            },
-          },
-        }),
-        prisma.email.count({
-          where: {
-            userId,
-            gmailAccountId,
-            emailAnalysis: {
-              requiresReply: {
-                equals: true,
-              },
-            },
-          },
-        }),
-        prisma.email.count({
-          where: {
-            userId,
-            gmailAccountId,
-            emailAnalysis: {
-              deadlines: {
-                isEmpty: false,
-              },
-            },
-          },
-        }),
+        countByCategory("REQUIRES_REPLY"),
+        countByCategory("ACTION_TASK"),
+        countByCategory("NOISE"),
       ]);
 
     return {
       new: newCount,
-      important: importantCount,
       requiresReply: requiresReplyCount,
-      withDeadlines: withDeadlinesCount,
+      tasks: taskCount,
+      noise: noiseCount,
     };
   },
 };

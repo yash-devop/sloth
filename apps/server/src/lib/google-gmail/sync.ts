@@ -1,5 +1,5 @@
 import type { gmail_v1 } from "googleapis";
-import type { EmailMessageType } from "@/types/email.type";
+import type { ParsedGmailEmailType } from "./parse-gmail-message.type";
 import { parseGmailMessage } from "./parse-gmail-message";
 
 const DEFAULT_QUERY = "in:inbox";
@@ -43,7 +43,7 @@ export const listGmailMessageIds = async (
 export const fetchGmailMessage = async (
   gmailClient: gmail_v1.Gmail,
   messageId: string,
-): Promise<EmailMessageType> => {
+): Promise<ParsedGmailEmailType> => {
   const message = await gmailClient.users.messages.get({
     userId: "me",
     id: messageId,

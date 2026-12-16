@@ -72,6 +72,7 @@ export const emailSyncService = {
 
         const emailFields = {
           threadId: parsed.threadId || null,
+          historyId: parsed.historyId,
           messageIdHeader: parsed.messageIdHeader,
           sender: parsed.from,
           recipients: parsed.to,

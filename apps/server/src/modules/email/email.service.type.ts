@@ -1,22 +1,9 @@
 import type { Prisma } from "@repo/db";
 
-export type EmailMessageType = {
-  id: string;
-  threadId: string;
-  messageIdHeader: string | null;
-  from: string;
-  to: string[];
-  subject: string;
-  body: string;
-  html: string | null;
-  snippet: string;
-  receivedAt: Date;
-  labels: string[];
-};
-
+/** Analysis columns exposed by the feed list; kept in step with its `select`. */
 export type EmailListAnalysisType = Pick<
   Prisma.EmailAnalysis,
-  "category" | "priority" | "requiresReply" | "summary" | "deadlines"
+  "category" | "preparedAction" | "summary" | "taskTitle" | "dueDate"
 >;
 
 export type EmailSummaryType = Pick<
@@ -52,7 +39,7 @@ export type EmailDetailType = Pick<
 
 export type InboxSummaryType = {
   new: number;
-  important: number;
   requiresReply: number;
-  withDeadlines: number;
+  tasks: number;
+  noise: number;
 };
