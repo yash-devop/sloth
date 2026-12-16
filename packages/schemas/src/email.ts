@@ -1,9 +1,8 @@
 import z from "zod";
 import {
-  emailBooleanQuerySchema,
-  emailPrioritySchema,
+  emailActionStatusSchema,
+  emailPreparedActionSchema,
   emailStatusSchema,
-  emailToneSchema,
   emailTriageCategorySchema,
 } from "./common";
 
@@ -27,8 +26,8 @@ export const emailListQuerySchema = z.object({
   limit: z.coerce.number().int().min(1).max(100).default(50),
   q: z.string().trim().min(1).max(200).optional(),
   category: emailTriageCategorySchema.optional(),
-  priority: emailPrioritySchema.optional(),
-  requiresReply: emailBooleanQuerySchema.optional(),
+  preparedAction: emailPreparedActionSchema.optional(),
+  actionStatus: emailActionStatusSchema.optional(),
   status: emailStatusSchema.optional(),
 });
 
@@ -66,26 +65,38 @@ export type EmailAnalyzeType = z.infer<typeof emailAnalyzeSchema>;
 const toUpperEnum = (value: unknown): string | undefined =>
   typeof value === "string" ? value.trim().toUpperCase() : undefined;
 
-const toStringArray = (value: unknown): unknown =>
-  Array.isArray(value) ? value : [];
+const toNullableString = (value: unknown): string | null =>
+  typeof value === "string" && value.trim().length > 0 ? value : null;
+
+const toNullableDate = (value: unknown): Date | null => {
+  if (value instanceof Date) {
+    return Number.isNaN(value.getTime()) ? null : value;
+  }
+
+  if (typeof value !== "string" || value.trim().length === 0) {
+    return null;
+  }
+
+  const date = new Date(value);
+
+  return Number.isNaN(date.getTime()) ? null : date;
+};
 
 /**
- * Models occasionally return title-case enums or omit arrays. Normalizing at
- * the schema boundary keeps the rest of the pipeline strict.
+ * Output of the triage task, shaped to the `EmailAnalysis` row it is persisted
+ * into: both enums are required, while the reply and task fields stay nullable
+ * because they only apply to certain prepared actions. Models occasionally
+ * return title-case enums or empty strings, so values are normalized here and
+ * the rest of the pipeline stays strict.
  */
 export const emailClassificationResponseSchema = z.object({
   category: z.preprocess(toUpperEnum, emailTriageCategorySchema),
-  priority: z.preprocess(toUpperEnum, emailPrioritySchema),
-  requiresReply: z.boolean(),
-  intent: z.string(),
+  preparedAction: z.preprocess(toUpperEnum, emailPreparedActionSchema),
   summary: z.string(),
-  actionItems: z.preprocess(toStringArray, z.string().array()),
-  deadlines: z.preprocess(toStringArray, z.string().array()),
-  suggestedTone: z.preprocess(
-    (value) => toUpperEnum(value) ?? "NONE",
-    emailToneSchema,
-  ),
-  replyDraft: z.string().nullable(),
+  reasoning: z.string(),
+  replyDraft: z.preprocess(toNullableString, z.string().nullable()),
+  taskTitle: z.preprocess(toNullableString, z.string().nullable()),
+  dueDate: z.preprocess(toNullableDate, z.date().nullable()),
 });
 
 export type EmailClassificationResponseType = z.infer<

@@ -1,58 +1,47 @@
+import {
+  ActionStatus,
+  Category,
+  EmailStatus,
+  GmailAccountStatus,
+  PreparedAction,
+} from "@repo/db/enums";
 import z from "zod";
 
-export const emailPrioritySchema = z.enum(["LOW", "MEDIUM", "HIGH", "URGENT"]);
-
-export type EmailPriorityType = z.infer<typeof emailPrioritySchema>;
-
-export const EMAIL_PRIORITIES = emailPrioritySchema.options;
-
-export const EMAIL_PRIORITY_META: Record<
-  EmailPriorityType,
-  { label: string; description: string }
-> = {
-  LOW: {
-    label: "Low",
-    description: "No action needed soon; informational or low-value",
-  },
-  MEDIUM: {
-    label: "Medium",
-    description: "Worth reading and handling within a few days",
-  },
-  HIGH: {
-    label: "High",
-    description: "Important and time-sensitive; respond today",
-  },
-  URGENT: {
-    label: "Urgent",
-    description: "Requires immediate attention; deadlines or blockers",
-  },
-};
-
 /**
- * The PRD's strict triage contract: every thread gets exactly one category and
- * exactly one prepared action. The category is what the feed filters on; the
- * action is what the human approves. Never add a category without a mapping.
+ * Enum values are imported from the Prisma-generated module, so the database
+ * schema stays the single source of truth. Everything else in this package is
+ * hand-written to the API boundary it serves.
  */
-export const emailTriageCategorySchema = z.enum([
-  "REQUIRES_REPLY",
-  "ACTION_TASK",
-  "FYI",
-  "NOISE",
-]);
+
+export const emailTriageCategorySchema = z.enum(Category);
 
 export type EmailTriageCategoryType = z.infer<typeof emailTriageCategorySchema>;
 
 export const EMAIL_TRIAGE_CATEGORIES = emailTriageCategorySchema.options;
 
-export const emailPreparedActionSchema = z.enum([
-  "SEND_REPLY",
-  "CREATE_TASK",
-  "ARCHIVE",
-]);
+export const emailPreparedActionSchema = z.enum(PreparedAction);
 
 export type EmailPreparedActionType = z.infer<typeof emailPreparedActionSchema>;
 
 export const EMAIL_PREPARED_ACTIONS = emailPreparedActionSchema.options;
+
+export const emailActionStatusSchema = z.enum(ActionStatus);
+
+export type EmailActionStatusType = z.infer<typeof emailActionStatusSchema>;
+
+export const EMAIL_ACTION_STATUSES = emailActionStatusSchema.options;
+
+export const emailStatusSchema = z.enum(EmailStatus);
+
+export type EmailStatusType = z.infer<typeof emailStatusSchema>;
+
+export const EMAIL_STATUSES = emailStatusSchema.options;
+
+export const gmailAccountStatusSchema = z.enum(GmailAccountStatus);
+
+export type GmailAccountStatusType = z.infer<typeof gmailAccountStatusSchema>;
+
+export const GMAIL_ACCOUNT_STATUSES = gmailAccountStatusSchema.options;
 
 export const EMAIL_PREPARED_ACTION_META: Record<
   EmailPreparedActionType,
@@ -72,6 +61,11 @@ export const EMAIL_PREPARED_ACTION_META: Record<
   },
 };
 
+/**
+ * The PRD's strict triage contract: every thread gets exactly one category and
+ * exactly one prepared action. The category is what the feed filters on; the
+ * action is what the human approves. Never add a category without a mapping.
+ */
 export const EMAIL_TRIAGE_CATEGORY_META: Record<
   EmailTriageCategoryType,
   {
@@ -105,32 +99,3 @@ export const EMAIL_TRIAGE_CATEGORY_META: Record<
     preparedAction: "ARCHIVE",
   },
 };
-
-export const emailToneSchema = z.enum([
-  "PROFESSIONAL",
-  "FRIENDLY",
-  "FORMAL",
-  "CONCISE",
-  "NONE",
-]);
-
-export type EmailToneType = z.infer<typeof emailToneSchema>;
-
-export const emailStatusSchema = z.enum([
-  "PENDING",
-  "PROCESSING",
-  "COMPLETED",
-  "FAILED",
-]);
-
-export type EmailStatusType = z.infer<typeof emailStatusSchema>;
-
-/**
- * Query strings arrive as text, so `"false"` must map to `false`.
- * `z.coerce.boolean()` would turn `"false"` into `true`, hence the transform.
- */
-export const emailBooleanQuerySchema = z
-  .enum(["true", "false"])
-  .transform((value) => value === "true");
-
-export type EmailBooleanQueryType = z.infer<typeof emailBooleanQuerySchema>;
