@@ -5,7 +5,7 @@ import { parseGmailMessage } from "./parse-gmail-message";
 import type { ParsedGmailEmailType } from "./parse-gmail-message.types";
 
 const DEFAULT_QUERY = "in:inbox";
-const DEFAULT_MAX_RESULTS = 100;
+const DEFAULT_MAX_RESULTS = 50;
 
 type ListGmailMessageIdsOptionsType = Pick<
   EmailSyncType,
