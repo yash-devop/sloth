@@ -1,7 +1,7 @@
 import { AiError } from "@repo/ai/core";
 import { prisma } from "@repo/db";
 import { workerEnv } from "@repo/env/worker-env";
-import { EMAIL_ANALYSIS_QUEUE, type EmailAnalysisJobType } from "@repo/queue";
+import { TRIAGE_QUEUE, type TriageJobType } from "@repo/queue/triage-queue";
 import { type Job, Worker } from "bullmq";
 import { redisClient } from "./lib/redis";
 import { processEmailAnalysis } from "./processors/email-analysis";
@@ -27,7 +27,7 @@ const describeError = (error: unknown): string => {
 };
 
 const markFailed = async (
-  job: Job<EmailAnalysisJobType> | undefined,
+  job: Job<TriageJobType> | undefined,
   error: Error,
 ): Promise<void> => {
   if (!job) return;
@@ -50,8 +50,8 @@ const markFailed = async (
 
 await resetStuckEmails();
 
-const worker = new Worker<EmailAnalysisJobType>(
-  EMAIL_ANALYSIS_QUEUE,
+const worker = new Worker<TriageJobType>(
+  TRIAGE_QUEUE,
   processEmailAnalysis,
   {
     connection: redisClient,
@@ -88,5 +88,5 @@ process.once("SIGTERM", () => {
 });
 
 console.log(
-  `[worker] listening on "${EMAIL_ANALYSIS_QUEUE}" (concurrency ${workerEnv.WORKER_CONCURRENCY})`,
+  `[worker] listening on "${TRIAGE_QUEUE}" (concurrency ${workerEnv.WORKER_CONCURRENCY})`,
 );

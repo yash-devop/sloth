@@ -2,7 +2,7 @@ import { createAiProvider } from "@repo/ai/providers";
 import { classifyEmail } from "@repo/ai/triage";
 import { prisma } from "@repo/db";
 import { workerEnv } from "@repo/env/worker-env";
-import { type EmailAnalysisJobType } from "@repo/queue";
+import { type TriageJobType } from "@repo/queue/triage-queue";
 import { type Job } from "bullmq";
 
 const BODY_LIMIT = 20_000;
@@ -20,7 +20,7 @@ const extractAddress = (value: string): string => {
 };
 
 export const processEmailAnalysis = async (
-  job: Job<EmailAnalysisJobType>,
+  job: Job<TriageJobType>,
 ): Promise<{ processed: boolean }> => {
   const { emailId, userId } = job.data;
 

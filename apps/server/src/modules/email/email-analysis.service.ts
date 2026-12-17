@@ -1,6 +1,6 @@
 import { prisma } from "@repo/db";
 import type { EmailAnalyzeType } from "@repo/schemas";
-import { enqueueEmailAnalysis } from "@/lib/queue/analysis.queue";
+import { enqueueTriageJobs } from "@repo/queue/triage-queue";
 
 /** Emails queued per analysis batch. */
 export const ANALYZE_BATCH_SIZE = 100;
@@ -24,7 +24,7 @@ export const emailAnalysisService = {
       },
     });
 
-    const queued = await enqueueEmailAnalysis(
+    const queued = await enqueueTriageJobs(
       pending.map((email) => ({
         emailId: email.id,
         userId,
