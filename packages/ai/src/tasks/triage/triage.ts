@@ -1,16 +1,16 @@
 import type { AiProviderType } from "@repo/ai/core";
 import {
-  emailClassificationResponseSchema,
-  type EmailClassificationResponseType,
+  emailTriageResponseSchema,
   type EmailTriageInputType,
+  type EmailTriageResponseType,
 } from "@repo/schemas";
 import { buildTriagePrompt } from "./prompt";
 
-export const classifyEmail = (
+export const triageEmail = (
   userInput: EmailTriageInputType,
   ai: AiProviderType,
-): Promise<EmailClassificationResponseType> =>
+): Promise<EmailTriageResponseType> =>
   ai.generateJson({
     prompt: buildTriagePrompt(userInput),
-    schema: emailClassificationResponseSchema,
+    schema: emailTriageResponseSchema,
   });

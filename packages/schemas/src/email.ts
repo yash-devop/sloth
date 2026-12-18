@@ -89,7 +89,7 @@ const toNullableDate = (value: unknown): Date | null => {
  * return title-case enums or empty strings, so values are normalized here and
  * the rest of the pipeline stays strict.
  */
-export const emailClassificationResponseSchema = z.object({
+export const emailTriageResponseSchema = z.object({
   category: z.preprocess(toUpperEnum, emailTriageCategorySchema),
   preparedAction: z.preprocess(toUpperEnum, emailPreparedActionSchema),
   summary: z.string(),
@@ -99,9 +99,7 @@ export const emailClassificationResponseSchema = z.object({
   dueDate: z.preprocess(toNullableDate, z.date().nullable()),
 });
 
-export type EmailClassificationResponseType = z.infer<
-  typeof emailClassificationResponseSchema
->;
+export type EmailTriageResponseType = z.infer<typeof emailTriageResponseSchema>;
 
 /**
  * Response contracts. The server derives these types for its handlers and the

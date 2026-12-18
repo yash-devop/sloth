@@ -1,5 +1,5 @@
 import { createAiProvider } from "@repo/ai/providers";
-import { classifyEmail } from "@repo/ai/triage";
+import { triageEmail } from "@repo/ai/triage";
 import { prisma } from "@repo/db";
 import { workerEnv } from "@repo/env/worker-env";
 import { type TriageJobType } from "@repo/queue/triage-queue";
@@ -57,7 +57,7 @@ export const processEmailAnalysis = async (
     return { processed: false };
   }
 
-  const analysis = await classifyEmail(
+  const analysis = await triageEmail(
     {
       sender: extractAddress(email.sender),
       subject: clampText(email.subject.trim(), SUBJECT_LIMIT),
