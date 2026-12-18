@@ -44,10 +44,14 @@ export const processEmailAnalysis = async (
     return { processed: false };
   }
 
-  await prisma.email.update({
-    where: { id: email.id },
+  const { count } = await prisma.email.updateMany({
+    where: { id: email.id, status: { not: "COMPLETED" } },
     data: { status: "PROCESSING" },
   });
+
+  if (count === 0) {
+    return { processed: false };
+  }
 
   const analysis = await classifyEmail(
     {

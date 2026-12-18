@@ -46,7 +46,7 @@ const markFailed = async (
 
   if (isFinalAttempt) {
     await prisma.email.updateMany({
-      where: { id: job.data.emailId },
+      where: { id: job.data.emailId, status: { not: "COMPLETED" } },
       data: { status: "FAILED" },
     });
   }
