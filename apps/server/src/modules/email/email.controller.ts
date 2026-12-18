@@ -23,7 +23,7 @@ export const emailController = {
     req: Request<EmailIdType, unknown, unknown>,
     res: Response,
   ): Promise<void> => {
-    const data = await emailService.getEmail(req.user.id, req.params.id);
+    const data = await emailService.getEmail(req.user.id, req.params.emailId);
 
     okResponse(res, data, "Email fetched successfully");
   },

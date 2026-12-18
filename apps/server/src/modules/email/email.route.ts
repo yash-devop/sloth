@@ -33,7 +33,7 @@ emailRouter.post(
 );
 
 emailRouter.get(
-  "/emails/:id",
+  "/emails/:emailId",
   validateParamsMiddleware(emailIdSchema),
   emailController.getEmail,
 );

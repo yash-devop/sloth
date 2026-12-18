@@ -13,7 +13,7 @@ import {
  */
 
 export const emailIdSchema = z.object({
-  id: z.string().min(1),
+  emailId: z.string().min(1),
 });
 
 export type EmailIdType = z.infer<typeof emailIdSchema>;
