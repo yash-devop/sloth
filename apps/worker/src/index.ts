@@ -5,7 +5,7 @@ import {
   TRIAGE_QUEUE_NAME,
   type TriageJobType,
 } from "@repo/queue/triage-queue";
-import { type Job, Worker } from "bullmq";
+import { UnrecoverableError, type Job, Worker } from "bullmq";
 import { redisClient } from "./lib/redis";
 import { processEmailAnalysis } from "./processors/email-analysis";
 
@@ -36,7 +36,8 @@ const markFailed = async (
   if (!job) return;
 
   const attempts = job.opts.attempts ?? 1;
-  const isFinalAttempt = job.attemptsMade >= attempts;
+  const isFinalAttempt =
+    error instanceof UnrecoverableError || job.attemptsMade >= attempts;
 
   console.error(
     `[email-analysis] failed ${job.id} (${job.data.emailId}) attempt ${job.attemptsMade}/${attempts}: ${describeError(error)}`,
