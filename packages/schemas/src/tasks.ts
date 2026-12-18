@@ -2,6 +2,26 @@ import z from "zod";
 import { emailIdSchema } from "./email";
 
 /**
+ * Response contracts. The server derives these types for its handlers and the
+ * client parses responses with the same schema, so dates arrive as ISO strings
+ * and are coerced back to `Date` by the parser.
+ */
+
+/** A single action task row. */
+export const actionTaskSchema = z.object({
+  id: z.string(),
+  title: z.string(),
+  dueDate: z.coerce.date().nullable(),
+  isCompleted: z.boolean(),
+  emailId: z.string().nullable(),
+  emailAnalysisId: z.string().nullable(),
+  createdAt: z.coerce.date(),
+  updatedAt: z.coerce.date(),
+});
+
+export type ActionTaskType = z.infer<typeof actionTaskSchema>;
+
+/**
  * Request contracts. The tasks routes validate query, params and body with
  * these schemas and derive their handler types from them.
  */
@@ -36,30 +56,12 @@ export const taskIdParamsSchema = z.object({
 
 export type TaskIdParamsType = z.infer<typeof taskIdParamsSchema>;
 
-export const updateActionTaskBodySchema = z.object({
-  isCompleted: z.boolean(),
+export const updateActionTaskBodySchema = actionTaskSchema.pick({
+  title: true,
+  dueDate: true,
+  isCompleted: true,
 });
 
 export type UpdateActionTaskBodyType = z.infer<
   typeof updateActionTaskBodySchema
 >;
-
-/**
- * Response contracts. The server derives these types for its handlers and the
- * client parses responses with the same schema, so dates arrive as ISO strings
- * and are coerced back to `Date` by the parser.
- */
-
-/** A single action task row. */
-export const actionTaskSchema = z.object({
-  id: z.string(),
-  title: z.string(),
-  dueDate: z.coerce.date().nullable(),
-  isCompleted: z.boolean(),
-  emailId: z.string().nullable(),
-  emailAnalysisId: z.string().nullable(),
-  createdAt: z.coerce.date(),
-  updatedAt: z.coerce.date(),
-});
-
-export type ActionTaskType = z.infer<typeof actionTaskSchema>;

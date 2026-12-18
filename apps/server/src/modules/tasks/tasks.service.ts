@@ -67,7 +67,7 @@ export const taskService = {
   updateTask: async (
     userId: string,
     { taskId }: TaskIdParamsType,
-    { isCompleted }: UpdateActionTaskBodyType,
+    { isCompleted, dueDate, title }: UpdateActionTaskBodyType,
   ): Promise<ActionTaskType> => {
     const task = await prisma.actionTask.findFirst({
       where: { id: taskId, userId },
@@ -80,7 +80,7 @@ export const taskService = {
 
     return prisma.actionTask.update({
       where: { id: task.id },
-      data: { isCompleted },
+      data: { isCompleted, title, dueDate },
       select: ACTION_TASK_SELECT,
     });
   },
