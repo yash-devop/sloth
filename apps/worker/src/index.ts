@@ -10,6 +10,7 @@ import { redisClient } from "./lib/redis";
 import { processEmailAnalysis } from "./processors/email-analysis";
 
 const resetStuckEmails = async (): Promise<void> => {
+  // Single-instance worker only
   const { count } = await prisma.email.updateMany({
     where: { status: "PROCESSING" },
     data: { status: "PENDING" },
