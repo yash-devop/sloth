@@ -2,7 +2,7 @@ import { serverEnv } from "@repo/env/server-env";
 import { Queue } from "bullmq";
 import { z } from "zod";
 
-export const TRIAGE_QUEUE = "email-analysis";
+export const TRIAGE_QUEUE_NAME = "email-analysis";
 
 export const TRIAGE_JOB_NAME = "analyze";
 
@@ -29,7 +29,7 @@ const TRIAGE_JOB_OPTIONS = {
   },
 };
 
-const triageQueue = new Queue<TriageJobType>(TRIAGE_QUEUE, {
+const triageQueue = new Queue<TriageJobType>(TRIAGE_QUEUE_NAME, {
   connection: {
     url: serverEnv.REDIS_URL,
     maxRetriesPerRequest: null,
