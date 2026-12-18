@@ -70,7 +70,7 @@ model EmailAnalysis {
 
   emailId String @unique
   email   Email  @relation(fields: [emailId], references: [id], onDelete: Cascade)
-  actionTask ActionTask?
+  actionTasks ActionTask[]
 
   @@map("email_analysis")
   @@index([actionStatus])
