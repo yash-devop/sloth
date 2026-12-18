@@ -47,6 +47,7 @@ model Email {
   user           User           @relation(fields: [userId], references: [id], onDelete: Cascade)
   gmailAccount   GmailAccount   @relation(fields: [gmailAccountId], references: [id], onDelete: Cascade)
   emailAnalysis  EmailAnalysis?
+  actionTasks    ActionTask[]
 
   @@unique([gmailAccountId, gmailMessageId])
   @@index([userId, receivedAt])

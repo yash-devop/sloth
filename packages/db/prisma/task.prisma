@@ -5,9 +5,10 @@ model ActionTask {
     isCompleted Boolean @default(false)
 
     userId String
-    gmailThreadId String?
+    emailId String?
     emailAnalysisId String?
     user User @relation(fields:[userId], references: [id], onDelete: Cascade)
+    email Email? @relation(fields:[emailId], references: [id], onDelete: SetNull)
 
     emailAnalysis EmailAnalysis? @relation(fields: [emailAnalysisId], references: [id], onDelete: SetNull)
 
@@ -17,5 +18,6 @@ model ActionTask {
     @@map("action_task")
 
     @@index([userId, isCompleted])
+    @@index([emailId])
     @@index([emailAnalysisId])
 }
