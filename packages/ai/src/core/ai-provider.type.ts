@@ -2,7 +2,7 @@ import type { ZodType } from "@repo/schemas";
 
 export type AiProviderConfigType = {
   apiKey: string;
-  model: string;
+  model: "gemini-3.5-flash-lite";
 };
 
 export type GenerateJsonParamsType<T> = {

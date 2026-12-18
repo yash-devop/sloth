@@ -11,7 +11,9 @@ const workerEnvSchema = z.object({
   DATABASE_URL: z.string().url(),
   REDIS_URL: z.string().min(1).default("redis://localhost:6379"),
   GEMINI_API_KEY: z.string().min(1),
-  GEMINI_MODEL: z.string().min(1).default("gemini-3.5-flash-lite"),
+  GEMINI_MODEL: z
+    .enum(["gemini-3.5-flash-lite"])
+    .default("gemini-3.5-flash-lite"),
   WORKER_CONCURRENCY: z.coerce.number().int().positive().default(2),
 });
 
