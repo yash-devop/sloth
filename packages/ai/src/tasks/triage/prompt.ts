@@ -94,7 +94,7 @@ export const buildTriagePrompt = (userInput: EmailTriageInputType): string => `
               Sender email: ${userInput.sender}
               Subject: ${userInput.subject}
               Body: ${userInput.body}
-              Received at: ${userInput.receivedAt}
+              Received at: ${userInput.receivedAt.toISOString()}
 
               ### RESPONSE FORMAT
 
