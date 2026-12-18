@@ -43,7 +43,11 @@ export const enqueueTriageJobs = async (
   if (jobs.length === 0) return 0;
 
   await triageQueue.addBulk(
-    jobs.map((data) => ({ name: TRIAGE_JOB_NAME, data })),
+    jobs.map((data) => ({
+      name: TRIAGE_JOB_NAME,
+      data,
+      opts: { jobId: data.emailId },
+    })),
   );
 
   return jobs.length;
