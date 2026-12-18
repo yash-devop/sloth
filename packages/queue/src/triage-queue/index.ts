@@ -1,5 +1,5 @@
 import { serverEnv } from "@repo/env/server-env";
-import { Queue } from "bullmq";
+import { Queue, type DefaultJobOptions } from "bullmq";
 import { z } from "zod";
 
 export const TRIAGE_QUEUE_NAME = "email-analysis";
@@ -14,7 +14,7 @@ export const triageJobSchema = z.object({
 
 export type TriageJobType = z.infer<typeof triageJobSchema>;
 
-const TRIAGE_JOB_OPTIONS = {
+const TRIAGE_JOB_OPTIONS: DefaultJobOptions = {
   attempts: 3,
   backoff: {
     type: "exponential",
