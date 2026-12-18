@@ -6,6 +6,7 @@ import { type TriageJobType } from "@repo/queue/triage-queue";
 import { UnrecoverableError, type Job } from "bullmq";
 
 const BODY_LIMIT = 20_000;
+const SUBJECT_LIMIT = 100;
 
 const aiProvider = createAiProvider({
   apiKey: workerEnv.GEMINI_API_KEY,
@@ -18,6 +19,9 @@ const extractAddress = (value: string): string => {
 
   return address || "unknown@example.com";
 };
+
+const clampText = (value: string, limit: number): string =>
+  Array.from(value).slice(0, limit).join("");
 
 export const processEmailAnalysis = async (
   job: Job<TriageJobType>,
@@ -56,8 +60,8 @@ export const processEmailAnalysis = async (
   const analysis = await classifyEmail(
     {
       sender: extractAddress(email.sender),
-      subject: email.subject,
-      body: email.body.slice(0, BODY_LIMIT),
+      subject: clampText(email.subject.trim(), SUBJECT_LIMIT),
+      body: clampText(email.body, BODY_LIMIT),
       receivedAt: email.receivedAt,
     },
     aiProvider,
