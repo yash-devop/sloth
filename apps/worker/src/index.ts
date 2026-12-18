@@ -60,6 +60,10 @@ const worker = new Worker<TriageJobType>(
   {
     connection: redisClient,
     concurrency: workerEnv.WORKER_CONCURRENCY,
+    limiter: {
+      max: 12,
+      duration: 60_000,
+    },
   },
 );
 
@@ -92,5 +96,5 @@ process.once("SIGTERM", () => {
 });
 
 console.log(
-  `[worker] listening on "${TRIAGE_QUEUE_NAME}" (concurrency ${workerEnv.WORKER_CONCURRENCY})`,
+  `[worker] listening on "${TRIAGE_QUEUE_NAME}" (concurrency ${workerEnv.WORKER_CONCURRENCY}, limiter 12/60s)`,
 );
