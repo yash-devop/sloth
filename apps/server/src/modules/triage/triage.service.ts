@@ -70,6 +70,14 @@ export const triageService = {
 
     const handler = ACTION_TOOLS[triageRecord.preparedAction];
 
+    if (!handler) {
+      throw new AppError(
+        "Unsupported action handler , please check preparedAction !",
+        400,
+        "BAD_REQUEST",
+      );
+    }
+
     const result = await handler({
       userId,
       analysis: triageRecord,
@@ -77,10 +85,20 @@ export const triageService = {
       body,
     });
 
-    await prisma.emailAnalysis.update({
-      where: { id: triageRecord.id },
-      data: { actionStatus: result.actionStatus },
+    const updated = await prisma.emailAnalysis.updateMany({
+      where: {
+        id: triageRecord.id,
+        actionStatus: "PENDING",
+      },
+      data: {
+        actionStatus: result.actionStatus,
+        actedAt: result.actedAt,
+      },
     });
+
+    if (updated.count === 0) {
+      throw new AppError("Triage item already resolved.", 409, "CONFLICT");
+    }
 
     return result;
   },

@@ -13,6 +13,7 @@ export const ERROR_CODES = [
   "REQUIRED",
   "FAILED",
   "CONFLICT",
+  "BAD_REQUEST",
 ] as const;
 
 export type ErrorCodeType = (typeof ERROR_CODES)[number];
