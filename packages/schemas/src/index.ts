@@ -3,6 +3,7 @@ export * from "./email";
 export * from "./account";
 export * from "./http";
 export * from "./tasks";
+export * from "./triage";
 
 /**
  * Re-export the validator type from the package that owns the schemas, so any
