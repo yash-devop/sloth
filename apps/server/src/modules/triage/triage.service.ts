@@ -1,5 +1,8 @@
+import { AppError } from "@/errors/app-error";
 import { prisma } from "@repo/db";
-import type { EmailListQueryType } from "@repo/schemas";
+import type { ApproveTriageBodyType, EmailListQueryType } from "@repo/schemas";
+import type { ActionResultType } from "./actions/action.types";
+import { ACTION_TOOLS } from "./actions/approve";
 
 export const triageService = {
   getFeeds: async (
@@ -39,5 +42,74 @@ export const triageService = {
     });
 
     return data;
+  },
+  approve: async (
+    userId: string,
+    triageId: string,
+    body: ApproveTriageBodyType,
+  ): Promise<ActionResultType> => {
+    const triageRecord = await prisma.emailAnalysis.findFirst({
+      where: {
+        id: triageId,
+        email: {
+          userId,
+        },
+      },
+      include: {
+        email: true,
+      },
+    });
+
+    if (!triageRecord) {
+      throw new AppError("Email triage not found.", 404, "NOT_FOUND");
+    }
+
+    if (triageRecord.actionStatus !== "PENDING") {
+      throw new AppError("Triage item already resolved.", 409, "CONFLICT");
+    }
+
+    const handler = ACTION_TOOLS[triageRecord.preparedAction];
+
+    const result = await handler({
+      userId,
+      analysis: triageRecord,
+      email: triageRecord.email,
+      body,
+    });
+
+    await prisma.emailAnalysis.update({
+      where: { id: triageRecord.id },
+      data: { actionStatus: result.actionStatus },
+    });
+
+    return result;
+  },
+  dismiss: async (userId: string, triageId: string) => {
+    const triageRecord = await prisma.emailAnalysis.findFirst({
+      where: {
+        id: triageId,
+        email: {
+          userId,
+        },
+      },
+      select: {
+        id: true,
+        actionStatus: true,
+      },
+    });
+
+    if (!triageRecord) {
+      throw new AppError("Email triage not found.", 404, "NOT_FOUND");
+    }
+
+    if (triageRecord.actionStatus !== "PENDING") {
+      throw new AppError("Triage item already resolved.", 409, "CONFLICT");
+    }
+
+    return prisma.emailAnalysis.update({
+      where: { id: triageRecord.id },
+      data: { actionStatus: "DISMISSED" },
+      select: { id: true, actionStatus: true },
+    });
   },
 };
