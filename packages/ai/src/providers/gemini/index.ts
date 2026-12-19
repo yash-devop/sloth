@@ -4,6 +4,8 @@ import {
   type AiProviderType,
 } from "@repo/ai/core";
 import { GoogleGenAI } from "@google/genai";
+import { triageToJSONSchema } from "@repo/schemas";
+import { TRIAGE_SYSTEM_PROMPT } from "../../tasks/triage";
 
 const stripCodeFences = (value: string): string =>
   value
@@ -29,7 +31,12 @@ export const createGeminiProvider = ({
         const response = await client.models.generateContent({
           model,
           contents: prompt,
-          config: { responseMimeType: "application/json" },
+          config: {
+            systemInstruction: TRIAGE_SYSTEM_PROMPT,
+            temperature: 0.2,
+            responseMimeType: "application/json",
+            responseJsonSchema: triageToJSONSchema,
+          },
         });
         responseText = response.text;
       } catch (error) {
