@@ -12,7 +12,6 @@ export type ActionResultType = {
   analysisId: string;
   actionStatus: Extract<EmailActionStatusType, "APPROVED">;
   preparedAction: Prisma.EmailAnalysis["preparedAction"];
-  actedAt: Date;
 };
 
 export type ActionHandlerType = (

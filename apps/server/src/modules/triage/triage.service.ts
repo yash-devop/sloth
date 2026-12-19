@@ -78,29 +78,47 @@ export const triageService = {
       );
     }
 
-    const result = await handler({
-      userId,
-      analysis: triageRecord,
-      email: triageRecord.email,
-      body,
-    });
-
-    const updated = await prisma.emailAnalysis.updateMany({
+    // Claim the item atomically before the Gmail side effect so a concurrent
+    // or duplicate approval cannot run the handler (and send the reply) twice.
+    const claimed = await prisma.emailAnalysis.updateMany({
       where: {
         id: triageRecord.id,
         actionStatus: "PENDING",
       },
       data: {
-        actionStatus: result.actionStatus,
-        actedAt: result.actedAt,
+        actionStatus: "APPROVED",
       },
     });
 
-    if (updated.count === 0) {
+    if (claimed.count === 0) {
       throw new AppError("Triage item already resolved.", 409, "CONFLICT");
     }
 
-    return result;
+    try {
+      return await handler({
+        userId,
+        analysis: triageRecord,
+        email: triageRecord.email,
+        body,
+      });
+    } catch (error) {
+      // The side effect failed; release the claim so the item can be retried.
+      await prisma.emailAnalysis
+        .updateMany({
+          where: {
+            id: triageRecord.id,
+            actionStatus: "APPROVED",
+          },
+          data: {
+            actionStatus: "PENDING",
+          },
+        })
+        .catch((revertError: unknown) => {
+          console.error("Failed to release triage claim", revertError);
+        });
+
+      throw error;
+    }
   },
   dismiss: async (userId: string, triageId: string) => {
     const triageRecord = await prisma.emailAnalysis.findFirst({

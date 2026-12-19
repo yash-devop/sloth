@@ -13,7 +13,6 @@ const toActionResult = ({ analysis }: ActionContextType): ActionResultType => ({
   analysisId: analysis.id,
   actionStatus: "APPROVED",
   preparedAction: analysis.preparedAction,
-  actedAt: new Date(),
 });
 
 export const sendReplyAction: ActionHandlerType = async (context) => {
